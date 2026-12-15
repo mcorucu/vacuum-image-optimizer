@@ -27,6 +27,7 @@ Key docs:
 - Release: `1.2.3` — Security Update
 - Stable tag: `1.2.3`
 - Tested up to: WordPress `7.2`
+- Previous WordPress.org SVN revision: `3786101` (1.2.2)
 - Requires at least: WordPress `6.2`
 - Requires PHP: `8.1`
 
