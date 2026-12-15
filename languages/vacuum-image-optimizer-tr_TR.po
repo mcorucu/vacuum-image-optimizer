@@ -780,3 +780,79 @@ msgstr "Ultra"
 
 msgid "Automatic WebP generation failed."
 msgstr "Otomatik WebP üretimi başarısız oldu."
+
+msgid "The private backup belongs to a different attachment. The original image was not changed."
+msgstr "Özel yedek başka bir eke ait. Orijinal görüntü değiştirilmedi."
+
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr "Kayıtlı yedek yolu güvenli değil. Orijinal görüntü değiştirilmedi."
+
+msgid "The backup is not attached to a valid media item. The original image was not changed."
+msgstr "Yedek geçerli bir medya öğesine bağlı değil. Orijinal görüntü değiştirilmedi."
+
+msgid "The legacy backup filename does not match this attachment. The backup was preserved."
+msgstr "Eski yedeğin dosya adı bu ekle eşleşmiyor. Yedek korundu."
+
+msgid "The legacy backup directory does not match this attachment. The backup was preserved."
+msgstr "Eski yedeğin dizini bu ekle eşleşmiyor. Yedek korundu."
+
+msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
+msgstr "Eski yedek doğrulanamadı ve korundu. Orijinal görüntü değiştirilmedi."
+
+msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
+msgstr "Eski yedeğin sağlama toplamı kaydıyla eşleşmiyor. Yedek korundu ve orijinal görüntü değiştirilmedi."
+
+msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
+msgstr "Eski yedek ekin görüntü türüyle eşleşmiyor. Yedek korundu ve orijinal görüntü değiştirilmedi."
+
+msgid "A safe private backup destination could not be established. The legacy backup was preserved."
+msgstr "Güvenli bir özel hedef oluşturulamadı. Eski yedek korundu."
+
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "Eski yedek güvenle kopyalanamadı ve korundu."
+
+msgid "The private backup copy failed verification. The legacy backup was preserved."
+msgstr "Özel yedek kopyası doğrulanamadı. Eski yedek korundu."
+
+msgid "The private backup destination changed during migration. The legacy backup was preserved."
+msgstr "Özel hedef taşıma sırasında değişti. Eski yedek korundu."
+
+msgid "The private backup destination failed verification. The legacy backup was preserved."
+msgstr "Özel hedef doğrulamayı geçemedi. Eski yedek korundu."
+
+msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
+msgstr "Özel yedek doğrulandı ancak kayıt güncellemesi tamamlanmadı. Kurtarma için iki kopya da korundu."
+
+msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
+msgstr "Özel yedek depolaması kullanılamıyor. WordPress’in web kökünü algılaması için Yedekleme ve Geri Yükleme sekmesini bir kez açın, web kökü dışında PHP’nin yazabileceği bir dizin sağlayın veya VACIMG_BACKUP_DIR değerini tüm web köklerinin dışında mutlak ve yazılabilir bir yol olarak tanımlayın. Orijinal görüntü değiştirilmedi."
+
+#, php-format
+msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
+msgstr "Yükleme dizininde %1$d eski yedek kaldı. Bunlar herkese açık olabilir. Sayı sıfıra inene kadar özel depolamaya gruplar halinde taşıyın."
+
+msgid "Migrate next batch"
+msgstr "Sonraki grubu taşı"
+
+msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
+msgstr "Eski yedek URL’leri taşımadan sonra önbellekte kalabilir. Kaynak dosyayı silmek tüm önbellekleri geçersiz kılmaz. Barındırma sağlayıcınızdan bu URL’leri engellemesini ve ilgili proxy veya CDN kayıtlarını geçersiz kılmasını isteyin. Ardından anonim isteklerin bunları alamadığını doğrulayın."
+
+msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
+msgstr "Eklenti kaynak sunucudaki korumayı doğrulamadı. Taşıma tamamlanmış olsa da dış önbelleklerin durumu bilinmiyor."
+
+msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
+msgstr "Bazı yedekler taşınamadı ve korundu. Yeniden denemeden önce özel depolama izinlerini ve kayıtları kontrol edin. Dosyalar orada kaldığı sürece sağlayıcınızdan eski yedek dizinine genel erişimi engellemesini isteyin."
+
+msgid "Private backup storage unavailable"
+msgstr "Özel yedek depolaması kullanılamıyor"
+
+msgid "The backup checksum does not match its record. The original image was left unchanged."
+msgstr "Yedeğin sağlama toplamı kaydıyla eşleşmiyor. Orijinal görüntü değiştirilmedi."
+
+msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
+msgstr "Güvenli geri yükleme için özel depolama ile orijinal aynı dosya sisteminde olmalıdır. Sağlayıcınızdan özel depolamayı orada yapılandırmasını isteyin."
+
+msgid "The staged backup failed verification. The original image was left unchanged."
+msgstr "Hazırlanan yedek doğrulamayı geçemedi. Orijinal görüntü değiştirilmedi."
+
+msgid "The original WebP backup could not be created."
+msgstr "Özgün WebP yedeği oluşturulamadı."

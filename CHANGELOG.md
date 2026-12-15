@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3
+
+- Protect new original-image backups with private storage.
+- Verify and preserve legacy backups during migration and restoration.
+- Strengthen backup authorization and document hosting cache remediation.
+
 ## 1.2.2
 
 - Revalidates derivative byte sizes and atomically regenerates stale responsive derivatives after source changes.

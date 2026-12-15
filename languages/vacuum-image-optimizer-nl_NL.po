@@ -780,3 +780,79 @@ msgstr "Ultra"
 
 msgid "Automatic WebP generation failed."
 msgstr "Automatische WebP-generatie is mislukt."
+
+msgid "The private backup belongs to a different attachment. The original image was not changed."
+msgstr "De privéback-up hoort bij een andere bijlage. De oorspronkelijke afbeelding is niet gewijzigd."
+
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr "Het opgeslagen back-uppad is onveilig. De oorspronkelijke afbeelding is niet gewijzigd."
+
+msgid "The backup is not attached to a valid media item. The original image was not changed."
+msgstr "De back-up is niet gekoppeld aan een geldig mediabestand. De oorspronkelijke afbeelding is niet gewijzigd."
+
+msgid "The legacy backup filename does not match this attachment. The backup was preserved."
+msgstr "De naam van de oude back-up komt niet overeen met deze bijlage. De back-up is bewaard."
+
+msgid "The legacy backup directory does not match this attachment. The backup was preserved."
+msgstr "De map van de oude back-up komt niet overeen met deze bijlage. De back-up is bewaard."
+
+msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
+msgstr "De oude back-up kon niet worden gecontroleerd en is bewaard. De oorspronkelijke afbeelding is niet gewijzigd."
+
+msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
+msgstr "De controlesom van de oude back-up komt niet overeen met de registratie. De back-up is bewaard en het origineel is niet gewijzigd."
+
+msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
+msgstr "De oude back-up komt niet overeen met het afbeeldingstype van de bijlage. De back-up is bewaard en het origineel is niet gewijzigd."
+
+msgid "A safe private backup destination could not be established. The legacy backup was preserved."
+msgstr "Er kon geen veilige privébestemming worden ingesteld. De oude back-up is bewaard."
+
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "De oude back-up kon niet veilig worden gekopieerd en is bewaard."
+
+msgid "The private backup copy failed verification. The legacy backup was preserved."
+msgstr "De privékopie van de back-up kon niet worden geverifieerd. De oude back-up is bewaard."
+
+msgid "The private backup destination changed during migration. The legacy backup was preserved."
+msgstr "De privébestemming is tijdens de migratie veranderd. De oude back-up is bewaard."
+
+msgid "The private backup destination failed verification. The legacy backup was preserved."
+msgstr "De privébestemming is niet goedgekeurd bij de controle. De oude back-up is bewaard."
+
+msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
+msgstr "De privéback-up is gecontroleerd, maar de registratie is niet volledig bijgewerkt. Beide kopieën zijn bewaard voor herstel."
+
+msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
+msgstr "Privéopslag voor back-ups is niet beschikbaar. Open eenmaal het tabblad Back-up en herstel zodat WordPress de webroot kan bepalen. Maak een map buiten de webroot schrijfbaar voor PHP of stel VACIMG_BACKUP_DIR in op een absoluut schrijfbaar pad buiten alle webroots. Het origineel is niet gewijzigd."
+
+#, php-format
+msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
+msgstr "Er staan nog %1$d oude back-ups in de uploadmap. Ze kunnen openbaar toegankelijk zijn. Migreer ze in batches naar privéopslag totdat het aantal nul is."
+
+msgid "Migrate next batch"
+msgstr "Volgende batch migreren"
+
+msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
+msgstr "URL’s van oude back-ups kunnen na migratie in caches blijven staan. Het verwijderen van het bronbestand maakt niet alle caches ongeldig. Vraag uw host deze URL’s te blokkeren en de betrokken proxy- of CDN-items te wissen. Controleer daarna dat anonieme verzoeken ze niet kunnen ophalen."
+
+msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
+msgstr "De plug-in heeft de beveiliging bij de oorsprong niet gecontroleerd. De status van externe caches is onbekend, ook na de migratie."
+
+msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
+msgstr "Sommige back-ups konden niet worden gemigreerd en zijn bewaard. Controleer de rechten van de privéopslag en de registraties voordat u het opnieuw probeert. Vraag uw host openbare toegang tot de oude back-upmap te blokkeren zolang er bestanden staan."
+
+msgid "Private backup storage unavailable"
+msgstr "Privéopslag voor back-ups niet beschikbaar"
+
+msgid "The backup checksum does not match its record. The original image was left unchanged."
+msgstr "De controlesom komt niet overeen met de registratie. Het origineel is niet gewijzigd."
+
+msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
+msgstr "Privéopslag en het origineel moeten op hetzelfde bestandssysteem staan voor veilig herstel. Vraag uw host daar privéopslag in te stellen."
+
+msgid "The staged backup failed verification. The original image was left unchanged."
+msgstr "De voorbereide back-up is niet goedgekeurd bij de controle. Het origineel is niet gewijzigd."
+
+msgid "The original WebP backup could not be created."
+msgstr "De back-up van de oorspronkelijke WebP kon niet worden gemaakt."

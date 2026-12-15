@@ -780,3 +780,79 @@ msgstr "Ultra"
 
 msgid "Automatic WebP generation failed."
 msgstr "Automatische WebP-Erzeugung fehlgeschlagen."
+
+msgid "The private backup belongs to a different attachment. The original image was not changed."
+msgstr "Die private Sicherung gehört zu einem anderen Anhang. Das Originalbild wurde nicht geändert."
+
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr "Der gespeicherte Sicherungspfad ist unsicher. Das Originalbild wurde nicht geändert."
+
+msgid "The backup is not attached to a valid media item. The original image was not changed."
+msgstr "Die Sicherung ist keinem gültigen Medienelement zugeordnet. Das Originalbild wurde nicht geändert."
+
+msgid "The legacy backup filename does not match this attachment. The backup was preserved."
+msgstr "Der Dateiname der alten Sicherung stimmt nicht mit diesem Anhang überein. Die Sicherung wurde aufbewahrt."
+
+msgid "The legacy backup directory does not match this attachment. The backup was preserved."
+msgstr "Das Verzeichnis der alten Sicherung stimmt nicht mit diesem Anhang überein. Die Sicherung wurde aufbewahrt."
+
+msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
+msgstr "Die alte Sicherung konnte nicht geprüft werden und wurde aufbewahrt. Das Originalbild wurde nicht geändert."
+
+msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
+msgstr "Die Prüfsumme der alten Sicherung stimmt nicht mit dem Eintrag überein. Die Sicherung wurde aufbewahrt und das Originalbild nicht geändert."
+
+msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
+msgstr "Die alte Sicherung entspricht nicht dem Bildtyp des Anhangs. Sie wurde aufbewahrt und das Originalbild nicht geändert."
+
+msgid "A safe private backup destination could not be established. The legacy backup was preserved."
+msgstr "Ein sicheres privates Sicherungsziel konnte nicht eingerichtet werden. Die alte Sicherung wurde aufbewahrt."
+
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "Die alte Sicherung konnte nicht sicher kopiert werden und wurde aufbewahrt."
+
+msgid "The private backup copy failed verification. The legacy backup was preserved."
+msgstr "Die Prüfung der privaten Kopie ist fehlgeschlagen. Die alte Sicherung wurde aufbewahrt."
+
+msgid "The private backup destination changed during migration. The legacy backup was preserved."
+msgstr "Das private Sicherungsziel hat sich während der Migration geändert. Die alte Sicherung wurde aufbewahrt."
+
+msgid "The private backup destination failed verification. The legacy backup was preserved."
+msgstr "Die Prüfung des privaten Sicherungsziels ist fehlgeschlagen. Die alte Sicherung wurde aufbewahrt."
+
+msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
+msgstr "Die private Sicherung wurde geprüft, aber der Verzeichniseintrag wurde nicht vollständig aktualisiert. Beide Kopien wurden zur Wiederherstellung aufbewahrt."
+
+msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
+msgstr "Der private Sicherungsspeicher ist nicht verfügbar. Öffnen Sie einmal die Seite „Sicherung und Wiederherstellung“, damit WordPress das Web-Stammverzeichnis erkennt. Machen Sie ein Verzeichnis außerhalb davon für PHP beschreibbar oder definieren Sie VACIMG_BACKUP_DIR als absoluten beschreibbaren Pfad außerhalb aller Web-Stammverzeichnisse. Das Originalbild wurde nicht geändert."
+
+#, php-format
+msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
+msgstr "%1$d alte Sicherung(en) befinden sich im Upload-Verzeichnis. Sie könnten öffentlich zugänglich sein. Migrieren Sie sie in Stapeln in den privaten Speicher, bis die Anzahl null ist."
+
+msgid "Migrate next batch"
+msgstr "Nächsten Stapel migrieren"
+
+msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
+msgstr "Alte Sicherungs-URLs können nach der Migration im Cache bleiben. Das Löschen der Ursprungsdatei leert nicht alle Caches. Bitten Sie Ihren Hoster, alte Sicherungs-URLs zu sperren und die betroffenen Proxy- oder CDN-Einträge zu löschen. Prüfen Sie dann, dass anonyme Anfragen sie nicht abrufen können."
+
+msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
+msgstr "Dieses Plugin hat den Schutz am Ursprung nicht geprüft. Der Status externer Caches ist auch nach abgeschlossener Migration unbekannt."
+
+msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
+msgstr "Einige Sicherungen konnten nicht migriert werden und wurden aufbewahrt. Prüfen Sie die Rechte des privaten Speichers und die Sicherungseinträge vor einem neuen Versuch. Bitten Sie Ihren Hoster, den öffentlichen Zugriff auf das alte Sicherungsverzeichnis im Upload-Bereich zu sperren."
+
+msgid "Private backup storage unavailable"
+msgstr "Privater Sicherungsspeicher nicht verfügbar"
+
+msgid "The backup checksum does not match its record. The original image was left unchanged."
+msgstr "Die Prüfsumme der Sicherung stimmt nicht mit dem Eintrag überein. Das Originalbild wurde nicht geändert."
+
+msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
+msgstr "Der private Sicherungsspeicher und das Original müssen für eine sichere Wiederherstellung auf demselben Dateisystem liegen. Bitten Sie Ihren Hoster, dort privaten Speicher einzurichten."
+
+msgid "The staged backup failed verification. The original image was left unchanged."
+msgstr "Die bereitgestellte Sicherung hat die Prüfung nicht bestanden. Das Originalbild wurde nicht geändert."
+
+msgid "The original WebP backup could not be created."
+msgstr "Die Sicherung des ursprünglichen WebP-Bildes konnte nicht erstellt werden."

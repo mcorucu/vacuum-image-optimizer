@@ -1,7 +1,7 @@
 # Vacuum Image Optimizer
 
 [![WordPress plugin](https://img.shields.io/badge/WordPress.org-published-21759B)](https://wordpress.org/plugins/vacuum-image-optimizer/)
-[![Version](https://img.shields.io/badge/version-1.2.2-059669)](https://github.com/mcorucu/vacuum-image-optimizer/releases/tag/v1.2.2)
+[![Version](https://img.shields.io/badge/version-1.2.3-059669)](https://github.com/mcorucu/vacuum-image-optimizer/releases/tag/v1.2.3)
 [![Requires PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPLv2%20or%20later-111827)](https://www.gnu.org/licenses/gpl-2.0.html)
 
@@ -24,13 +24,13 @@ Key docs:
 
 ## Current Release
 
-- Target release: `1.2.2` (public baseline: `1.2.1`)
-- WordPress.org public baseline: `1.2.1`
-- Last recorded WordPress.org SVN revision: `3623840` (1.2.0)
-- Target stable tag: `1.2.2`
-- Qualification target: WordPress `7.1.4`
+- Release: `1.2.3` — Security Update
+- Stable tag: `1.2.3`
+- Tested up to: WordPress `7.2`
 - Requires at least: WordPress `6.2`
 - Requires PHP: `8.1`
+
+The update protects new backups with private storage and supports verified migration of legacy backups. Sites that previously served legacy backups may require hosting-level URL denial and targeted cache invalidation. See [Backup & Restore](https://docs.mcorucu.com/vacuum-image-optimizer/backup-restore/).
 
 ## Features
 
@@ -89,7 +89,7 @@ For a release ZIP:
 1. Download the ZIP from WordPress.org or GitHub Releases.
 2. Go to **Plugins -> Add New -> Upload Plugin**.
 3. Upload and activate the ZIP.
-4. Confirm the plugin version is `1.2.2`.
+4. Confirm the plugin version is `1.2.3`.
 
 For local development, clone this repository into:
 
@@ -117,6 +117,12 @@ Useful docs:
 - [Developer Notes](https://docs.mcorucu.com/vacuum-image-optimizer/developer-notes/)
 
 ## Changelog
+
+### 1.2.3
+
+- Store new original-image backups privately and verify legacy backup migration.
+- Strengthen restore authorization, path validation and integrity checks.
+- Explain how hosts can block legacy URLs and invalidate affected cached responses.
 
 ### 1.2.2
 

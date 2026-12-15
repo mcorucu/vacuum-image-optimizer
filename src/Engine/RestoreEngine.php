@@ -7,6 +7,10 @@
 
 namespace VacuumImageOptimizer\Engine;
 
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
+use VacuumImageOptimizer\Backup\BackupManager;
+use VacuumImageOptimizer\Backup\BackupMigrator;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -22,6 +26,29 @@ class RestoreEngine {
 	 */
 	public function restore( int $attachment_id ): array {
 		$attachment_id = absint( $attachment_id );
+		if ( 0 === $attachment_id ) {
+			return $this->result( false, __( 'Invalid attachment ID.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+
+		if ( ! AttachmentOperationLock::acquire( $attachment_id ) ) {
+			return $this->result( false, __( 'The original image could not be restored safely from backup.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+
+		try {
+			return $this->restore_locked( $attachment_id );
+		} finally {
+			AttachmentOperationLock::release( $attachment_id );
+		}
+	}
+
+	/**
+	 * Restore the original while holding the attachment operation lock.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return array<string, bool|int|string>
+	 */
+	private function restore_locked( int $attachment_id ): array {
+		$attachment_id = absint( $attachment_id );
 
 		if ( 0 === $attachment_id ) {
 			return $this->result( false, __( 'Invalid attachment ID.', 'vacuum-image-optimizer' ), $attachment_id );
@@ -32,11 +59,16 @@ class RestoreEngine {
 			return $this->result( false, __( 'Attachment could not be found.', 'vacuum-image-optimizer' ), $attachment_id );
 		}
 
+		$backup_manager = new BackupManager();
+		$migration      = ( new BackupMigrator( $backup_manager ) )->migrate_attachment( $attachment_id );
+		if ( empty( $migration['ok'] ) ) {
+			return $this->result( false, (string) $migration['message'], $attachment_id );
+		}
+
 		$backup_path = get_post_meta( $attachment_id, '_vacimg_backup_path', true );
 		$backup_path = is_string( $backup_path ) ? wp_normalize_path( $backup_path ) : '';
 
-		$backup_manager = new \VacuumImageOptimizer\Backup\BackupManager();
-		if ( '' === $backup_path || ! $backup_manager->is_valid_backup_path( $backup_path ) || ! file_exists( $backup_path ) || ! is_file( $backup_path ) || ! is_readable( $backup_path ) ) {
+		if ( '' === $backup_path || ! $backup_manager->is_attachment_backup_path( $backup_path, $attachment_id ) || ! file_exists( $backup_path ) || ! is_file( $backup_path ) || ! is_readable( $backup_path ) ) {
 			return $this->result( false, __( 'The original backup file is missing, unreadable, or outside the backup directory.', 'vacuum-image-optimizer' ), $attachment_id );
 		}
 
@@ -61,17 +93,47 @@ class RestoreEngine {
 			return $this->result( false, __( 'The original image directory could not be created.', 'vacuum-image-optimizer' ), $attachment_id );
 		}
 
-		$restore_temp = $original_path . '.vacimg-restore-' . wp_generate_password( 12, false, false );
-		if ( ! copy( $backup_path, $restore_temp ) ) {
+		$backup_hash   = hash_file( 'sha256', $backup_path );
+		$recorded_hash = (string) get_post_meta( $attachment_id, '_vacimg_backup_source_hash', true );
+		if ( ! is_string( $backup_hash ) || ( '' !== $recorded_hash && ! hash_equals( $recorded_hash, $backup_hash ) ) ) {
+			return $this->result( false, __( 'The backup checksum does not match its record. The original image was left unchanged.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+
+		// Stage in private storage: a temporary copy in uploads would itself be public.
+		$private_stat = stat( dirname( $backup_path ) );
+		$source_stat  = stat( $original_directory );
+		if ( ! is_array( $private_stat ) || ! is_array( $source_stat ) || ! isset( $private_stat['dev'], $source_stat['dev'] ) || $private_stat['dev'] !== $source_stat['dev'] ) {
+			return $this->result( false, __( 'Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+
+		$restore_temp = trailingslashit( dirname( $backup_path ) ) . '.restore-' . wp_generate_password( 32, false, false ) . '.tmp';
+		$filesystem   = $backup_manager->get_filesystem();
+		if ( ! $backup_manager->is_attachment_backup_path( $restore_temp, $attachment_id ) || ! $filesystem->copy( $backup_path, $restore_temp, false, 0600 ) ) {
 			return $this->result( false, __( 'The original image could not be staged from backup.', 'vacuum-image-optimizer' ), $attachment_id );
 		}
-		// WP_Filesystem::move(..., true) deletes the destination before moving, creating a non-atomic gap.
-		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors.Discouraged -- Native same-directory rename atomically publishes the restore; failure leaves the current source intact.
+
+		$staged_hash = hash_file( 'sha256', $restore_temp );
+		$source_mode = is_file( $original_path ) ? fileperms( $original_path ) : false;
+		$source_mode = false === $source_mode ? ( defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644 ) : ( $source_mode & 0777 );
+		if ( ! is_string( $staged_hash ) || ! hash_equals( $backup_hash, $staged_hash ) || ! $filesystem->chmod( $restore_temp, $source_mode ) ) {
+			wp_delete_file( $restore_temp );
+			return $this->result( false, __( 'The staged backup failed verification. The original image was left unchanged.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+		// The device check above ensures the native rename is atomic.
+		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors.Discouraged -- WP_Filesystem::move with overwrite deletes the destination before moving.
 		if ( ! @rename( $restore_temp, $original_path ) ) {
 			wp_delete_file( $restore_temp );
 			return $this->result( false, __( 'The original image could not be restored safely from backup.', 'vacuum-image-optimizer' ), $attachment_id );
 		}
 		clearstatcache( true, $original_path );
+
+		// A pending job must not re-optimize the image after this restore completes.
+		$queue_manager = new \VacuumImageOptimizer\Queue\QueueManager();
+		$queue_manager->remove_pending_attachment( $attachment_id );
+		$queue_stats = $queue_manager->get_statistics();
+		if ( 0 === absint( $queue_stats['pending'] ) && 0 === absint( $queue_stats['processing'] ) ) {
+			$queue_manager->set_queue_state( 'idle' );
+		}
 
 		// Remove generated derivatives so the restored image behaves like a fresh upload.
 		$this->remove_derivatives( $attachment_id, $original_path );
@@ -89,6 +151,10 @@ class RestoreEngine {
 	 */
 	public function cleanup_deleted_attachment( int $attachment_id ): void {
 		$attachment_id = absint( $attachment_id );
+		// Deleting a linked derivative must never clean up its source image.
+		if ( in_array( (string) get_post_meta( $attachment_id, '_vacimg_generated_by', true ), [ 'webp', 'avif' ], true ) ) {
+			return;
+		}
 		$path          = get_attached_file( $attachment_id );
 		if ( 0 === $attachment_id || ! is_string( $path ) || '' === $path ) {
 			return;
@@ -124,6 +190,8 @@ class RestoreEngine {
 			$owned_paths[] = $size_path . '.avif';
 		}
 		$owned_paths = array_fill_keys( array_map( 'wp_normalize_path', $owned_paths ), true );
+		// A WebP source may share its path with the nominal WebP sibling.
+		unset( $owned_paths[ $original_path ] );
 		$registry     = get_post_meta( $attachment_id, '_vacimg_derivatives', true );
 		if ( is_array( $registry ) ) {
 			foreach ( $registry as $formats ) {

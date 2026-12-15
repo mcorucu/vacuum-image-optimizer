@@ -781,3 +781,79 @@ msgstr "Ультра"
 
 msgid "Automatic WebP generation failed."
 msgstr "Не удалось выполнить автоматическое создание WebP."
+
+msgid "The private backup belongs to a different attachment. The original image was not changed."
+msgstr "Частная резервная копия принадлежит другому вложению. Исходное изображение не изменено."
+
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr "Записанный путь резервной копии небезопасен. Исходное изображение не изменено."
+
+msgid "The backup is not attached to a valid media item. The original image was not changed."
+msgstr "Копия не связана с действительным медиафайлом. Исходное изображение не изменено."
+
+msgid "The legacy backup filename does not match this attachment. The backup was preserved."
+msgstr "Имя старой копии не соответствует этому вложению. Копия сохранена."
+
+msgid "The legacy backup directory does not match this attachment. The backup was preserved."
+msgstr "Каталог старой копии не соответствует этому вложению. Копия сохранена."
+
+msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
+msgstr "Не удалось проверить старую копию. Она сохранена, исходное изображение не изменено."
+
+msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
+msgstr "Контрольная сумма старой копии не совпадает с записью. Копия сохранена, оригинал не изменён."
+
+msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
+msgstr "Старая копия не соответствует типу изображения вложения. Она сохранена, оригинал не изменён."
+
+msgid "A safe private backup destination could not be established. The legacy backup was preserved."
+msgstr "Не удалось создать безопасное частное место хранения. Старая копия сохранена."
+
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "Не удалось безопасно скопировать старую копию. Она сохранена."
+
+msgid "The private backup copy failed verification. The legacy backup was preserved."
+msgstr "Частная копия не прошла проверку. Старая копия сохранена."
+
+msgid "The private backup destination changed during migration. The legacy backup was preserved."
+msgstr "Частное место назначения изменилось при переносе. Старая копия сохранена."
+
+msgid "The private backup destination failed verification. The legacy backup was preserved."
+msgstr "Частное место назначения не прошло проверку. Старая копия сохранена."
+
+msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
+msgstr "Частная копия проверена, но обновление реестра не завершено. Обе копии сохранены для восстановления."
+
+msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
+msgstr "Частное хранилище копий недоступно. Один раз откройте вкладку резервного копирования и восстановления, чтобы WordPress определил корень веб-сайта. Разрешите PHP запись вне него или задайте VACIMG_BACKUP_DIR как абсолютный доступный для записи путь вне всех веб-корней. Исходное изображение не изменено."
+
+#, php-format
+msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
+msgstr "В каталоге загрузок осталось старых копий: %1$d. Они могут быть доступны публично. Переносите их в частное хранилище пакетами, пока счётчик не станет равен нулю."
+
+msgid "Migrate next batch"
+msgstr "Перенести следующую группу"
+
+msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
+msgstr "URL старых копий могут оставаться в кэше после переноса. Удаление файла на исходном сервере не очищает все кэши. Попросите хостинг заблокировать эти URL и сбросить соответствующие записи прокси или CDN. Затем проверьте, что анонимные запросы не могут их получить."
+
+msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
+msgstr "Плагин не проверял защиту на исходном сервере. Состояние внешних кэшей неизвестно даже после переноса."
+
+msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
+msgstr "Некоторые копии не удалось перенести, они сохранены. Перед повтором проверьте права частного хранилища и записи. Попросите хостинг закрыть публичный доступ к старому каталогу копий, пока в нём есть файлы."
+
+msgid "Private backup storage unavailable"
+msgstr "Частное хранилище копий недоступно"
+
+msgid "The backup checksum does not match its record. The original image was left unchanged."
+msgstr "Контрольная сумма не совпадает с записью. Исходное изображение не изменено."
+
+msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
+msgstr "Частное хранилище и оригинал должны находиться в одной файловой системе для безопасного восстановления. Попросите хостинг настроить частное хранилище там же."
+
+msgid "The staged backup failed verification. The original image was left unchanged."
+msgstr "Подготовленная копия не прошла проверку. Исходное изображение не изменено."
+
+msgid "The original WebP backup could not be created."
+msgstr "Не удалось создать резервную копию исходного WebP."

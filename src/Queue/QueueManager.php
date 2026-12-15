@@ -148,6 +148,27 @@ class QueueManager {
 	}
 
 	/**
+	 * Remove a queued attachment only when it has not started processing.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return bool
+	 */
+	public function remove_pending_attachment( int $attachment_id ): bool {
+		global $wpdb;
+
+		$deleted = $wpdb->delete(
+			$this->get_escaped_table_name(),
+			[
+				'attachment_id' => absint( $attachment_id ),
+				'status'        => 'pending',
+			],
+			[ '%d', '%s' ]
+		);
+
+		return false !== $deleted;
+	}
+
+	/**
 	 * Get pending queue jobs.
 	 *
 	 * @param int $limit Maximum jobs to fetch.

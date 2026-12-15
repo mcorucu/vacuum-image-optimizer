@@ -780,3 +780,79 @@ msgstr "Ultra"
 
 msgid "Automatic WebP generation failed."
 msgstr "La generación automática de WebP falló."
+
+msgid "The private backup belongs to a different attachment. The original image was not changed."
+msgstr "La copia privada pertenece a otro archivo adjunto. La imagen original no se modificó."
+
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr "La ruta de copia registrada es insegura. La imagen original no se modificó."
+
+msgid "The backup is not attached to a valid media item. The original image was not changed."
+msgstr "La copia no está asociada a un elemento multimedia válido. La imagen original no se modificó."
+
+msgid "The legacy backup filename does not match this attachment. The backup was preserved."
+msgstr "El nombre de la copia antigua no coincide con este adjunto. Se conservó la copia."
+
+msgid "The legacy backup directory does not match this attachment. The backup was preserved."
+msgstr "El directorio de la copia antigua no coincide con este adjunto. Se conservó la copia."
+
+msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
+msgstr "No se pudo verificar la copia antigua y se conservó. La imagen original no se modificó."
+
+msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
+msgstr "La suma de comprobación de la copia antigua no coincide con su registro. Se conservó la copia y no se modificó la imagen original."
+
+msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
+msgstr "La copia antigua no coincide con el tipo de imagen del adjunto. Se conservó y no se modificó la imagen original."
+
+msgid "A safe private backup destination could not be established. The legacy backup was preserved."
+msgstr "No se pudo establecer un destino privado seguro. Se conservó la copia antigua."
+
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "No se pudo copiar la copia antigua de forma segura y se conservó."
+
+msgid "The private backup copy failed verification. The legacy backup was preserved."
+msgstr "La copia privada no superó la verificación. Se conservó la copia antigua."
+
+msgid "The private backup destination changed during migration. The legacy backup was preserved."
+msgstr "El destino privado cambió durante la migración. Se conservó la copia antigua."
+
+msgid "The private backup destination failed verification. The legacy backup was preserved."
+msgstr "El destino privado no superó la verificación. Se conservó la copia antigua."
+
+msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
+msgstr "Se verificó la copia privada, pero no se completó la actualización de su registro. Se conservaron ambas copias para su recuperación."
+
+msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
+msgstr "El almacenamiento privado de copias no está disponible. Visite una vez la pestaña Copia y restauración para que WordPress detecte la raíz web, permita a PHP escribir fuera de ella o defina VACIMG_BACKUP_DIR como una ruta absoluta escribible fuera de todas las raíces web. La imagen original no se modificó."
+
+#, php-format
+msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
+msgstr "Quedan %1$d copias antiguas en el directorio de subidas. Podrían ser accesibles públicamente. Migre las copias al almacenamiento privado por lotes hasta que el número llegue a cero."
+
+msgid "Migrate next batch"
+msgstr "Migrar el siguiente lote"
+
+msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
+msgstr "Las URL de copias antiguas pueden seguir en caché tras la migración. Borrar el archivo de origen no invalida todas las cachés. Pida a su proveedor que bloquee esas URL e invalide las entradas afectadas del proxy o CDN. Verifique después que las solicitudes anónimas no puedan recuperarlas."
+
+msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
+msgstr "El complemento no ha verificado la protección en el origen. Se desconoce el estado de las cachés externas, incluso si la migración ha terminado."
+
+msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
+msgstr "Algunas copias no pudieron migrarse y se conservaron. Revise los permisos del almacenamiento privado y los registros antes de reintentar. Pida a su proveedor que bloquee el acceso público al antiguo directorio de copias mientras sigan allí."
+
+msgid "Private backup storage unavailable"
+msgstr "Almacenamiento privado de copias no disponible"
+
+msgid "The backup checksum does not match its record. The original image was left unchanged."
+msgstr "La suma de comprobación no coincide con el registro. La imagen original no se modificó."
+
+msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
+msgstr "El almacenamiento privado y el original deben estar en el mismo sistema de archivos para restaurar de forma segura. Pida a su proveedor que configure allí el almacenamiento privado."
+
+msgid "The staged backup failed verification. The original image was left unchanged."
+msgstr "La copia preparada no superó la verificación. La imagen original no se modificó."
+
+msgid "The original WebP backup could not be created."
+msgstr "No se pudo crear la copia de seguridad del WebP original."

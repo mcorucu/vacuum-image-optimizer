@@ -8,6 +8,8 @@
 namespace VacuumImageOptimizer\Engine;
 
 use VacuumImageOptimizer\Backup\BackupManager;
+use VacuumImageOptimizer\Backup\BackupMigrator;
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
 use VacuumImageOptimizer\Media\DerivativeLibrary;
 use VacuumImageOptimizer\Frontend\DerivativeResolver;
 use VacuumImageOptimizer\Settings\CompressionSettings;
@@ -94,6 +96,23 @@ class WebPGenerator {
 	 */
 	public function generate( int $attachment_id ): array {
 		$attachment_id = absint( $attachment_id );
+		if ( 0 === $attachment_id ) {
+			return $this->generate_locked( $attachment_id );
+		}
+		if ( ! AttachmentOperationLock::acquire( $attachment_id ) ) {
+			$result = $this->get_base_result( $attachment_id );
+			$result['message'] = __( 'WebP generation failed.', 'vacuum-image-optimizer' );
+			return $result;
+		}
+		try {
+			return $this->generate_locked( $attachment_id );
+		} finally {
+			AttachmentOperationLock::release( $attachment_id );
+		}
+	}
+
+	private function generate_locked( int $attachment_id ): array {
+		$attachment_id = absint( $attachment_id );
 		$result        = $this->get_base_result( $attachment_id );
 
 		if ( 0 === $attachment_id ) {
@@ -149,7 +168,7 @@ class WebPGenerator {
 		if ( CompressionSettings::is_backups_enabled() ) {
 			$backup_path = $this->ensure_backup_copy( $attachment_id, $source_path );
 			if ( '' === $backup_path ) {
-				return $this->fail( $result, __( 'The original image backup could not be created.', 'vacuum-image-optimizer' ) );
+				return $this->fail( $result, $this->backup_manager->get_storage_diagnostic() );
 			}
 
 			update_post_meta( $attachment_id, '_vacimg_backup_path', $backup_path );
@@ -337,7 +356,7 @@ class WebPGenerator {
 	private function optimize_webp_source( int $attachment_id, string $source_path, int $source_size, array $result ): array {
 		$backup_path = $this->ensure_backup_copy( $attachment_id, $source_path );
 		if ( '' === $backup_path ) {
-			return $this->fail( $result, __( 'The original WebP backup could not be created.', 'vacuum-image-optimizer' ) );
+			return $this->fail( $result, $this->backup_manager->get_storage_diagnostic() );
 		}
 
 		update_post_meta( $attachment_id, '_vacimg_backup_path', $backup_path );
@@ -442,6 +461,11 @@ class WebPGenerator {
 	 * @return string
 	 */
 	private function ensure_backup_copy( int $attachment_id, string $source_path ): string {
+		$migration = ( new BackupMigrator( $this->backup_manager ) )->migrate_attachment( $attachment_id );
+		if ( empty( $migration['ok'] ) ) {
+			return '';
+		}
+
 		$source_hash = is_readable( $source_path ) ? hash_file( 'sha256', $source_path ) : false;
 		if ( ! is_string( $source_hash ) || '' === $source_hash ) {
 			return '';
@@ -450,7 +474,7 @@ class WebPGenerator {
 		$existing_backup = get_post_meta( $attachment_id, '_vacimg_backup_path', true );
 		if ( is_string( $existing_backup )
 			&& '' !== $existing_backup
-			&& $this->backup_manager->is_valid_backup_path( $existing_backup )
+			&& $this->backup_manager->is_attachment_backup_path( $existing_backup, $attachment_id )
 			&& is_file( $existing_backup )
 			&& is_readable( $existing_backup ) ) {
 			$existing_backup = wp_normalize_path( $existing_backup );
@@ -489,7 +513,7 @@ class WebPGenerator {
 			return '';
 		}
 
-		if ( ! $this->backup_manager->is_valid_backup_path( $backup_path ) || ! copy( $source_path, $backup_path ) ) {
+		if ( ! $this->backup_manager->is_attachment_backup_path( $backup_path, $attachment_id ) || ! copy( $source_path, $backup_path ) ) {
 			if ( is_file( $backup_path ) ) {
 				wp_delete_file( $backup_path );
 			}
@@ -514,24 +538,6 @@ class WebPGenerator {
 	 * @return string
 	 */
 	private function build_backup_path( int $attachment_id, string $source_path ): string {
-		if ( ! $this->backup_manager->ensure_backup_directory() ) {
-			return '';
-		}
-
-		$uploads          = wp_upload_dir();
-		$uploads_basedir  = isset( $uploads['basedir'] ) ? wp_normalize_path( (string) $uploads['basedir'] ) : '';
-		$backup_directory = wp_normalize_path( $this->backup_manager->get_backup_directory() );
-		$source_path      = wp_normalize_path( $source_path );
-
-		if ( '' !== $uploads_basedir && 0 === strpos( $source_path, trailingslashit( $uploads_basedir ) ) ) {
-			$relative = ltrim( substr( $source_path, strlen( trailingslashit( $uploads_basedir ) ) ), '/' );
-			$parts    = array_filter( array_map( 'sanitize_file_name', explode( '/', $relative ) ) );
-
-			if ( ! empty( $parts ) ) {
-				return trailingslashit( $backup_directory ) . implode( '/', $parts );
-			}
-		}
-
 		return wp_normalize_path( $this->backup_manager->create_backup_path( $attachment_id, $source_path ) );
 	}
 
