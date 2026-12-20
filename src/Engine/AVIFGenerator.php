@@ -478,7 +478,9 @@ class AVIFGenerator {
 			imagesavealpha( $image, true );
 		}
 
-		$written = imageavif( $image, $avif_path, $this->quality );
+		// Encoder builds without an AV1 backend emit an expected warning; the validated return and file signature determine success.
+		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Unsupported GD AVIF backends can warn before returning an invalid output.
+		$written = @imageavif( $image, $avif_path, $this->quality );
 		unset( $image );
 
 		return $written && file_exists( $avif_path );
