@@ -123,7 +123,7 @@ function vio_upload_image( string $format = 'jpg', int $variant = 0, int $qualit
 	return (int) $id;
 }
 
-function vio_upload_fixture( string $filename ): int {
+function vio_upload_fixture( string $filename, bool $skip_core_metadata = false ): int {
 	$filename = basename( $filename );
 	$source   = __DIR__ . '/fixtures/' . $filename;
 	$extension = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
@@ -137,17 +137,32 @@ function vio_upload_fixture( string $filename ): int {
 		throw new RuntimeException( 'Could not copy the synthetic image fixture into uploads.' );
 	}
 
-	$id = media_handle_sideload(
-		[
-			'name'     => $filename,
-			'tmp_name' => $path,
-			'type'     => $mime_types[ $extension ],
-			'error'    => 0,
-			'size'     => filesize( $path ),
-		],
-		0,
-		'Vacuum QA fixture ' . $filename
-	);
+	if ( $skip_core_metadata ) {
+		// Keep animated WebP fixtures out of Core's GD decoder so this assertion targets the plugin's animation safety gate.
+		$id = wp_insert_attachment(
+			[
+				'post_mime_type' => $mime_types[ $extension ],
+				'post_title'     => 'Vacuum QA fixture ' . $filename,
+				'post_status'    => 'inherit',
+			],
+			$path,
+			0,
+			true,
+			false
+		);
+	} else {
+		$id = media_handle_sideload(
+			[
+				'name'     => $filename,
+				'tmp_name' => $path,
+				'type'     => $mime_types[ $extension ],
+				'error'    => 0,
+				'size'     => filesize( $path ),
+			],
+			0,
+			'Vacuum QA fixture ' . $filename
+		);
+	}
 	if ( is_wp_error( $id ) ) {
 		throw new RuntimeException( 'WordPress could not import the synthetic fixture: ' . $id->get_error_message() );
 	}
@@ -249,6 +264,7 @@ vio_test( 'AVIF generation uses an available encoder or preserves the source whe
 	vio_assert( false !== strpos( $message, 'not available' ), 'AVIF generation failed for a reason other than an unavailable encoder: ' . $message );
 	vio_assert( hash_file( 'sha256', $vio_main_path ) === $vio_original_hash, 'The unavailable AVIF path changed the original source.' );
 	vio_assert( '' === (string) get_post_meta( $vio_main_id, '_vacimg_avif_path', true ), 'The unavailable AVIF path registered an output.' );
+	vio_assert( ! is_file( (string) ( $vio_avif_result['avif_path'] ?? '' ) ), 'An invalid AVIF output remained on disk after the encoder failed.' );
 } );
 
 vio_test( 'PNG upload receives valid server-side metadata and responsive modern derivatives', static function () {
@@ -291,14 +307,18 @@ vio_test( 'derivative generation is idempotent for a ready source', static funct
 	vio_assert( $before === get_post_meta( $vio_main_id, '_vacimg_derivatives', true ), 'An idempotent pass changed the derivative registry.' );
 } );
 
-vio_test( 'Accept negotiation honors MIME tokens and q-values', static function () use ( $vio_main_id, $vio_main_path ) {
+vio_test( 'Accept negotiation honors MIME tokens and q-values', static function () use ( $vio_main_id, $vio_main_path, $vio_avif_result ) {
 	$original_url = (string) wp_get_attachment_url( $vio_main_id );
 	$_SERVER['HTTP_ACCEPT'] = 'image/avif;q=0, IMAGE/WEBP;Q=0.5';
 	$webp = ( new DeliveryEngine() )->diagnostic_candidate( $vio_main_id, $vio_main_path, $original_url );
 	vio_assert( false !== strpos( $webp, '.webp' ), 'The client accepting WebP but refusing AVIF did not receive WebP.' );
 	$_SERVER['HTTP_ACCEPT'] = 'image/avif;q=1.0, image/webp;q=0.2';
 	$avif = ( new DeliveryEngine() )->diagnostic_candidate( $vio_main_id, $vio_main_path, $original_url );
-	vio_assert( false !== strpos( $avif, '.avif' ), 'The higher-quality AVIF preference was ignored.' );
+	if ( ! empty( $vio_avif_result['success'] ) ) {
+		vio_assert( false !== strpos( $avif, '.avif' ), 'The higher-quality AVIF preference was ignored.' );
+	} else {
+		vio_assert( false !== strpos( $avif, '.webp' ), 'WebP fallback was not selected when this runtime cannot generate AVIF.' );
+	}
 	$_SERVER['HTTP_ACCEPT'] = 'image/avif;q=0, image/webp;q=0';
 	$none = ( new DeliveryEngine() )->diagnostic_candidate( $vio_main_id, $vio_main_path, $original_url );
 	vio_assert( $none === $original_url, 'The server selected a format the client explicitly rejected.' );
@@ -484,7 +504,7 @@ vio_test( 'animation inspection distinguishes GIF and WebP frames and rejects ma
 } );
 
 vio_test( 'animated WebP sources are preserved and flattened AVIF derivatives are never delivered', static function () {
-	$id = vio_upload_fixture( 'animated-source.webp' );
+	$id = vio_upload_fixture( 'animated-source.webp', true );
 	$source_path = (string) get_attached_file( $id );
 	$source_hash = hash_file( 'sha256', $source_path );
 	vio_assert( 'animated' === ImageFormat::get_webp_safety( $source_path ), 'The uploaded WebP fixture lost its animation marker.' );

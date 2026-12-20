@@ -224,7 +224,14 @@ class AVIFGenerator {
 
 		$avif_size = filesize( $avif_path );
 		if ( false === $avif_size ) {
+			wp_delete_file( $avif_path );
 			return $this->fail( $result, __( 'The generated AVIF file size could not be read.', 'vacuum-image-optimizer' ) );
+		}
+
+		// GD may report success even when no AVIF encoder is available, leaving an invalid output file.
+		if ( 0 === $avif_size || 'image/avif' !== wp_get_image_mime( $avif_path ) ) {
+			wp_delete_file( $avif_path );
+			return $this->fail( $result, __( 'The AVIF encoder is not available or returned an invalid file.', 'vacuum-image-optimizer' ) );
 		}
 
 		$result = $this->complete_result( $result, (int) $avif_size, $engine_used, __( 'AVIF image generated successfully.', 'vacuum-image-optimizer' ) );
