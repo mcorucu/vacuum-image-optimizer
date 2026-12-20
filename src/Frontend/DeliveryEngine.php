@@ -68,11 +68,28 @@ class DeliveryEngine {
 		if ( 0 === absint( $attachment_id ) || ! preg_match( '/\ssrc=(["\'])(.*?)\1/i', $image, $match ) ) {
 			return $image;
 		}
-		$url = $this->resolve_url( absint( $attachment_id ), $this->url_to_upload_path( $match[2] ), $match[2] );
-		if ( $url === $match[2] ) {
+
+		$src_url = $this->resolve_url( absint( $attachment_id ), $this->url_to_upload_path( $match[2] ), $match[2] );
+		if ( $src_url !== $match[2] ) {
+			$image = str_replace( $match[0], ' src=' . $match[1] . esc_url( $src_url ) . $match[1], $image );
+		}
+
+		$processor = new \WP_HTML_Tag_Processor( $image );
+		if ( ! $processor->next_tag( 'IMG' ) ) {
 			return $image;
 		}
-		return str_replace( $match[0], ' src=' . $match[1] . esc_url( $url ) . $match[1], $image );
+
+		$srcset = $processor->get_attribute( 'srcset' );
+		$width  = absint( $processor->get_attribute( 'width' ) );
+		$height = absint( $processor->get_attribute( 'height' ) );
+		if ( is_string( $srcset ) && '' !== $srcset && $width > 0 && $height > 0 ) {
+			$resolved_srcset = wp_get_attachment_image_srcset( absint( $attachment_id ), [ $width, $height ] );
+			if ( is_string( $resolved_srcset ) && '' !== $resolved_srcset ) {
+				$processor->set_attribute( 'srcset', $resolved_srcset );
+			}
+		}
+
+		return $processor->get_updated_html();
 	}
 
 	public function send_cache_header(): void {

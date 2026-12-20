@@ -156,7 +156,7 @@ class AjaxController {
 		check_ajax_referer( 'vacimg_queue_ajax', 'nonce' );
 		$this->verify_capability();
 
-		$queue_id = isset( $_POST['queue_id'] ) ? absint( $_POST['queue_id'] ) : 0;
+		$queue_id = isset( $_POST['queue_id'] ) && ( is_string( $_POST['queue_id'] ) || is_int( $_POST['queue_id'] ) ) && ctype_digit( (string) wp_unslash( $_POST['queue_id'] ) ) ? absint( $_POST['queue_id'] ) : 0;
 		if ( 0 === $queue_id || ! $this->queue_manager->retry_job( $queue_id ) ) {
 			$message = ( $queue_id > 0 && $this->queue_manager->is_retry_exhausted( $queue_id ) )
 				? sprintf(

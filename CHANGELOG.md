@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.3
+
+- Hardens animated GIF and WebP handling so unsafe sources keep their original fallback.
+- Aligns responsive derivatives with editor MIME support and removes only safe, same-directory temporary fallbacks.
+- Makes REST upload metadata processing idempotent and waits for persisted metadata before optimization.
+- Handles multisite upload quotas and unavailable image editors without unsafe writes or false failures.
+- Removes deprecated image-resource cleanup calls for current PHP runtimes.
+
 ## 1.2.2
 
 - Revalidates derivative byte sizes and atomically regenerates stale responsive derivatives after source changes.

@@ -14,6 +14,7 @@ use VacuumImageOptimizer\Admin\Onboarding;
 use VacuumImageOptimizer\Admin\ReportExporter;
 use VacuumImageOptimizer\Backup\BackupCleanup;
 use VacuumImageOptimizer\Backup\BackupManager;
+use VacuumImageOptimizer\Backup\BackupMigrator;
 use VacuumImageOptimizer\Core\Installer;
 use VacuumImageOptimizer\Media\AttachmentActions;
 use VacuumImageOptimizer\Media\LibraryIntegration;
@@ -212,6 +213,24 @@ class Plugin {
 	}
 
 	/**
+	 * Run a bounded legacy-backup batch only on the plugin administration screen.
+	 *
+	 * @return void
+	 */
+	public function maybe_migrate_legacy_backups(): void {
+		$page                = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$method              = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : '';
+		$migration_requested = isset( $_GET['vacimg_migrate_backups'] ) && '1' === sanitize_key( wp_unslash( $_GET['vacimg_migrate_backups'] ) );
+
+		if ( ! $migration_requested || 'GET' !== $method || wp_doing_ajax() || 'vacuum-image-optimizer' !== $page || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		check_admin_referer( 'vacimg_migrate_backups' );
+		( new BackupMigrator( $this->backup_manager ) )->run_batch();
+	}
+
+	/**
 	 * Register admin-only hooks.
 	 *
 	 * @return void
@@ -236,7 +255,7 @@ class Plugin {
 		add_action( 'admin_enqueue_scripts', [ $this->assets, 'enqueue' ] );
 		add_action( 'admin_init', [ Installer::class, 'maybe_upgrade' ] );
 		add_action( 'admin_init', [ $this->compression_settings, 'register' ] );
-		add_action( 'admin_init', [ $this->backup_manager, 'ensure_backup_directory' ] );
+		add_action( 'admin_init', array( $this, 'maybe_migrate_legacy_backups' ), 20 );
 		add_action( 'admin_init', [ $this->media_library, 'register' ] );
 		add_action( 'admin_init', [ $this->attachment_actions, 'register' ] );
 	}

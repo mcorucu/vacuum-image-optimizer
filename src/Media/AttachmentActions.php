@@ -11,6 +11,7 @@ use VacuumImageOptimizer\Engine\WebPGenerator;
 use VacuumImageOptimizer\Engine\AVIFGenerator;
 use VacuumImageOptimizer\Engine\RestoreEngine;
 use VacuumImageOptimizer\Settings\CompressionSettings;
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
 use VacuumImageOptimizer\Frontend\ResponsiveDerivativeGenerator;
 
 defined( 'ABSPATH' ) || exit;
@@ -102,7 +103,7 @@ class AttachmentActions {
 	 */
 	public function handle_action(): void {
 		$action        = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
-		$attachment_id = isset( $_GET['attachment_id'] ) ? absint( $_GET['attachment_id'] ) : 0;
+		$attachment_id = isset( $_GET['attachment_id'] ) && ( is_string( $_GET['attachment_id'] ) || is_int( $_GET['attachment_id'] ) ) && ctype_digit( (string) wp_unslash( $_GET['attachment_id'] ) ) ? absint( $_GET['attachment_id'] ) : 0;
 
 		if ( ! isset( $this->actions[ $action ] ) || 0 === $attachment_id ) {
 			$this->redirect_with_notice( 'invalid', '', 'error' );
@@ -148,37 +149,54 @@ class AttachmentActions {
 			$this->redirect_with_notice( 'restore_error', (string) $result['message'], 'error' );
 		}
 
-		if ( 'vacimg_generate_avif' === $action ) {
-			$avif_generator = new AVIFGenerator();
-			$avif_result    = $avif_generator->generate( $attachment_id );
+		if ( ! AttachmentOperationLock::acquire( $attachment_id ) ) {
+			$notice  = 'restore_error';
+			$message = __( 'The original image could not be restored safely from backup.', 'vacuum-image-optimizer' );
+			if ( 'vacimg_generate_avif' === $action ) {
+				$notice  = 'avif_error';
+				$message = __( 'AVIF generation failed with the available image engines.', 'vacuum-image-optimizer' );
+			} elseif ( 'vacimg_restore_original' !== $action ) {
+				$notice  = 'webp_error';
+				$message = __( 'WebP generation failed.', 'vacuum-image-optimizer' );
+			}
+			$this->redirect_with_notice( $notice, $message, 'error' );
+		}
 
-			if ( ! empty( $avif_result['success'] ) ) {
+		try {
+			if ( 'vacimg_generate_avif' === $action ) {
+				$avif_generator = new AVIFGenerator();
+				$avif_result    = $avif_generator->generate( $attachment_id );
+
+				if ( ! empty( $avif_result['success'] ) ) {
+					( new ResponsiveDerivativeGenerator() )->generate( $attachment_id );
+					$this->redirect_with_notice( 'avif_success', (string) $avif_result['message'], 'success' );
+				}
+
+				$this->redirect_with_notice( 'avif_error', (string) $avif_result['message'], 'error' );
+			}
+
+			$generator = new WebPGenerator();
+
+			if ( 'vacimg_regenerate_webp' === $action ) {
+				if ( ! $generator->delete_existing_webp( $attachment_id ) ) {
+					$this->redirect_with_notice( 'regenerate_error', __( 'Existing WebP file could not be deleted before regeneration.', 'vacuum-image-optimizer' ), 'error' );
+				}
+			}
+
+			$result    = $generator->generate( $attachment_id );
+
+			if ( ! empty( $result['success'] ) ) {
 				( new ResponsiveDerivativeGenerator() )->generate( $attachment_id );
-				$this->redirect_with_notice( 'avif_success', (string) $avif_result['message'], 'success' );
+				$this->redirect_with_notice( 'webp_success', (string) $result['message'], 'success' );
 			}
 
-			$this->redirect_with_notice( 'avif_error', (string) $avif_result['message'], 'error' );
+			$status = get_post_meta( $attachment_id, '_vacimg_status', true );
+			$type   = 'unsupported' === $status ? 'warning' : 'error';
+
+			$this->redirect_with_notice( 'webp_error', (string) $result['message'], $type );
+		} finally {
+			AttachmentOperationLock::release( $attachment_id );
 		}
-
-		$generator = new WebPGenerator();
-
-		if ( 'vacimg_regenerate_webp' === $action ) {
-			if ( ! $generator->delete_existing_webp( $attachment_id ) ) {
-				$this->redirect_with_notice( 'regenerate_error', __( 'Existing WebP file could not be deleted before regeneration.', 'vacuum-image-optimizer' ), 'error' );
-			}
-		}
-
-		$result    = $generator->generate( $attachment_id );
-
-		if ( ! empty( $result['success'] ) ) {
-			( new ResponsiveDerivativeGenerator() )->generate( $attachment_id );
-			$this->redirect_with_notice( 'webp_success', (string) $result['message'], 'success' );
-		}
-
-		$status = get_post_meta( $attachment_id, '_vacimg_status', true );
-		$type   = 'unsupported' === $status ? 'warning' : 'error';
-
-		$this->redirect_with_notice( 'webp_error', (string) $result['message'], $type );
 	}
 
 	/**

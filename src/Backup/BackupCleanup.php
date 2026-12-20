@@ -100,14 +100,14 @@ class BackupCleanup {
 
 			// Safety: only ever touch files inside the plugin backup directory.
 			// This guarantees originals (which live in the uploads root) are never deleted.
-			if ( ! $this->backup_manager->is_valid_backup_path( $backup_path ) ) {
+			if ( ! $this->backup_manager->is_attachment_backup_path( $backup_path, $attachment_id ) ) {
 				$skipped++;
 				continue;
 			}
 
-			// Missing file: clear the now-orphaned reference but count it as skipped.
+			// Preserve the registry when a file is missing so diagnostics and recovery
+			// retain the original reference instead of silently losing it.
 			if ( ! file_exists( $backup_path ) || ! is_file( $backup_path ) ) {
-				$this->forget_backup( $attachment_id );
 				$skipped++;
 				continue;
 			}
@@ -120,7 +120,8 @@ class BackupCleanup {
 				continue;
 			}
 
-			if ( wp_delete_file( $backup_path ) || ! file_exists( $backup_path ) ) {
+			wp_delete_file( $backup_path );
+			if ( ! file_exists( $backup_path ) ) {
 				$this->forget_backup( $attachment_id );
 				$deleted++;
 			} else {

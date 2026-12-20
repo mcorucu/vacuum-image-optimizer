@@ -82,7 +82,7 @@ class Exclusions {
 							<td>
 								<input type="hidden" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[exclude_gif]" value="0">
 								<label class="vacimg-toggle">
-									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[exclude_gif]" value="1" <?php checked( ! empty( $settings['exclude_gif'] ) ); ?>>
+									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[exclude_gif]" value="1" aria-label="<?php esc_attr_e( 'Exclude GIF Animations', 'vacuum-image-optimizer' ); ?>" <?php checked( ! empty( $settings['exclude_gif'] ) ); ?>>
 									<span class="vacimg-toggle__slider"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'When enabled, GIF images are ignored by eligibility detection.', 'vacuum-image-optimizer' ); ?></p>
@@ -93,7 +93,7 @@ class Exclusions {
 							<td>
 								<input type="hidden" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[exclude_svg]" value="0">
 								<label class="vacimg-toggle">
-									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[exclude_svg]" value="1" <?php checked( ! empty( $settings['exclude_svg'] ) ); ?>>
+									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[exclude_svg]" value="1" aria-label="<?php esc_attr_e( 'Exclude SVG Files', 'vacuum-image-optimizer' ); ?>" <?php checked( ! empty( $settings['exclude_svg'] ) ); ?>>
 									<span class="vacimg-toggle__slider"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'When enabled, SVG files are ignored by eligibility detection.', 'vacuum-image-optimizer' ); ?></p>

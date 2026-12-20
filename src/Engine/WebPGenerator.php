@@ -7,11 +7,15 @@
 
 namespace VacuumImageOptimizer\Engine;
 
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
+
 use VacuumImageOptimizer\Backup\BackupManager;
+use VacuumImageOptimizer\Backup\BackupMigrator;
 use VacuumImageOptimizer\Media\DerivativeLibrary;
 use VacuumImageOptimizer\Frontend\DerivativeResolver;
 use VacuumImageOptimizer\Settings\CompressionSettings;
 use VacuumImageOptimizer\Utils\ImageFormat;
+use VacuumImageOptimizer\Utils\UploadQuota;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -94,6 +98,31 @@ class WebPGenerator {
 	 */
 	public function generate( int $attachment_id ): array {
 		$attachment_id = absint( $attachment_id );
+		if ( 0 === $attachment_id ) {
+			return $this->generate_locked( $attachment_id );
+		}
+
+		if ( ! AttachmentOperationLock::acquire( $attachment_id ) ) {
+			$result = $this->get_base_result( $attachment_id );
+			$result['message'] = __( 'WebP generation failed.', 'vacuum-image-optimizer' );
+			return $result;
+		}
+
+		try {
+			return $this->generate_locked( $attachment_id );
+		} finally {
+			AttachmentOperationLock::release( $attachment_id );
+		}
+	}
+
+	/**
+	 * Generate the image while holding the attachment operation lock.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return array<string, bool|float|int|string>
+	 */
+	private function generate_locked( int $attachment_id ): array {
+		$attachment_id = absint( $attachment_id );
 		$result        = $this->get_base_result( $attachment_id );
 
 		if ( 0 === $attachment_id ) {
@@ -145,11 +174,24 @@ class WebPGenerator {
 
 		$result['webp_path'] = $webp_path;
 
+		// Reserve space for both the backup and one bounded derivative write before touching uploads.
+		$existing_webp = is_file( $webp_path ) && is_readable( $webp_path ) && false !== filesize( $webp_path );
+		if ( ! $existing_webp && ! $this->supports_imagick_webp() && ! $this->supports_gd_webp( $mime_type ) ) {
+			return $this->fail( $result, __( 'No available image engine can generate WebP on this server.', 'vacuum-image-optimizer' ) );
+		}
+		$quota_reserve = $existing_webp ? 0 : UploadQuota::estimate_image_write_bytes( $source_path, (int) $source_size );
+		if ( CompressionSettings::is_backups_enabled() ) {
+			$quota_reserve = UploadQuota::sum_bytes( $quota_reserve, (int) $source_size );
+		}
+		if ( ! UploadQuota::can_write( $quota_reserve ) ) {
+			return $this->fail( $result, UploadQuota::get_blocked_message(), 'quota' );
+		}
+
 		// Skip backup creation entirely when backups are disabled; existing backups are left untouched.
 		if ( CompressionSettings::is_backups_enabled() ) {
 			$backup_path = $this->ensure_backup_copy( $attachment_id, $source_path );
 			if ( '' === $backup_path ) {
-				return $this->fail( $result, __( 'The original image backup could not be created.', 'vacuum-image-optimizer' ) );
+				return $this->fail( $result, $this->backup_manager->get_storage_diagnostic() );
 			}
 
 			update_post_meta( $attachment_id, '_vacimg_backup_path', $backup_path );
@@ -335,9 +377,13 @@ class WebPGenerator {
 	 * @return array<string, bool|float|int|string>
 	 */
 	private function optimize_webp_source( int $attachment_id, string $source_path, int $source_size, array $result ): array {
+		if ( ! UploadQuota::can_write( UploadQuota::sum_bytes( $source_size, UploadQuota::estimate_image_write_bytes( $source_path, $source_size ) ) ) ) {
+			return $this->fail( $result, UploadQuota::get_blocked_message(), 'quota' );
+		}
+
 		$backup_path = $this->ensure_backup_copy( $attachment_id, $source_path );
 		if ( '' === $backup_path ) {
-			return $this->fail( $result, __( 'The original WebP backup could not be created.', 'vacuum-image-optimizer' ) );
+			return $this->fail( $result, $this->backup_manager->get_storage_diagnostic() );
 		}
 
 		update_post_meta( $attachment_id, '_vacimg_backup_path', $backup_path );
@@ -442,6 +488,11 @@ class WebPGenerator {
 	 * @return string
 	 */
 	private function ensure_backup_copy( int $attachment_id, string $source_path ): string {
+		$migration = ( new BackupMigrator( $this->backup_manager ) )->migrate_attachment( $attachment_id );
+		if ( empty( $migration['ok'] ) ) {
+			return '';
+		}
+
 		$source_hash = is_readable( $source_path ) ? hash_file( 'sha256', $source_path ) : false;
 		if ( ! is_string( $source_hash ) || '' === $source_hash ) {
 			return '';
@@ -507,31 +558,13 @@ class WebPGenerator {
 	}
 
 	/**
-	 * Build a backup path under uploads/vacimg-backups while preserving upload relative path when possible.
+	 * Build a private attachment backup path.
 	 *
 	 * @param int    $attachment_id Attachment ID.
 	 * @param string $source_path Source image path.
 	 * @return string
 	 */
 	private function build_backup_path( int $attachment_id, string $source_path ): string {
-		if ( ! $this->backup_manager->ensure_backup_directory() ) {
-			return '';
-		}
-
-		$uploads          = wp_upload_dir();
-		$uploads_basedir  = isset( $uploads['basedir'] ) ? wp_normalize_path( (string) $uploads['basedir'] ) : '';
-		$backup_directory = wp_normalize_path( $this->backup_manager->get_backup_directory() );
-		$source_path      = wp_normalize_path( $source_path );
-
-		if ( '' !== $uploads_basedir && 0 === strpos( $source_path, trailingslashit( $uploads_basedir ) ) ) {
-			$relative = ltrim( substr( $source_path, strlen( trailingslashit( $uploads_basedir ) ) ), '/' );
-			$parts    = array_filter( array_map( 'sanitize_file_name', explode( '/', $relative ) ) );
-
-			if ( ! empty( $parts ) ) {
-				return trailingslashit( $backup_directory ) . implode( '/', $parts );
-			}
-		}
-
 		return wp_normalize_path( $this->backup_manager->create_backup_path( $attachment_id, $source_path ) );
 	}
 
@@ -685,7 +718,7 @@ class WebPGenerator {
 		}
 
 		$written = imagewebp( $image, $webp_path, $this->quality );
-		imagedestroy( $image );
+		unset( $image );
 
 		return $written && file_exists( $webp_path );
 	}

@@ -4,9 +4,9 @@ Author URI: https://mcorucu.com
 Plugin URI: https://mcorucu.com/en/projects/vacuum-image-optimizer
 Tags: image optimization, webp, avif, compression, lazy load
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,7 @@ Images are optimized locally on your own WordPress server. Vacuum does not use a
 * Compression profiles and adjustable quality
 * GIF and SVG eligibility exclusions
 * Reports dashboard with detailed CSV export
-* WordPress 7.1.4 compatibility, PHP 8.1–8.3 readiness, and copyable System Status diagnostics
+* WordPress 7.2 compatibility, PHP 8.1–8.6 readiness, and copyable System Status diagnostics
 * Interface language selector with 9 bundled translations
 * Clean, accessible, mobile-responsive admin UI
 
@@ -111,6 +111,13 @@ WordPress 6.2+ and PHP 8.1+. WebP/AVIF generation requires the Imagick or GD ext
 7. Localization — built-in interface-language selector.
 
 == Changelog ==
+
+= 1.2.3 =
+* Hardens animated GIF and WebP handling so unsafe sources keep their original fallback.
+* Aligns responsive derivatives with editor MIME support and removes only safe, same-directory temporary fallbacks.
+* Makes REST upload metadata processing idempotent and waits for persisted metadata before optimization.
+* Handles multisite upload quotas and unavailable image editors without unsafe writes or false failures.
+* Removes deprecated image-resource cleanup calls for current PHP runtimes.
 
 = 1.2.2 =
 * Revalidates registered derivative byte sizes and regenerates stale derivatives atomically after source changes.
@@ -166,6 +173,9 @@ WordPress 6.2+ and PHP 8.1+. WebP/AVIF generation requires the Imagick or GD ext
 * Full internationalization with 9 bundled languages and an interface-language selector.
 
 == Upgrade Notice ==
+
+= 1.2.3 =
+Improves WordPress 7.2 media-upload compatibility, animated-image safety, responsive derivative generation, and no-encoder handling.
 
 = 1.2.2 =
 Hardens derivative validation and regeneration, backup/restore behavior, Accept negotiation, CSV exports, queue insertion, and per-attachment authorization.

@@ -11,6 +11,7 @@ use VacuumImageOptimizer\Engine\AVIFGenerator;
 use VacuumImageOptimizer\Engine\WebPGenerator;
 use VacuumImageOptimizer\Frontend\ResponsiveDerivativeGenerator;
 use VacuumImageOptimizer\Settings\CompressionSettings;
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -90,42 +91,50 @@ class QueueProcessor {
 				continue;
 			}
 
-			// Atomically claim the job. If another concurrent batch already took
-			// it, the claim fails and we skip it — no job is processed twice.
-			if ( ! $this->queue_manager->claim_job( $queue_id ) ) {
+			if ( ! AttachmentOperationLock::acquire( $attachment_id ) ) {
 				continue;
 			}
 
-			$processed++;
-
 			try {
-				$result = $this->webp_generator->generate( $attachment_id );
-
-				if ( ! empty( $result['success'] ) ) {
-					// AVIF is a parallel format: an AVIF failure must not fail the job.
-					$this->maybe_generate_avif( $attachment_id );
-					$this->responsive_generator->generate( $attachment_id );
-					if ( 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_auto_status', true ) ) {
-						update_post_meta( $attachment_id, '_vacimg_auto_status', 'optimized' );
-						update_post_meta( $attachment_id, '_vacimg_auto_processed_at', current_time( 'mysql' ) );
-					}
-					$this->queue_manager->mark_completed( $queue_id );
-					$completed++;
+				// Atomically claim the job. If another concurrent batch already took
+				// it, the claim fails and we skip it — no job is processed twice.
+				if ( ! $this->queue_manager->claim_job( $queue_id ) ) {
 					continue;
 				}
 
-				$message = isset( $result['message'] ) ? (string) $result['message'] : __( 'WebP generation failed.', 'vacuum-image-optimizer' );
-				$this->queue_manager->mark_failed( $queue_id, $message );
-				if ( 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_auto_status', true ) ) {
-					update_post_meta( $attachment_id, '_vacimg_auto_status', 'failed' );
+				$processed++;
+
+				try {
+					$result = $this->webp_generator->generate( $attachment_id );
+
+					if ( ! empty( $result['success'] ) ) {
+						// AVIF is a parallel format: an AVIF failure must not fail the job.
+						$this->maybe_generate_avif( $attachment_id );
+						$this->responsive_generator->generate( $attachment_id );
+						if ( 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_auto_status', true ) ) {
+							update_post_meta( $attachment_id, '_vacimg_auto_status', 'optimized' );
+							update_post_meta( $attachment_id, '_vacimg_auto_processed_at', current_time( 'mysql' ) );
+						}
+						$this->queue_manager->mark_completed( $queue_id );
+						$completed++;
+						continue;
+					}
+
+					$message = isset( $result['message'] ) ? (string) $result['message'] : __( 'WebP generation failed.', 'vacuum-image-optimizer' );
+					$this->queue_manager->mark_failed( $queue_id, $message );
+					if ( 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_auto_status', true ) ) {
+						update_post_meta( $attachment_id, '_vacimg_auto_status', 'failed' );
+					}
+					$failed++;
+				} catch ( \Throwable $throwable ) {
+					$this->queue_manager->mark_failed( $queue_id, $throwable->getMessage() );
+					if ( 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_auto_status', true ) ) {
+						update_post_meta( $attachment_id, '_vacimg_auto_status', 'failed' );
+					}
+					$failed++;
 				}
-				$failed++;
-			} catch ( \Throwable $throwable ) {
-				$this->queue_manager->mark_failed( $queue_id, $throwable->getMessage() );
-				if ( 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_auto_status', true ) ) {
-					update_post_meta( $attachment_id, '_vacimg_auto_status', 'failed' );
-				}
-				$failed++;
+			} finally {
+				AttachmentOperationLock::release( $attachment_id );
 			}
 		}
 

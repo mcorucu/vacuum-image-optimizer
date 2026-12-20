@@ -24,7 +24,7 @@ class DeliveryMigrationAjax {
 	public function status(): void { $this->verify(); wp_send_json_success( $this->migration->get_state() ); }
 	public function diagnostics(): void {
 		$this->verify();
-		$id = isset( $_POST['attachment_id'] ) ? absint( $_POST['attachment_id'] ) : 0;
+		$id = isset( $_POST['attachment_id'] ) && ( is_string( $_POST['attachment_id'] ) || is_int( $_POST['attachment_id'] ) ) && ctype_digit( (string) wp_unslash( $_POST['attachment_id'] ) ) ? absint( $_POST['attachment_id'] ) : 0;
 		if ( 0 === $id || 'attachment' !== get_post_type( $id ) ) { wp_send_json_error( [ 'message' => __( 'Select a valid attachment.', 'vacuum-image-optimizer' ) ], 400 ); }
 		wp_send_json_success( $this->migration->inspect( $id ) );
 	}
