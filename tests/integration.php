@@ -522,7 +522,12 @@ vio_test( 'animated WebP sources are preserved and flattened AVIF derivatives ar
 	$static_id = vio_upload_image( 'jpg', 11, 94 );
 	$static_avif = ( new AVIFGenerator() )->generate( $static_id );
 	$static_avif_path = (string) ( $static_avif['avif_path'] ?? '' );
-	vio_assert( ! empty( $static_avif['success'] ) && is_file( $static_avif_path ), 'The runtime could not build an AVIF fixture for the legacy-delivery check.' );
+	if ( empty( $static_avif['success'] ) ) {
+		vio_assert( false !== strpos( (string) ( $static_avif['message'] ?? '' ), 'not available' ), 'The runtime failed AVIF generation for an unexpected reason.' );
+		vio_assert( ! is_file( $static_avif_path ), 'The unavailable AVIF encoder left an invalid output file.' );
+		return;
+	}
+	vio_assert( is_file( $static_avif_path ), 'The runtime reported AVIF success without creating a fixture.' );
 	$flattened_path = $source_path . '.legacy-flat.avif';
 	vio_assert( copy( $static_avif_path, $flattened_path ), 'Could not create the legacy flattened-derivative fixture.' );
 	$source_relative = DerivativeResolver::relative_path( $source_path );
