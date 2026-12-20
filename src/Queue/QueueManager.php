@@ -7,6 +7,7 @@
 
 namespace VacuumImageOptimizer\Queue;
 
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
 use VacuumImageOptimizer\Utils\ImageFormat;
 
 defined( 'ABSPATH' ) || exit;
@@ -574,6 +575,87 @@ class QueueManager {
 		}
 
 		return false !== $updated;
+	}
+
+	/**
+	 * Requeue processing jobs abandoned beyond the stale-worker safety window.
+	 *
+	 * The per-attachment database lock protects a worker that is still active.
+	 * The conditional update also checks the original start time so a row that
+	 * changed after selection cannot be reset by this recovery pass.
+	 *
+	 * @param int $stale_after_seconds Minimum age before a processing row is examined.
+	 * @param int $limit               Maximum rows to examine in one pass.
+	 * @return int Number of jobs returned to pending.
+	 */
+	public function recover_stale_jobs( int $stale_after_seconds = 900, int $limit = 50 ): int {
+		global $wpdb;
+
+		$stale_after_seconds = max( 60, min( 86400, absint( $stale_after_seconds ) ) );
+		$limit               = max( 1, min( 100, absint( $limit ) ) );
+		$table               = $this->get_escaped_table_name();
+		$jobs                = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT id, attachment_id, started_at
+				FROM %i
+				WHERE status = %s
+					AND started_at IS NOT NULL
+					AND started_at < DATE_SUB( %s, INTERVAL %d SECOND )
+				ORDER BY started_at ASC, id ASC
+				LIMIT %d',
+				$table,
+				'processing',
+				current_time( 'mysql' ),
+				$stale_after_seconds,
+				$limit
+			)
+		);
+
+		if ( ! is_array( $jobs ) ) {
+			return 0;
+		}
+
+		$recovered = 0;
+		foreach ( $jobs as $job ) {
+			$queue_id      = absint( $job->id ?? 0 );
+			$attachment_id = absint( $job->attachment_id ?? 0 );
+			$started_at    = isset( $job->started_at ) ? (string) $job->started_at : '';
+
+			if ( 0 === $queue_id || 0 === $attachment_id || '' === $started_at ) {
+				continue;
+			}
+
+			if ( ! AttachmentOperationLock::acquire( $attachment_id, 0 ) ) {
+				continue;
+			}
+
+			try {
+				$updated = $wpdb->query(
+					$wpdb->prepare(
+						'UPDATE %i
+						SET status = %s, started_at = NULL
+						WHERE id = %d
+							AND attachment_id = %d
+							AND status = %s
+							AND started_at = %s',
+						$table,
+						'pending',
+						$queue_id,
+						$attachment_id,
+						'processing',
+						$started_at
+					)
+				);
+			} finally {
+				AttachmentOperationLock::release( $attachment_id );
+			}
+
+			if ( 1 === $updated ) {
+				++$recovered;
+			}
+		}
+
+		return $recovered;
 	}
 
 	/**

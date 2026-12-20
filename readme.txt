@@ -114,7 +114,7 @@ WordPress 6.2+ and PHP 8.1+. WebP/AVIF generation requires the Imagick or GD ext
 
 New backups use private storage outside the detected web root. If the host cannot provide a writable private location, operations that require a backup stop without replacing the original. Ask your host to configure VACIMG_BACKUP_DIR as an absolute path outside all web roots if needed.
 
-In Backup & Restore, migrate legacy backups in batches until no recorded legacy backups remain. Keep existing backups available for authorized restoration. Safe restore requires private storage on the same filesystem as the original.
+In Backup & Restore, migrate legacy backups in batches until no recorded legacy backups remain. Keep existing backups available for authorized restoration. Safe restore requires private storage on the same filesystem mount as the original.
 
 Legacy backup URLs may remain in proxy or CDN caches after migration. Ask your host to block the legacy backup directory at every serving layer before cache lookup and invalidate the affected cached URLs. Verify anonymous requests cannot retrieve a synthetic canary, then verify authorized restoration and normal media delivery. This update cannot revoke copies already downloaded. Contact your hosting provider for server or cache changes, or use the plugin support forum for help.
 

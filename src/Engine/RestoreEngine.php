@@ -103,7 +103,18 @@ class RestoreEngine {
 		$private_stat = stat( dirname( $backup_path ) );
 		$source_stat  = stat( $original_directory );
 		if ( ! is_array( $private_stat ) || ! is_array( $source_stat ) || ! isset( $private_stat['dev'], $source_stat['dev'] ) || $private_stat['dev'] !== $source_stat['dev'] ) {
-			return $this->result( false, __( 'Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem.', 'vacuum-image-optimizer' ), $attachment_id );
+			return $this->result( false, __( 'Private backup storage and the original must be on the same filesystem mount for a safe restore. Ask your host to configure private storage on that mount.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+
+		// A bind mount can have the same device number while still rejecting
+		// atomic rename. PHP may then copy over a symlink target, so compare the
+		// mount IDs before allowing the staged restore to publish.
+		if ( 'Linux' === PHP_OS_FAMILY ) {
+			$private_mount_id = $this->get_mount_id_for_path( dirname( $backup_path ) );
+			$source_mount_id  = $this->get_mount_id_for_path( $original_directory );
+			if ( null === $private_mount_id || null === $source_mount_id || $private_mount_id !== $source_mount_id ) {
+				return $this->result( false, __( 'Private backup storage and the original must share a filesystem mount for a safe restore. Ask your host to configure private storage on the same mount.', 'vacuum-image-optimizer' ), $attachment_id );
+			}
 		}
 
 		$restore_temp = trailingslashit( dirname( $backup_path ) ) . '.restore-' . wp_generate_password( 32, false, false ) . '.tmp';
@@ -247,6 +258,61 @@ class RestoreEngine {
 		$path = get_attached_file( $derivative_id );
 		$path = is_string( $path ) ? wp_normalize_path( $path ) : '';
 		return '' !== $path && isset( $owned_paths[ $path ] ) && $this->is_safe_upload_path( $path );
+	}
+
+	/**
+	 * Find the most specific Linux mount ID containing a directory path.
+	 *
+	 * @param string $path Absolute directory path.
+	 * @return int|null Mount ID, or null when mount information is unavailable.
+	 */
+	private function get_mount_id_for_path( string $path ): ?int {
+		$real_path = realpath( $path );
+		if ( ! is_string( $real_path ) || ! is_readable( '/proc/self/mountinfo' ) ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read local kernel mount metadata; this is not a remote URL.
+		$mount_info = file_get_contents( '/proc/self/mountinfo' );
+		if ( ! is_string( $mount_info ) ) {
+			return null;
+		}
+
+		$best_mount_id = null;
+		$best_length   = -1;
+		foreach ( explode( "\n", $mount_info ) as $line ) {
+			$separator = strpos( $line, ' - ' );
+			if ( false === $separator ) {
+				continue;
+			}
+
+			$fields = preg_split( '/\s+/', substr( $line, 0, $separator ) );
+			if ( ! is_array( $fields ) || ! isset( $fields[0], $fields[4] ) ) {
+				continue;
+			}
+
+			$mount_point = strtr(
+				$fields[4],
+				array(
+					'\\040' => ' ',
+					'\\011' => "\t",
+					'\\012' => "\n",
+					'\\134' => '\\',
+				)
+			);
+			$mount_point = wp_normalize_path( $mount_point );
+			$matches     = '/' === $mount_point || $real_path === $mount_point || 0 === strpos( $real_path, trailingslashit( $mount_point ) );
+			if ( ! $matches ) {
+				continue;
+			}
+
+			$mount_length = strlen( $mount_point );
+			if ( $mount_length > $best_length ) {
+				$best_mount_id = absint( $fields[0] );
+				$best_length   = $mount_length;
+			}
+		}
+		return null !== $best_mount_id && $best_mount_id > 0 ? $best_mount_id : null;
 	}
 
 	/**

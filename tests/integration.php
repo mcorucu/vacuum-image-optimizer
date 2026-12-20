@@ -645,6 +645,43 @@ vio_test( 'server-side upload metadata is reconciled at shutdown after Core pers
 	}
 } );
 
+vio_test( 'restore never writes through a source symlink outside uploads', static function () {
+	$id       = vio_upload_image( 'jpg', 17, 94 );
+	$source   = wp_normalize_path( (string) get_attached_file( $id ) );
+	$original = hash_file( 'sha256', $source );
+	$backup   = ( new BackupManager() )->create_backup_path( $id, $source );
+	vio_assert( '' !== $backup && copy( $source, $backup ), 'Could not create the symlink restore backup.' );
+	update_post_meta( $id, '_vacimg_backup_path', $backup );
+
+	$outside = sys_get_temp_dir() . '/vio-restore-outside-' . wp_generate_password( 12, false, false ) . '.txt';
+	$sentinel = 'synthetic outside target must remain untouched';
+	vio_assert( false !== file_put_contents( $outside, $sentinel ), 'Could not create the outside target sentinel.' );
+	vio_assert( unlink( $source ) && symlink( $outside, $source ), 'Could not stage the source symlink fixture.' );
+
+	try {
+		$result = ( new RestoreEngine() )->restore( $id );
+		clearstatcache( true, $source );
+		vio_assert( $sentinel === file_get_contents( $outside ), 'Restore wrote backup bytes through a source symlink into an outside target.' );
+
+		if ( ! empty( $result['success'] ) ) {
+			vio_assert( ! is_link( $source ) && hash_equals( $original, hash_file( 'sha256', $source ) ), 'A successful restore did not replace the source symlink with original bytes.' );
+		} else {
+			vio_assert( is_link( $source ) && false !== strpos( (string) ( $result['message'] ?? '' ), 'mount' ), 'Restore failed without preserving the source link or reporting a mount safety condition.' );
+		}
+	} finally {
+		if ( is_link( $source ) ) {
+			unlink( $source );
+		}
+		if ( file_exists( $source ) ) {
+			wp_delete_file( $source );
+		}
+		wp_delete_attachment( $id, true );
+		if ( file_exists( $outside ) ) {
+			unlink( $outside );
+		}
+	}
+} );
+
 vio_test( 'queue rejects duplicate attachment jobs and atomically claims a pending job once', static function () {
 	global $wpdb;
 	$id = vio_upload_image( 'jpg', 6, 94 );
@@ -693,6 +730,96 @@ vio_test( 'attachment operation lock serializes independent workers and supports
 	vio_assert( AttachmentOperationLock::acquire( $id, 0 ), 'Nested generator lock acquisition was not re-entrant.' );
 	vio_assert( AttachmentOperationLock::release( $id ), 'Nested lock depth did not release cleanly.' );
 	vio_assert( AttachmentOperationLock::release( $id ), 'Outer attachment lock did not release cleanly.' );
+} );
+
+vio_test( 'abandoned stale queue jobs are recovered and completed on the next batch', static function () {
+	global $wpdb;
+	$id      = vio_upload_image( 'jpg', 15, 94 );
+	$manager = new QueueManager();
+	$table   = $wpdb->prefix . 'vacimg_queue';
+
+	vio_assert( $manager->add_attachment( $id ), 'Could not add the stale queue fixture.' );
+	$queue_id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE attachment_id = %d", $id ) );
+	vio_assert( $queue_id > 0 && $manager->claim_job( $queue_id ), 'Could not claim the stale queue fixture.' );
+	$wpdb->query(
+		$wpdb->prepare(
+			"UPDATE {$table} SET started_at = DATE_SUB( %s, INTERVAL %d SECOND ) WHERE id = %d AND status = %s",
+			current_time( 'mysql' ),
+			3600,
+			$queue_id,
+			'processing'
+		)
+	);
+
+	vio_assert( 1 === $manager->recover_stale_jobs(), 'An abandoned processing job was not requeued.' );
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT status, started_at FROM {$table} WHERE id = %d", $queue_id ) );
+	vio_assert( 'pending' === (string) $row->status && null === $row->started_at, 'Recovery did not clear the abandoned processing state.' );
+
+	$manager->start_queue();
+	$result = ( new QueueProcessor( $manager ) )->process_batch( 1 );
+	$status = (string) $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE id = %d", $queue_id ) );
+	vio_assert( 1 === absint( $result['completed'] ) && 'completed' === $status, 'The recovered job did not complete on retry.' );
+	wp_delete_attachment( $id, true );
+} );
+
+vio_test( 'stale queue recovery leaves a job processing while its attachment lock is held', static function () {
+	global $wpdb;
+	$id      = vio_upload_image( 'jpg', 16, 94 );
+	$manager = new QueueManager();
+	$table   = $wpdb->prefix . 'vacimg_queue';
+
+	vio_assert( $manager->add_attachment( $id ), 'Could not add the locked stale queue fixture.' );
+	$queue_id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE attachment_id = %d", $id ) );
+	vio_assert( $queue_id > 0 && $manager->claim_job( $queue_id ), 'Could not claim the locked stale queue fixture.' );
+	$wpdb->query(
+		$wpdb->prepare(
+			"UPDATE {$table} SET started_at = DATE_SUB( %s, INTERVAL %d SECOND ) WHERE id = %d AND status = %s",
+			current_time( 'mysql' ),
+			3600,
+			$queue_id,
+			'processing'
+		)
+	);
+
+	$host   = (string) $wpdb->dbhost;
+	$port   = (int) ini_get( 'mysqli.default_port' );
+	$socket = null;
+	if ( preg_match( '/^(.+):([0-9]+)$/', $host, $matches ) ) {
+		$host = $matches[1];
+		$port = absint( $matches[2] );
+	} elseif ( preg_match( '/^([^:]+):(.+)$/', $host, $matches ) ) {
+		$host   = $matches[1];
+		$socket = $matches[2];
+	}
+	$connection = mysqli_init();
+	vio_assert( $connection instanceof mysqli && $connection->real_connect( $host, $wpdb->dbuser, $wpdb->dbpassword, $wpdb->dbname, $port, $socket ), 'Could not open the active-worker QA database connection.' );
+
+	$name = AttachmentOperationLock::get_lock_name( $id );
+	$lock = $connection->prepare( 'SELECT GET_LOCK( ?, 0 )' );
+	$lock->bind_param( 's', $name );
+	$lock->execute();
+	$lock->bind_result( $acquired );
+	$lock->fetch();
+	$lock->close();
+	vio_assert( '1' === (string) $acquired, 'Could not acquire the active-worker fixture lock.' );
+
+	try {
+		vio_assert( 0 === $manager->recover_stale_jobs(), 'A live worker job was requeued while its attachment lock was held.' );
+		$status = (string) $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE id = %d", $queue_id ) );
+		vio_assert( 'processing' === $status, 'The locked job did not remain processing.' );
+	} finally {
+		$release = $connection->prepare( 'SELECT RELEASE_LOCK( ? )' );
+		$release->bind_param( 's', $name );
+		$release->execute();
+		$release->close();
+		$connection->close();
+	}
+
+	vio_assert( 1 === $manager->recover_stale_jobs(), 'A stale job was not requeued after its active lock was released.' );
+	$status = (string) $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE id = %d", $queue_id ) );
+	vio_assert( 'pending' === $status, 'The unlocked stale job did not return to pending.' );
+	$manager->remove_attachment( $id );
+	wp_delete_attachment( $id, true );
 } );
 
 vio_test( 'restore cancels a pending optimization job and keeps the original bytes', static function () {

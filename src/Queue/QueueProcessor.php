@@ -77,7 +77,8 @@ class QueueProcessor {
 
 		$batch_size = $batch_size ?? (int) VACIMG_QUEUE_BATCH_SIZE;
 		$batch_size = max( 1, min( 50, absint( $batch_size ) ) );
-		$jobs       = $this->queue_manager->get_pending_jobs( $batch_size );
+		$this->queue_manager->recover_stale_jobs();
+		$jobs = $this->queue_manager->get_pending_jobs( $batch_size );
 
 		$processed = 0;
 		$completed = 0;
