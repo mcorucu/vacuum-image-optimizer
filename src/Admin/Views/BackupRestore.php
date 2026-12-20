@@ -89,14 +89,14 @@ class BackupRestore {
 							<td>
 								<input type="hidden" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[enable_backups]" value="0">
 								<label class="vacimg-toggle">
-									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[enable_backups]" value="1" <?php checked( $backups_on ); ?>>
+									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[enable_backups]" value="1" aria-label="<?php esc_attr_e( 'Enable Backups', 'vacuum-image-optimizer' ); ?>" <?php checked( $backups_on ); ?>>
 									<span class="vacimg-toggle__slider"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'Keep a copy of each original image before generating optimized formats so it can be restored later.', 'vacuum-image-optimizer' ); ?></p>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Backup Retention', 'vacuum-image-optimizer' ); ?></th>
+							<th scope="row"><label for="vacimg-backup-retention-days"><?php esc_html_e( 'Backup Retention', 'vacuum-image-optimizer' ); ?></label></th>
 							<td>
 								<input type="number" min="0" max="3650" step="1"
 									id="vacimg-backup-retention-days"

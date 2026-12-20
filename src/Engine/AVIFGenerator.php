@@ -7,11 +7,14 @@
 
 namespace VacuumImageOptimizer\Engine;
 
+use VacuumImageOptimizer\Utils\AttachmentOperationLock;
+
 use VacuumImageOptimizer\Backup\BackupManager;
 use VacuumImageOptimizer\Media\DerivativeLibrary;
 use VacuumImageOptimizer\Frontend\DerivativeResolver;
 use VacuumImageOptimizer\Settings\CompressionSettings;
 use VacuumImageOptimizer\Utils\ImageFormat;
+use VacuumImageOptimizer\Utils\UploadQuota;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -97,6 +100,31 @@ class AVIFGenerator {
 	 */
 	public function generate( int $attachment_id ): array {
 		$attachment_id = absint( $attachment_id );
+		if ( 0 === $attachment_id ) {
+			return $this->generate_locked( $attachment_id );
+		}
+
+		if ( ! AttachmentOperationLock::acquire( $attachment_id ) ) {
+			$result = $this->get_base_result( $attachment_id );
+			$result['message'] = __( 'AVIF generation failed with the available image engines.', 'vacuum-image-optimizer' );
+			return $result;
+		}
+
+		try {
+			return $this->generate_locked( $attachment_id );
+		} finally {
+			AttachmentOperationLock::release( $attachment_id );
+		}
+	}
+
+	/**
+	 * Generate the image while holding the attachment operation lock.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 * @return array<string, bool|float|int|string>
+	 */
+	private function generate_locked( int $attachment_id ): array {
+		$attachment_id = absint( $attachment_id );
 		$result        = $this->get_base_result( $attachment_id );
 
 		if ( 0 === $attachment_id ) {
@@ -143,6 +171,12 @@ class AVIFGenerator {
 
 		$result['avif_path'] = $avif_path;
 
+		// AVIF output is rejected when larger than its source; reserve that source-sized bound.
+		if ( ! is_file( $avif_path ) || ! is_readable( $avif_path ) || false === filesize( $avif_path ) ) {
+			if ( ! UploadQuota::can_write( UploadQuota::estimate_image_write_bytes( $source_path, (int) $source_size ) ) ) {
+				return $this->fail( $result, UploadQuota::get_blocked_message() );
+			}
+		}
 		// Do not overwrite an existing AVIF file; refresh metadata instead.
 		if ( file_exists( $avif_path ) && is_readable( $avif_path ) ) {
 			$avif_size = filesize( $avif_path );
@@ -438,7 +472,7 @@ class AVIFGenerator {
 		}
 
 		$written = imageavif( $image, $avif_path, $this->quality );
-		imagedestroy( $image );
+		unset( $image );
 
 		return $written && file_exists( $avif_path );
 	}

@@ -45,7 +45,7 @@ class LazyLoad {
 							<td>
 								<input type="hidden" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[enable_lazy_loading]" value="0">
 								<label class="vacimg-toggle">
-									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[enable_lazy_loading]" value="1" <?php checked( ! empty( $settings['enable_lazy_loading'] ) ); ?>>
+									<input type="checkbox" name="<?php echo esc_attr( CompressionSettings::OPTION_NAME ); ?>[enable_lazy_loading]" value="1" aria-label="<?php esc_attr_e( 'Enable Lazy Loading', 'vacuum-image-optimizer' ); ?>" <?php checked( ! empty( $settings['enable_lazy_loading'] ) ); ?>>
 									<span class="vacimg-toggle__slider"></span>
 								</label>
 								<p class="description"><?php esc_html_e( 'Add native browser loading="lazy" to frontend images. No JavaScript is used.', 'vacuum-image-optimizer' ); ?></p>

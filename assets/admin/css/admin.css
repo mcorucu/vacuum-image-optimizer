@@ -4,18 +4,18 @@
  */
 
 :root {
-	--vacimg-primary: #22C55E;
-	--vacimg-primary-dark: #16A34A;
-	--vacimg-secondary: #3B82F6;
-	--vacimg-tertiary: #A855F7;
+	--vacimg-primary: #15803D;
+	--vacimg-primary-dark: #166534;
+	--vacimg-secondary: #1D4ED8;
+	--vacimg-tertiary: #7E22CE;
 	--vacimg-surface: #F3F4F6;
 	--vacimg-background: #FFFFFF;
-	--vacimg-success: #22C55E;
+	--vacimg-success: #166534;
 	--vacimg-warning: #F59E0B;
-	--vacimg-error: #EF4444;
-	--vacimg-info: #3B82F6;
+	--vacimg-error: #B91C1C;
+	--vacimg-info: #1D4ED8;
 	--vacimg-text: #111827;
-	--vacimg-muted: #6B7280;
+	--vacimg-muted: #4B5563;
 	--vacimg-border: #E5E7EB;
 	--vacimg-radius: 20px;
 	--vacimg-radius-small: 14px;
@@ -380,6 +380,11 @@
 
 .vacimg-table-wrap {
 	overflow-x: auto;
+}
+
+.vacimg-table-wrap:focus-visible {
+	outline: 2px solid var(--vacimg-primary);
+	outline-offset: 2px;
 }
 
 .vacimg-failed-jobs td,
@@ -869,6 +874,7 @@
 }
 
 .vacimg-quick-actions .vacimg-button {
+	box-sizing: border-box;
 	width: 100%;
 }
 

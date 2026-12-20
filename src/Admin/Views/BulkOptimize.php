@@ -63,7 +63,7 @@ class BulkOptimize {
 					<?php $this->render_static_stat( __( 'Skipped', 'vacuum-image-optimizer' ), $stats_service->get_skipped_images() ); ?>
 					<?php $this->render_static_stat( __( 'Total Saved', 'vacuum-image-optimizer' ), size_format( $stats_service->get_space_saved(), 2 ) ); ?>
 				</div>
-				<div class="vacimg-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( (string) $percent ); ?>">
+				<div class="vacimg-progress" role="progressbar" aria-label="<?php esc_attr_e( 'Queue Progress', 'vacuum-image-optimizer' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo esc_attr( (string) $percent ); ?>">
 					<div class="vacimg-progress__bar" data-vacimg-progress-bar style="width: <?php echo esc_attr( (string) $percent ); ?>%;"></div>
 				</div>
 				<p class="vacimg-progress-label"><strong data-vacimg-progress-percent><?php echo esc_html( (string) $percent ); ?>%</strong></p>
@@ -71,13 +71,13 @@ class BulkOptimize {
 
 			<div class="vacimg-card">
 				<div class="vacimg-card-header-inline">
-					<h2><?php esc_html_e( 'Failed Jobs', 'vacuum-image-optimizer' ); ?></h2>
+					<h2 id="vacimg-failed-jobs-heading"><?php esc_html_e( 'Failed Jobs', 'vacuum-image-optimizer' ); ?></h2>
 					<div class="vacimg-button-row">
 						<button type="button" class="vacimg-button vacimg-button--secondary vacimg-button--small" data-vacimg-queue-action="retry-failed"><?php esc_html_e( 'Retry Failed', 'vacuum-image-optimizer' ); ?></button>
 						<button type="button" class="vacimg-button vacimg-button--secondary vacimg-button--small" data-vacimg-queue-action="clear-failed"><?php esc_html_e( 'Clear Failed', 'vacuum-image-optimizer' ); ?></button>
 					</div>
 				</div>
-				<div class="vacimg-table-wrap">
+				<div class="vacimg-table-wrap" role="region" tabindex="0" aria-labelledby="vacimg-failed-jobs-heading">
 					<table class="widefat striped vacimg-failed-jobs">
 						<thead>
 							<tr>

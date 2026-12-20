@@ -1,0 +1,63 @@
+{
+  "pillow": "10.2.0",
+  "webp_animation": true,
+  "avif": false,
+  "fixtures": [
+    {
+      "file": "animated-source.gif",
+      "bytes": 877,
+      "sha256": "08983e511d69bcd14a5b05a06fd8764a16794798850dbf4045941d5ef6dd4663",
+      "frames": 2,
+      "format": "GIF"
+    },
+    {
+      "file": "animated-source.webp",
+      "bytes": 709636,
+      "sha256": "1bc634448dccad1274b39b15a574d5dfc1d5fdbc4b62e38bc44668a11c57af98",
+      "frames": 3,
+      "format": "WEBP"
+    },
+    {
+      "file": "malformed.webp",
+      "bytes": 21,
+      "sha256": "d9139d00cf0fdb08a3e11f3adb3d85e4a03474cfc32141beaadba16114b20de8",
+      "decode": "rejected"
+    },
+    {
+      "file": "static-source.gif",
+      "bytes": 431,
+      "sha256": "bcd5a940429ddca043399ed91d43d5d7a75891716849b1c83502d3cb5180cb5a",
+      "frames": 1,
+      "format": "GIF"
+    },
+    {
+      "file": "static-source.webp",
+      "bytes": 1190,
+      "sha256": "b5644b069fd4f28640aeb9dcc21c509958802af313bbbbf299211c9416808db9",
+      "frames": 1,
+      "format": "WEBP"
+    },
+    {
+      "file": "transparent.png",
+      "bytes": 584,
+      "sha256": "f79801a4c84098bdf616e119e7a0f4d743e4d638822067cbd19b86a16d67876c"
+    },
+    {
+      "file": "zero-byte.webp",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "decode": "rejected"
+    },
+    {
+      "file": "no-encoder.jpg",
+      "bytes": 697,
+      "sha256": "a39bf476488163b51e50b2a06992e57f8ef6cff48f0631ef9b592031f67bbde4",
+      "format": "JPEG",
+      "dimensions": [
+        24,
+        16
+      ],
+      "purpose": "Valid source fixture for a WordPress runtime with no GD or Imagick"
+    }
+  ]
+}

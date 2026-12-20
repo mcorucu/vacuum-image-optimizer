@@ -6,7 +6,7 @@ Tags: image optimization, webp, avif, compression, lazy load
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,13 @@ In Backup & Restore, migrate legacy backups in batches until no recorded legacy 
 Legacy backup URLs may remain in proxy or CDN caches after migration. Ask your host to block the legacy backup directory at every serving layer before cache lookup and invalidate the affected cached URLs. Verify anonymous requests cannot retrieve a synthetic canary, then verify authorized restoration and normal media delivery. This update cannot revoke copies already downloaded. Contact your hosting provider for server or cache changes, or use the plugin support forum for help.
 
 == Changelog ==
+
+= 1.2.4 =
+* Hardens animated GIF and WebP handling so unsafe sources keep their original fallback.
+* Aligns responsive derivatives with editor MIME support and removes only safe, same-directory temporary fallbacks.
+* Makes REST upload metadata processing idempotent and waits for persisted metadata before optimization.
+* Handles multisite upload quotas and unavailable image editors without unsafe writes or false failures.
+* Removes deprecated image-resource cleanup calls for current PHP runtimes.
 
 = 1.2.3 =
 * Improved original backup privacy with protected storage and verified legacy migration.

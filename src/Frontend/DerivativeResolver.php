@@ -8,6 +8,7 @@
 namespace VacuumImageOptimizer\Frontend;
 
 use VacuumImageOptimizer\Settings\CompressionSettings;
+use VacuumImageOptimizer\Utils\ImageFormat;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -81,6 +82,9 @@ class DerivativeResolver {
 		$registry    = self::get_registry( $attachment_id );
 		$source_key  = self::relative_path( $source_path );
 		$entry       = $registry[ $source_key ][ $format ] ?? null;
+		if ( is_file( $source_path ) && 'image/webp' === wp_get_image_mime( $source_path ) && 'static' !== ImageFormat::get_webp_safety( $source_path ) ) {
+			return '';
+		}
 
 		// Backward-compatible full-size metadata from 1.0.x/1.1.x is imported lazily.
 		if ( ! is_array( $entry ) && '' !== $source_key && basename( $source_path ) === basename( (string) get_attached_file( $attachment_id ) ) ) {
