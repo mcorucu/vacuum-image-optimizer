@@ -116,7 +116,12 @@ class QueueProcessor {
 							update_post_meta( $attachment_id, '_vacimg_auto_status', 'optimized' );
 							update_post_meta( $attachment_id, '_vacimg_auto_processed_at', current_time( 'mysql' ) );
 						}
-						$this->queue_manager->mark_completed( $queue_id );
+						if ( ! $this->queue_manager->mark_completed( $queue_id ) ) {
+							// The image was optimized, but a failed state write must not be reported as a completed queue job.
+							$this->queue_manager->mark_failed( $queue_id, __( 'Optimization finished, but the queue could not save its completion state.', 'vacuum-image-optimizer' ) );
+							++$failed;
+							continue;
+						}
 						$completed++;
 						continue;
 					}

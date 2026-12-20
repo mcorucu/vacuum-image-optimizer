@@ -174,13 +174,25 @@ class WebPGenerator {
 			update_post_meta( $attachment_id, '_vacimg_backup_path', $backup_path );
 		}
 
-		if ( file_exists( $webp_path ) && is_readable( $webp_path ) ) {
+		if ( is_file( $webp_path ) && ! is_link( $webp_path ) && is_readable( $webp_path ) && 'image/webp' === wp_get_image_mime( $webp_path ) ) {
 			$webp_size = filesize( $webp_path );
 			if ( false !== $webp_size ) {
 				$result = $this->complete_result( $result, (int) $webp_size, 'existing', __( 'Existing WebP file found. Metadata was refreshed.', 'vacuum-image-optimizer' ) );
 				$this->save_success_metadata( $result );
 
 				return $result;
+			}
+		}
+
+		// Interrupted encoders can leave a partial file or symlink at the expected derivative path.
+		if ( file_exists( $webp_path ) || is_link( $webp_path ) ) {
+			if ( is_dir( $webp_path ) && ! is_link( $webp_path ) ) {
+				return $this->fail( $result, __( 'The WebP output path is occupied by a directory.', 'vacuum-image-optimizer' ) );
+			}
+
+			wp_delete_file( $webp_path );
+			if ( file_exists( $webp_path ) || is_link( $webp_path ) ) {
+				return $this->fail( $result, __( 'The incomplete WebP output could not be removed safely.', 'vacuum-image-optimizer' ) );
 			}
 		}
 
