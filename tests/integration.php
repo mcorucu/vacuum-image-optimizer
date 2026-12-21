@@ -992,7 +992,7 @@ vio_test( 'modern-format migration is idempotent across completed reruns', stati
 	}
 } );
 
-vio_test( 'attachment deletion removes plugin derivatives but preserves its backup', static function () {
+vio_test( 'attachment deletion removes plugin derivatives and its owned backup', static function () {
 	$id = vio_upload_image( 'jpg', 8, 94 );
 	$path = (string) get_attached_file( $id );
 	$generated = ( new WebPGenerator() )->generate( $id );
@@ -1011,7 +1011,7 @@ vio_test( 'attachment deletion removes plugin derivatives but preserves its back
 		vio_assert( ! get_post( $derivative_id ), 'Deleting the source left its derivative attachment in the Media Library.' );
 	}
 	vio_assert( ! file_exists( $path ), 'WordPress did not delete the source file.' );
-	vio_assert( is_file( $backup ), 'Source deletion removed an existing backup.' );
+	vio_assert( ! file_exists( $backup ), 'Deleting the source left its attachment-owned private backup orphaned.' );
 } );
 
 

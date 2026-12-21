@@ -46,7 +46,9 @@ switch ($request['op']) {
         $method = strtoupper((string) ($request['method'] ?? 'GET'));
         $path = (string) ($request['path'] ?? '/');
         if ('' === $path || '/' !== $path[0] || false !== strpos($path, "\r") || false !== strpos($path, "\n")) { fwrite(STDERR, 'invalid HTTP path'); exit(12); }
-        $headers = ['Host: localhost', 'Connection: close'];
+        $request_host = (string) ( $request['host'] ?? wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ?? 'localhost' );
+        $request_host = preg_replace( '/[^a-z0-9.\-:]/i', '', $request_host );
+        $headers = ['Host: ' . ( '' !== $request_host ? $request_host : 'localhost' ), 'Connection: close'];
         $cookie_parts = [];
         foreach ((array) ($request['cookies'] ?? []) as $cookie_pair) {
             if (is_array($cookie_pair) && 2 === count($cookie_pair)) {
@@ -175,7 +177,7 @@ switch ($request['op']) {
         switch_to_blog($other_site);
         try { $other_admin = user_can($other, 'manage_options'); } finally { restore_current_blog(); }
         $other_denied_here = !user_can($other, 'manage_options');
-        $emit(['site_id' => $site, 'other_site_id' => $other_site, 'other_path' => wp_parse_url(get_home_url($other_site, '/'), PHP_URL_PATH),
+        $emit(['site_id' => $site, 'other_site_id' => $other_site, 'other_path' => wp_parse_url(get_home_url($other_site, '/'), PHP_URL_PATH), 'other_host' => wp_parse_url(get_home_url($other_site, '/'), PHP_URL_HOST),
             'super' => is_super_admin($super), 'other_admin' => $other_admin,
             'other_denied_here' => $other_denied_here, 'original_admins' => $admin_list]);
         break;

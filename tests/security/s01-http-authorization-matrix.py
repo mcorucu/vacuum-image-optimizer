@@ -45,7 +45,7 @@ OPTION_KEYS = [
 def run_checked(args, **kwargs):
     result = subprocess.run(args, capture_output=True, text=True, **kwargs)
     if result.returncode:
-        raise RuntimeError("QA helper failed with exit " + str(result.returncode))
+        raise RuntimeError("QA helper failed with exit " + str(result.returncode) + ": " + result.stderr[-400:])
     return result.stdout
 
 
@@ -68,8 +68,10 @@ def container_ip(container):
     return out
 
 
-def http_request(ip, method, path, fields=None, session=None, referer=None):
+def http_request(ip, method, path, fields=None, session=None, referer=None, host=None):
     payload = {"op": "http", "method": method, "path": path, "fields": fields or [], "referer": referer or ""}
+    if host:
+        payload["host"] = host
     if session:
         payload["cookies"] = session["cookies"]
     return php_op(HTTP_CONTAINER, HTTP_HELPER, payload)

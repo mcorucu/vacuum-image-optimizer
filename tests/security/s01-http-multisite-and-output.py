@@ -29,7 +29,7 @@ def main():
     def check(name, response, status, extra=True):
         results.append({"test":name,"status":response["status"],"expected_status":status,
                         "content_type":response.get("content_type"),"cache_control":response.get("cache_control"),
-                        "body_sha256":response.get("body_sha256"),"pass":response["status"]==status and bool(extra)})
+                        "body_sha256":response.get("body_sha256"),"error_text":response.get("error_text",""),"pass":response["status"]==status and bool(extra)})
     try:
         auth=h({"op":"bootstrap","suffix":secrets.token_hex(4),"fixture_id":a.fixture_id})
         snapshot=h({"op":"snapshot","fixture_id":a.fixture_id})
@@ -54,7 +54,7 @@ def main():
             results.append({"test":"other-site.denied.side-effects","pass":m.volatile_equal(before,after)})
             subpath=(setup["other_path"] or "/").rstrip("/")
             response=m.http_request("","POST",subpath+"/wp-admin/admin-ajax.php",
-                [("action","vacimg_migration_status"),("nonce",other["nonces"]["queue"])],other)
+                [("action","vacimg_migration_status"),("nonce",other["nonces"]["queue"])],other,host=setup["other_host"])
             check("other-site.authorized.own-site-status",response,200,response.get("json_success") is True)
         else:
             response=m.http_request("","GET","/wp-admin/upload.php?"+urllib.parse.urlencode({

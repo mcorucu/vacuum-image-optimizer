@@ -75,5 +75,11 @@ add_action( 'plugins_loaded', [ Plugin::class, 'instance' ] );
 // Activation hook.
 register_activation_hook( VACIMG_PLUGIN_FILE, [ Installer::class, 'activate' ] );
 
+// Initialize isolated plugin tables and settings for sites created after network activation.
+add_action( 'wp_initialize_site', array( Installer::class, 'initialize_new_site' ), 10, 1 );
+
 // Deactivation hook.
 register_deactivation_hook( VACIMG_PLUGIN_FILE, [ Uninstaller::class, 'deactivate' ] );
+
+// Drop plugin-owned per-site tables when WordPress removes a network site.
+add_action( 'wp_uninitialize_site', array( Uninstaller::class, 'uninitialize_site' ), 20 );

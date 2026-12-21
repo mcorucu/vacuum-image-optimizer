@@ -14,6 +14,7 @@ use VacuumImageOptimizer\Media\DerivativeLibrary;
 use VacuumImageOptimizer\Frontend\DerivativeResolver;
 use VacuumImageOptimizer\Settings\CompressionSettings;
 use VacuumImageOptimizer\Utils\ImageFormat;
+use VacuumImageOptimizer\Utils\UploadQuota;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -163,6 +164,13 @@ class WebPGenerator {
 		}
 
 		$result['webp_path'] = $webp_path;
+
+		// Do not start a new upload-side derivative when the current site lacks quota headroom.
+		if ( ! is_file( $webp_path ) || ! is_readable( $webp_path ) || 'image/webp' !== wp_get_image_mime( $webp_path ) ) {
+			if ( ! UploadQuota::can_write( UploadQuota::estimate_image_write_bytes( $source_path, (int) $source_size ) ) ) {
+				return $this->fail( $result, UploadQuota::get_blocked_message() );
+			}
+		}
 
 		// Skip backup creation entirely when backups are disabled; existing backups are left untouched.
 		if ( CompressionSettings::is_backups_enabled() ) {

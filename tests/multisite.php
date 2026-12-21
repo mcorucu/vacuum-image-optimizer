@@ -154,7 +154,7 @@ try {
 		$path = wp_normalize_path( (string) get_attached_file( $second_id ) );
 		$before = hash_file( 'sha256', $path );
 		$allowed_filter = static function () { return 4; };
-		$used_filter = static function () { return 3.0; };
+		$used_filter = static function () { return 4 - ( 64 / MB_IN_BYTES ); };
 		add_filter( 'get_space_allowed', $allowed_filter, 99 );
 		add_filter( 'pre_get_space_used', $used_filter, 99 );
 		$available = (int) get_upload_space_available();

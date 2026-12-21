@@ -31,8 +31,9 @@ final class AttachmentOperationLock {
 	public static function get_lock_name( int $attachment_id ): string {
 		global $wpdb;
 
-		$prefix = isset( $wpdb->base_prefix ) ? (string) $wpdb->base_prefix : (string) $wpdb->prefix;
-		return 'vacimg_image_' . md5( $prefix . ':' . absint( $attachment_id ) );
+		$prefix  = isset( $wpdb->prefix ) ? (string) $wpdb->prefix : (string) $wpdb->base_prefix;
+		$blog_id = function_exists( 'get_current_blog_id' ) ? absint( get_current_blog_id() ) : 1;
+		return 'vacimg_image_' . md5( $prefix . ':' . $blog_id . ':' . absint( $attachment_id ) );
 	}
 
 	/**
