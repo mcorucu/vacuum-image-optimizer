@@ -30,7 +30,7 @@ class BulkOptimize {
 		$percent       = $this->get_progress_percent( $stats );
 		?>
 		<div class="vacimg-bulk" data-vacimg-queue>
-			<div class="vacimg-notice" data-vacimg-queue-notice hidden></div>
+			<div class="vacimg-notice" data-vacimg-queue-notice role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
 			<div class="vacimg-card">
 				<h2><?php esc_html_e( 'Bulk Optimization', 'vacuum-image-optimizer' ); ?></h2>
@@ -48,7 +48,7 @@ class BulkOptimize {
 			<div class="vacimg-card">
 				<div class="vacimg-card-header-inline">
 					<h2><?php esc_html_e( 'Queue Progress', 'vacuum-image-optimizer' ); ?></h2>
-					<span class="vacimg-badge" data-vacimg-queue-state><?php echo esc_html( ucfirst( (string) $stats['state'] ) ); ?></span>
+					<span class="vacimg-badge" data-vacimg-queue-state role="status" aria-live="polite" aria-atomic="true"><?php echo esc_html( ucfirst( (string) $stats['state'] ) ); ?></span>
 				</div>
 				<div class="vacimg-queue-stats">
 					<?php $this->render_stat( 'total', __( 'Total', 'vacuum-image-optimizer' ), $stats['total'] ); ?>
@@ -106,7 +106,7 @@ class BulkOptimize {
 				<button type="button" class="vacimg-button vacimg-button--secondary" data-vacimg-migration-action="cancel"><?php esc_html_e( 'Cancel', 'vacuum-image-optimizer' ); ?></button>
 				<button type="button" class="vacimg-button vacimg-button--secondary" data-vacimg-migration-action="retry"><?php esc_html_e( 'Retry Failed', 'vacuum-image-optimizer' ); ?></button>
 			</div>
-			<div class="vacimg-notice" data-vacimg-migration-notice hidden></div>
+			<div class="vacimg-notice" data-vacimg-migration-notice role="status" aria-live="polite" aria-atomic="true" hidden></div>
 			<div class="vacimg-queue-stats">
 				<?php foreach ( [ 'scanned' => __( 'Attachments scanned', 'vacuum-image-optimizer' ), 'ready' => __( 'Delivery-ready', 'vacuum-image-optimizer' ), 'partial' => __( 'Partially ready', 'vacuum-image-optimizer' ), 'missing' => __( 'No modern derivatives', 'vacuum-image-optimizer' ), 'stale' => __( 'Stale records', 'vacuum-image-optimizer' ), 'estimated_operations' => __( 'Estimated operations', 'vacuum-image-optimizer' ) ] as $key => $label ) : ?>
 					<div class="vacimg-queue-stat"><span class="vacimg-queue-stat__number" data-vacimg-migration-stat="<?php echo esc_attr( $key ); ?>">0</span><span class="vacimg-queue-stat__label"><?php echo esc_html( $label ); ?></span></div>

@@ -89,6 +89,11 @@
 	box-shadow: none;
 }
 
+.vacimg-tab:focus-visible {
+	outline: 2px solid var(--vacimg-secondary);
+	outline-offset: 2px;
+}
+
 .vacimg-tab.is-active {
 	background: var(--vacimg-primary);
 	color: #FFFFFF;

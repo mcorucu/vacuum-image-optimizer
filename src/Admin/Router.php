@@ -130,13 +130,12 @@ class Router {
 	 */
 	private function render_tab_nav( string $active_tab ): void {
 		?>
-		<nav class="vacimg-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Vacuum Optimizer Sections', 'vacuum-image-optimizer' ); ?>">
+		<nav class="vacimg-tabs" aria-label="<?php esc_attr_e( 'Vacuum Optimizer Sections', 'vacuum-image-optimizer' ); ?>">
 			<?php foreach ( $this->tabs as $slug => $label ) : ?>
 				<a
 					href="<?php echo esc_url( self::get_tab_url( $slug ) ); ?>"
 					class="vacimg-tab<?php echo ( $slug === $active_tab ) ? ' is-active' : ''; ?>"
-					role="tab"
-					aria-selected="<?php echo ( $slug === $active_tab ) ? 'true' : 'false'; ?>"
+					<?php if ( $slug === $active_tab ) : ?>aria-current="page"<?php endif; ?>
 				>
 					<?php echo esc_html( self::get_tab_label( $slug ) ); ?>
 				</a>

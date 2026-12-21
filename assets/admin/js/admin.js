@@ -195,7 +195,10 @@
 
 			var state = root.querySelector( '[data-vacimg-queue-state]' );
 			if ( state ) {
-				state.textContent = capitalize( stats.state || 'idle' );
+				var nextState = capitalize( stats.state || 'idle' );
+				if ( state.textContent !== nextState ) {
+					state.textContent = nextState;
+				}
 			}
 
 			var progress = root.querySelector( '[data-vacimg-progress-bar]' );
