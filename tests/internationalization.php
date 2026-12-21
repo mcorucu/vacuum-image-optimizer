@@ -36,6 +36,26 @@ $plural_forms = [
 	'ru_RU' => [ hex2bin( 'd09220d0bed187d0b5d180d0b5d0b4d18c20d0b4d0bed0b1d0b0d0b2d0bbd0b5d0bdd0be20256420d0b8d0b7d0bed0b1d180d0b0d0b6d0b5d0bdd0b8d0b52e' ), hex2bin( 'd09220d0bed187d0b5d180d0b5d0b4d18c20d0b4d0bed0b1d0b0d0b2d0bbd0b5d0bdd0be20256420d0b8d0b7d0bed0b1d180d0b0d0b6d0b5d0bdd0b8d18f2e' ), hex2bin( 'd09220d0bed187d0b5d180d0b5d0b4d18c20d0b4d0bed0b1d0b0d0b2d0bbd0b5d0bdd0be20256420d0b8d0b7d0bed0b1d180d0b0d0b6d0b5d0bdd0b8d0b92e' ) ],
 	'tr_TR' => [ hex2bin( '4b75797275c49f612025642067c3b67273656c20656b6c656e64692e' ), hex2bin( '4b75797275c49f612025642067c3b67273656c20656b6c656e64692e' ) ],
 ];
+$ui_labels = [
+	'de_DE' => [
+		'Run Readiness Scan' => 'Bereitschaftsscan ausführen',
+		'Saved' => 'Gespeichert',
+	],
+	'tr_TR' => [
+		'days'       => 'gün',
+		'Generation' => 'Oluşturma',
+		'Off'         => 'Kapalı',
+		'Ready'       => 'Hazır',
+		'Image'       => 'Görsel',
+		'Format'      => 'Biçim',
+		'Saved'       => 'Kaydedildi',
+		'Supported'   => 'Destekleniyor',
+		'OK'          => 'Tamam',
+		'Warning'     => 'Uyarı',
+		'Optimize'    => 'Optimize et',
+		'Restore'     => 'Geri yükle',
+	],
+];
 $plural_cases = [
 	'de_DE' => [ 1 => 0, 2 => 1, 5 => 1 ],
 	'es_ES' => [ 1 => 0, 2 => 1, 5 => 1 ],
@@ -126,6 +146,12 @@ try {
 		];
 		if ( ! is_array( $localized_data ) || $expected_js !== ( $localized_data['i18n'] ?? null ) ) {
 			throw new RuntimeException( 'The localized JavaScript queue payload does not match the selected catalog.' );
+		}
+
+		foreach ( $ui_labels[ $test_locale ] ?? [] as $source_label => $expected_label ) {
+			if ( $expected_label !== __( $source_label, $domain ) ) {
+				throw new RuntimeException( 'A reviewed ' . $test_locale . ' user-facing label failed: ' . $source_label . '.' );
+			}
 		}
 
 		$actual_scan = __( $scan_id, $domain );

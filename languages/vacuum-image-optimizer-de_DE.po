@@ -482,7 +482,7 @@ msgstr ""
 
 #: src/Admin/Views/BulkOptimize.php:102
 msgid "Run Readiness Scan"
-msgstr "Ready Ready Scan ausführen"
+msgstr "Bereitschaftsscan ausführen"
 
 #: src/Admin/Views/BulkOptimize.php:103
 msgid "Start Migration"
@@ -1479,7 +1479,7 @@ msgstr "Original"
 
 #: src/Admin/Views/Reports.php:162
 msgid "Saved"
-msgstr "Gerettet"
+msgstr "Gespeichert"
 
 #: src/Admin/Views/Reports.php:163
 msgid "Percentage"

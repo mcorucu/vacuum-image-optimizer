@@ -327,7 +327,7 @@ msgstr "Yedek saklama süresi"
 
 #: src/Admin/Views/BackupRestore.php:106
 msgid "days"
-msgstr "günler günler günler günler"
+msgstr "gün"
 
 #: src/Admin/Views/BackupRestore.php:107
 msgid ""
@@ -1266,7 +1266,7 @@ msgstr ""
 
 #: src/Admin/Views/Formats.php:82
 msgid "Generation"
-msgstr "Nesil Nesil"
+msgstr "Oluşturma"
 
 #: src/Admin/Views/Formats.php:90
 msgid "Generated AVIF files"
@@ -1323,11 +1323,11 @@ msgstr "Onda"
 #: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:135
 #: src/Admin/Views/Formats.php:136
 msgid "Off"
-msgstr "Off Off Off Off Off"
+msgstr "Kapalı"
 
 #: src/Admin/Views/Formats.php:134 src/Admin/Views/Formats.php:135
 msgid "Ready"
-msgstr "Hazır Hazır Hazır Hazır"
+msgstr "Hazır"
 
 #: src/Admin/Views/Formats.php:134
 msgid "Unavailable"
@@ -1432,11 +1432,11 @@ msgstr "Orijinal Resimler"
 
 #: src/Admin/Views/Reports.php:136 src/Admin/Views/Reports.php:159
 msgid "Image"
-msgstr "Image Image Image"
+msgstr "Görsel"
 
 #: src/Admin/Views/Reports.php:137 src/Media/LibraryIntegration.php:150
 msgid "Format"
-msgstr "Format Format"
+msgstr "Biçim"
 
 #: src/Admin/Views/Reports.php:138
 msgid "Original Size"
@@ -1464,7 +1464,7 @@ msgstr "Orijinal"
 
 #: src/Admin/Views/Reports.php:162
 msgid "Saved"
-msgstr "Saved Saved"
+msgstr "Kaydedildi"
 
 #: src/Admin/Views/Reports.php:163
 msgid "Percentage"
@@ -1636,7 +1636,7 @@ msgstr "Tanıklar"
 
 #: src/Admin/Views/SystemStatus.php:262
 msgid "Supported"
-msgstr "Desteklendi Desteklendi"
+msgstr "Destekleniyor"
 
 #: src/Admin/Views/SystemStatus.php:262
 msgid "Not supported"
@@ -1644,7 +1644,7 @@ msgstr "desteklenmedi"
 
 #: src/Admin/Views/SystemStatus.php:271 src/Admin/Views/SystemStatus.php:279
 msgid "OK"
-msgstr "Tamam tamam"
+msgstr "Tamam"
 
 #: src/Admin/Views/SystemStatus.php:271
 msgid "Recommended upgrade"
@@ -1652,7 +1652,7 @@ msgstr "Önerilen yükseltme"
 
 #: src/Admin/Views/SystemStatus.php:279
 msgid "Warning"
-msgstr "Uyarı Uyarı Uyarı Uyarı"
+msgstr "Uyarı"
 
 #: src/Backup/BackupManager.php:57
 msgid ""
@@ -2028,7 +2028,7 @@ msgstr "Yeniden üretimden önce mevcut WebP dosyası silinemedi."
 
 #: src/Media/AttachmentActions.php:241 src/Media/LibraryIntegration.php:341
 msgid "Optimize"
-msgstr "Optimize Optimize Optimize Optimize"
+msgstr "Optimize et"
 
 #: src/Media/AttachmentActions.php:244
 msgid "Regenerate"
@@ -2036,7 +2036,7 @@ msgstr "Yeniden oluştur"
 
 #: src/Media/AttachmentActions.php:245 src/Media/LibraryIntegration.php:351
 msgid "Restore"
-msgstr "geri yükleme geri yükleme"
+msgstr "Geri yükle"
 
 #: src/Media/AttachmentActions.php:308
 msgid "WebP generation could not be completed."
