@@ -1,858 +1,2280 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Vacuum Image Optimizer 1.2.1\n"
+"Project-Id-Version: Vacuum Image Optimizer 1.2.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vacuum-image-"
+"optimizer\n"
+"POT-Creation-Date: 2026-12-21T13:09:57+00:00\n"
+"PO-Revision-Date: 2026-12-21 12:33+0000\n"
+"Last-Translator: Automated local translation (Argos Translate); no human "
+"review claimed\n"
+"Language-Team: Turkish (automated draft)\n"
+"Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: tr_TR\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: vacuum-image-optimizer\n"
+"X-Translation-Method: Argos Translate 1.11.0 local CPU model; automated "
+"draft\n"
 
-msgid "Scanning library…"
-msgstr "Kütüphane taranıyor…"
-
-msgid "Processing queue…"
-msgstr "Kuyruk işleniyor…"
-
-msgid "The queue request could not be completed."
-msgstr "Kuyruk isteği tamamlanamadı."
-
+#. Plugin Name of the plugin
+#: vacuum-image-optimizer.php:3 src/Admin/Menu.php:46
+#: src/Admin/Views/Dashboard.php:56 src/Media/LibraryIntegration.php:146
 msgid "Vacuum Image Optimizer"
 msgstr "Vacuum Image Optimizer"
 
+#. Plugin URI of the plugin
+#: vacuum-image-optimizer.php:4
+msgid "https://mcorucu.com/en/projects/vacuum-image-optimizer"
+msgstr "https://mcorucu.com/en/projects/vacuum-image-optimizer"
+
+#. Description of the plugin
+#: vacuum-image-optimizer.php:5
+msgid ""
+"Modern image optimization toolkit for WordPress. Generate WebP and AVIF "
+"variants, automate optimization workflows, optimize media libraries in bulk, "
+"improve frontend delivery, and reduce image footprint with a streamlined "
+"optimization pipeline."
+msgstr ""
+"WordPress için modern görüntü optimizasyonu aracıkit. Genrate WebP ve AVIF "
+"varyantları, otomatik optimizasyon iş akışları, medya kütüphanelerini "
+"optimize edin, toplu taşıma ön teslimatını geliştirir ve görüntü ayak izi "
+"azaltır."
+
+#. Author of the plugin
+#: vacuum-image-optimizer.php:7
+msgid "Mehmet Can Orucu"
+msgstr "Mehmet Can Orucu"
+
+#. Author URI of the plugin
+#: vacuum-image-optimizer.php:8
+msgid "https://mcorucu.com"
+msgstr "https://mcorucu.com"
+
+#: src/Admin/Assets.php:115
+msgid "Scanning library…"
+msgstr "Kütüphane taranıyor…"
+
+#: src/Admin/Assets.php:116
+msgid "Processing queue…"
+msgstr "Kuyruk işleniyor…"
+
+#: src/Admin/Assets.php:117
+msgid "The queue request could not be completed."
+msgstr "Kuyruk isteği tamamlanamadı."
+
+#: src/Admin/Assets.php:118
+msgid "The migration request could not be completed."
+msgstr "Taşıma isteği tamamlanamadı."
+
+#: src/Admin/DeliveryMigrationAjax.php:28
+msgid "Select a valid attachment."
+msgstr "Geçerli bir ek seçin."
+
+#: src/Admin/DeliveryMigrationAjax.php:31
+msgid "You are not allowed to manage delivery preparation."
+msgstr "Teslimat hazırlığı yönetmek için izin verilmez."
+
+#: src/Admin/Menu.php:47
 msgid "Vacuum Optimizer"
 msgstr "Vacuum Optimizer"
 
+#: src/Admin/Menu.php:61 src/Admin/Router.php:50
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Üzgünüz, bu sayfaya erişim izniniz yok."
 
-msgid "Modern image optimization for WordPress — WebP &amp; AVIF generation, bulk tools, and clean delivery."
-msgstr "WordPress için modern görsel optimizasyonu — WebP &amp; AVIF üretimi, toplu araçlar ve temiz sunum."
+#: src/Admin/Onboarding.php:74
+msgid "Setup Wizard"
+msgstr "Kurulum Sihirbazı"
 
+#: src/Admin/Onboarding.php:75
+msgid "Skip setup"
+msgstr "Skip install"
+
+#: src/Admin/Onboarding.php:84
+msgid "1. Welcome"
+msgstr "1. Hoşgeldiniz"
+
+#: src/Admin/Onboarding.php:85
+msgid ""
+"Choose safe defaults for local image optimization. You can change everything "
+"later."
+msgstr ""
+"Yerel görüntü optimizasyonu için güvenli varsayılanlar seçin. Daha sonra her "
+"şeyi değiştirebilirsiniz."
+
+#: src/Admin/Onboarding.php:89
+msgid "2. Optimization Mode"
+msgstr "2. Optimizasyon Modu"
+
+#: src/Admin/Onboarding.php:90
+msgid "Safe mode: preserve originals and prefer generated alternatives"
+msgstr ""
+"Güvenli mod: orijinalleri koru ve oluşturulan alternatifleri tercih et."
+
+#: src/Admin/Onboarding.php:91
+msgid "Standard mode: optimize with backups enabled"
+msgstr "Standart mod: yedeklemeler etkin durumdayken optimize et."
+
+#: src/Admin/Onboarding.php:95
+msgid "3. Format Options"
+msgstr "3. Biçim Seçenekleri"
+
+#: src/Admin/Onboarding.php:96 src/Admin/Views/Compression.php:117
+msgid "Enable WebP generation and WebP source optimization"
+msgstr "Enable WebP nesli ve WebP kaynak optimizasyonu"
+
+#: src/Admin/Onboarding.php:97
+msgid "Enable AVIF generation when supported"
+msgstr "Desteklenen AVIF nesli"
+
+#: src/Admin/Onboarding.php:101
+msgid "4. Quality Settings"
+msgstr "4. Kalite Ayarları"
+
+#: src/Admin/Onboarding.php:102
+msgid "JPEG/WebP quality"
+msgstr "JPEG/WebP kaliteli"
+
+#: src/Admin/Onboarding.php:103 src/Admin/Views/Formats.php:98
+msgid "AVIF quality"
+msgstr "AVIF kaliteli"
+
+#: src/Admin/Onboarding.php:107
+msgid "5. Resize Options"
+msgstr "5. Resize Seçenekleri"
+
+#: src/Admin/Onboarding.php:108
+msgid "Optional max width"
+msgstr "Seçmeli max genişliği"
+
+#: src/Admin/Onboarding.php:109
+msgid "Optional max height"
+msgstr "Seçmeli max yükseklik yüksekliği"
+
+#: src/Admin/Onboarding.php:113
+msgid "6. Backup Preference"
+msgstr "6. Yedekleme tercihi"
+
+#: src/Admin/Onboarding.php:114
+msgid "Keep original backups enabled"
+msgstr "Orijinal görüntü yedeklerini etkin tutun."
+
+#: src/Admin/Onboarding.php:118
+msgid "7. Lazy Loading"
+msgstr "7. Lazy Yükleniyor"
+
+#: src/Admin/Onboarding.php:119
+msgid "Enable native browser lazy loading"
+msgstr "Enable yerli tarayıcı tembel yükleme"
+
+#: src/Admin/Onboarding.php:123
+msgid "8. Finish"
+msgstr "8."
+
+#: src/Admin/Onboarding.php:125
+msgid "Save settings"
+msgstr "Kaydet ayarları"
+
+#: src/Admin/Onboarding.php:126
+msgid "Go to Bulk Optimize"
+msgstr "Bulk Optimize"
+
+#: src/Admin/Onboarding.php:127
+msgid "Go to Dashboard"
+msgstr "Dashboard'a git"
+
+#: src/Admin/Onboarding.php:143 src/Admin/Onboarding.php:181
+msgid "Sorry, you are not allowed to manage setup."
+msgstr "Üzgünüm, kurulumu yönetmek için izin verilmez."
+
+#: src/Admin/ReportExporter.php:78
+msgid "Sorry, you are not allowed to export reports."
+msgstr "Üzgünüm, raporlar ihraç etmenize izin verilmiyor."
+
+#: src/Admin/Router.php:117
+msgid ""
+"Modern image optimization for WordPress — WebP &amp; AVIF generation, bulk "
+"tools, and clean delivery."
+msgstr ""
+"WordPress için modern görsel optimizasyonu — WebP &amp; AVIF üretimi, toplu "
+"araçlar ve temiz sunum."
+
+#: src/Admin/Router.php:133
 msgid "Vacuum Optimizer Sections"
 msgstr "Vacuum Optimizer Bölümleri"
 
+#: src/Admin/Router.php:156
 msgid "Dashboard"
 msgstr "Kontrol Paneli"
 
+#: src/Admin/Router.php:157 src/Admin/Views/Dashboard.php:66
+#: src/Admin/Views/Dashboard.php:288 src/Admin/Views/Formats.php:146
 msgid "Bulk Optimize"
 msgstr "Toplu Optimizasyon"
 
+#: src/Admin/Router.php:158 src/Admin/Views/Dashboard.php:290
 msgid "WebP & AVIF"
 msgstr "WebP & AVIF"
 
+#: src/Admin/Router.php:159 src/Admin/Views/Dashboard.php:289
 msgid "Compression"
 msgstr "Sıkıştırma"
 
+#: src/Admin/Router.php:160
 msgid "Lazy Load"
 msgstr "Tembel Yükleme"
 
+#: src/Admin/Router.php:161 src/Admin/Views/BackupRestore.php:45
 msgid "Backup & Restore"
 msgstr "Yedekleme ve Geri Yükleme"
 
+#: src/Admin/Router.php:162
 msgid "Exclusions"
 msgstr "Hariç Tutmalar"
 
+#: src/Admin/Router.php:163 src/Admin/Views/Dashboard.php:267
+#: src/Admin/Views/Formats.php:147 src/Admin/Views/Reports.php:47
 msgid "Reports"
 msgstr "Raporlar"
 
+#: src/Admin/Router.php:164 src/Admin/Views/Dashboard.php:68
+#: src/Admin/Views/Dashboard.php:291 src/Admin/Views/Formats.php:148
 msgid "System Status"
 msgstr "Sistem Durumu"
 
+#: src/Admin/Router.php:180
 msgid "This feature is coming soon."
 msgstr "Bu özellik yakında geliyor."
 
+#: src/Admin/Views/BackupRestore.php:31 src/Admin/Views/Exclusions.php:28
+#: src/Admin/Views/LazyLoad.php:28
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr "Üzgünüz, bu ayarları yönetme izniniz yok."
 
-msgid "Backups are disabled. New optimizations will not create restore points, and restore actions for images without an existing backup will be unavailable. Existing backups remain untouched."
-msgstr "Yedekler devre dışı. Yeni optimizasyonlar geri yükleme noktası oluşturmaz ve mevcut yedeği olmayan görseller için geri yükleme işlemleri kullanılamaz. Mevcut yedekler korunur."
-
-msgid "Enable Backups"
-msgstr "Yedeklemeyi Etkinleştir"
-
-msgid "Keep a copy of each original image before generating optimized formats so it can be restored later."
-msgstr "Optimize edilmiş formatları üretmeden önce her orijinal görselin bir kopyasını saklayın; böylece daha sonra geri yüklenebilir."
-
-msgid "Backup Location"
-msgstr "Yedek Konumu"
-
-msgid "Uploads directory unavailable"
-msgstr "Yüklemeler dizini kullanılamıyor"
-
-msgid "Save Settings"
-msgstr "Ayarları Kaydet"
-
-msgid "Bulk Optimization"
-msgstr "Toplu Optimizasyon"
-
-msgid "Scan eligible JPEG and PNG images, then process the queue in safe WordPress AJAX batches."
-msgstr "Uygun JPEG ve PNG görselleri tarayın, ardından kuyruğu güvenli WordPress AJAX gruplarıyla işleyin."
-
-msgid "Scan Library"
-msgstr "Kütüphaneyi Tara"
-
-msgid "Start Queue"
-msgstr "Kuyruğu Başlat"
-
-msgid "Pause Queue"
-msgstr "Kuyruğu Duraklat"
-
-msgid "Resume Queue"
-msgstr "Kuyruğa Devam Et"
-
-msgid "Queue Progress"
-msgstr "Kuyruk İlerlemesi"
-
-msgid "Total"
-msgstr "Toplam"
-
-msgid "Pending"
-msgstr "Bekliyor"
-
-msgid "Processing"
-msgstr "İşleniyor"
-
-msgid "Completed"
-msgstr "Tamamlandı"
-
-msgid "Failed"
-msgstr "Başarısız"
-
-msgid "Failed Jobs"
-msgstr "Başarısız İşler"
-
-msgid "Attachment"
-msgstr "Ek"
-
-msgid "Error"
-msgstr "Hata"
-
-msgid "Attempts"
-msgstr "Deneme"
-
-msgid "Retry"
-msgstr "Yeniden Dene"
-
-msgid "No failed jobs."
-msgstr "Başarısız iş yok."
-
-msgid "Unknown attachment"
-msgstr "Bilinmeyen ek"
-
-msgid "Sorry, you are not allowed to manage compression settings."
-msgstr "Üzgünüz, sıkıştırma ayarlarını yönetme izniniz yok."
-
-msgid "Compression Settings"
-msgstr "Sıkıştırma Ayarları"
-
-msgid "Choose the compression profile and WebP quality used for manual WebP generation and regeneration."
-msgstr "Manuel WebP üretimi ve yeniden üretimi için kullanılan sıkıştırma profilini ve WebP kalitesini seçin."
-
-msgid "Compression Profile"
-msgstr "Sıkıştırma Profili"
-
-msgid "Quality"
-msgstr "Kalite"
-
-msgid "Higher values preserve more visual detail. Lower values usually reduce file size more aggressively."
-msgstr "Yüksek değerler daha fazla görsel ayrıntıyı korur. Düşük değerler genellikle dosya boyutunu daha agresif şekilde küçültür."
-
-msgid "Upload Automation"
-msgstr "Yükleme Otomasyonu"
-
-msgid "Enable auto optimization for new uploads"
-msgstr "Yeni yüklemeler için otomatik optimizasyonu etkinleştir"
-
-msgid "Automatically optimize new JPEG and PNG uploads."
-msgstr "Yeni JPEG ve PNG yüklemelerini otomatik olarak optimize eder."
-
-msgid "Auto optimization mode"
-msgstr "Otomatik optimizasyon modu"
-
-msgid "Queue new uploads"
-msgstr "Yeni yüklemeleri kuyruğa al"
-
-msgid "New uploads are added to the optimization queue. You can process them from Bulk Optimize."
-msgstr "Yeni yüklemeler optimizasyon kuyruğuna eklenir. Bunları Toplu Optimizasyon’dan işleyebilirsiniz."
-
-msgid "Optimize immediately"
-msgstr "Hemen optimize et"
-
-msgid "New uploads are optimized immediately after upload. Large uploads may take longer."
-msgstr "Yeni yüklemeler yüklemeden hemen sonra optimize edilir. Büyük yüklemeler daha uzun sürebilir."
-
-msgid "AVIF Generation"
-msgstr "AVIF Üretimi"
-
-msgid "Enable AVIF Generation"
-msgstr "AVIF Üretimini Etkinleştir"
-
-msgid "AVIF typically provides smaller file sizes than WebP but may require more processing time."
-msgstr "AVIF genellikle WebP’den daha küçük dosya boyutları sağlar ancak daha fazla işlem süresi gerektirebilir."
-
-msgid "AVIF Quality"
-msgstr "AVIF Kalitesi"
-
-msgid "Lower AVIF quality values usually reduce file size further. Range: 0–100."
-msgstr "Daha düşük AVIF kalite değerleri genellikle dosya boyutunu daha da küçültür. Aralık: 0–100."
-
-msgid "Frontend Delivery"
-msgstr "Ön Yüz Sunumu"
-
-msgid "Enable Frontend Delivery"
-msgstr "Ön Yüz Sunumunu Etkinleştir"
-
-msgid "Serve generated WebP/AVIF images on the frontend. Original media files are never modified and the browser always falls back to the original when a derivative is unavailable."
-msgstr "Üretilen WebP/AVIF görsellerini ön yüzde sunar. Orijinal medya dosyaları asla değiştirilmez ve türev kullanılamadığında tarayıcı her zaman orijinale geri döner."
-
-msgid "Preferred Format"
-msgstr "Tercih Edilen Format"
-
-msgid "Auto"
-msgstr "Otomatik"
-
-msgid "AVIF"
-msgstr "AVIF"
-
-msgid "WebP"
-msgstr "WebP"
-
-msgid "Auto: Serve AVIF when available, otherwise WebP, otherwise the original image."
-msgstr "Otomatik: Varsa AVIF, yoksa WebP, o da yoksa orijinal görseli sunar."
-
-msgid "AVIF: Prefer AVIF and fall back to the original image."
-msgstr "AVIF: AVIF’i tercih eder ve orijinal görsele geri döner."
-
-msgid "WebP: Prefer WebP and fall back to the original image."
-msgstr "WebP: WebP’yi tercih eder ve orijinal görsele geri döner."
-
-msgid "Interface Language"
-msgstr "Arayüz Dili"
-
-msgid "Use WordPress Language (default)"
-msgstr "WordPress Dilini Kullan (varsayılan)"
-
-msgid "English"
-msgstr "İngilizce"
-
-msgid "Turkish"
-msgstr "Türkçe"
-
-msgid "German"
-msgstr "Almanca"
-
-msgid "French"
-msgstr "Fransızca"
-
-msgid "Spanish"
-msgstr "İspanyolca"
-
-msgid "Italian"
-msgstr "İtalyanca"
-
-msgid "Portuguese"
-msgstr "Portekizce"
-
-msgid "Russian"
-msgstr "Rusça"
-
-msgid "Dutch"
-msgstr "Felemenkçe"
-
-msgid "Polish"
-msgstr "Lehçe"
-
-msgid "Choose the admin interface language for Vacuum Image Optimizer. Missing translations fall back to English."
-msgstr "Vacuum Image Optimizer için yönetim arayüzü dilini seçin. Eksik çeviriler İngilizceye döner."
-
-msgid "Maximum quality, minimal compression."
-msgstr "En yüksek kalite, en az sıkıştırma."
-
-msgid "Best speed to size ratio."
-msgstr "En iyi hız/boyut dengesi."
-
-msgid "Stronger size reduction for most images."
-msgstr "Çoğu görsel için daha güçlü boyut azaltma."
-
-msgid "Smallest files with the most compression."
-msgstr "En fazla sıkıştırmayla en küçük dosyalar."
-
-msgid "%1$s Default: %2$d%% quality."
-msgstr "%1$s Varsayılan: %%%2$d kalite."
-
-msgid "Vacuum Image Optimizer logo"
-msgstr "Vacuum Image Optimizer logosu"
-
-msgid "Optimize smarter. Deliver faster. Keep your WordPress media library clean, lightweight, and future-ready."
-msgstr "Daha akıllı optimize edin. Daha hızlı sunun. WordPress medya kütüphanenizi temiz, hafif ve geleceğe hazır tutun."
-
-msgid "Profile"
-msgstr "Profil"
-
-msgid "Language"
-msgstr "Dil"
-
-msgid "Overview"
-msgstr "Genel Bakış"
-
-msgid "A quick snapshot of your media library and savings."
-msgstr "Medya kütüphanenizin ve kazanımlarınızın hızlı bir özeti."
-
-msgid "Total Images"
-msgstr "Toplam Görsel"
-
-msgid "Optimized Images"
-msgstr "Optimize Edilen Görseller"
-
-msgid "Pending Images"
-msgstr "Bekleyen Görseller"
-
-msgid "Space Saved"
-msgstr "Kazanılan Alan"
-
-msgid "Optimization & Queue"
-msgstr "Optimizasyon ve Kuyruk"
-
-msgid "Optimization Impact"
-msgstr "Optimizasyon Etkisi"
-
-msgid "Total Original Size"
-msgstr "Toplam Orijinal Boyut"
-
-msgid "Total WebP Size"
-msgstr "Toplam WebP Boyutu"
-
-msgid "Total Saved Space"
-msgstr "Toplam Kazanılan Alan"
-
-msgid "Average Savings %"
-msgstr "Ortalama Kazanım %"
-
-msgid "Queue Overview"
-msgstr "Kuyruk Genel Bakışı"
-
-msgid "State"
-msgstr "Durum"
-
-msgid "Queue completion"
-msgstr "Kuyruk tamamlanması"
-
-msgid "%1$d%% complete (%2$s of %3$s)"
-msgstr "%%%1$d tamamlandı (%3$s içinden %2$s)"
-
-msgid "No queue activity yet."
-msgstr "Henüz kuyruk etkinliği yok."
-
-msgid "Format Generation"
-msgstr "Format Üretimi"
-
-msgid "WebP Generated"
-msgstr "Üretilen WebP"
-
-msgid "AVIF Generated"
-msgstr "Üretilen AVIF"
-
-msgid "AVIF Files Generated"
-msgstr "Üretilen AVIF Dosyaları"
-
-msgid "Generated WebP Attachments"
-msgstr "Üretilen WebP Ekleri"
-
-msgid "Generated AVIF Attachments"
-msgstr "Üretilen AVIF Ekleri"
-
-msgid "Total AVIF Savings"
-msgstr "Toplam AVIF Kazanımı"
-
-msgid "Automation & Delivery"
-msgstr "Otomasyon ve Sunum"
-
-msgid "Auto Optimization"
-msgstr "Otomatik Optimizasyon"
-
-msgid "Status"
-msgstr "Durum"
-
-msgid "Enabled"
-msgstr "Etkin"
-
-msgid "Disabled"
-msgstr "Devre Dışı"
-
-msgid "Upload Mode"
-msgstr "Yükleme Modu"
-
-msgid "Immediate"
-msgstr "Anında"
-
-msgid "Queue"
-msgstr "Kuyruk"
-
-msgid "Processed Today"
-msgstr "Bugün İşlenen"
-
-msgid "Last Auto Processed"
-msgstr "Son Otomatik İşlenen"
-
-msgid "Serving generated WebP/AVIF images with safe fallback to originals."
-msgstr "Üretilen WebP/AVIF görselleri, orijinallere güvenli geri dönüşle sunuluyor."
-
-msgid "Frontend delivery is currently disabled."
-msgstr "Ön yüz sunumu şu anda devre dışı."
-
-msgid "Estimated Optimized Images Available"
-msgstr "Tahmini Kullanılabilir Optimize Görsel"
-
-msgid "Feature Status"
-msgstr "Özellik Durumu"
-
-msgid "Backups"
-msgstr "Yedekler"
-
-msgid "Lazy Loading"
-msgstr "Tembel Yükleme"
-
-msgid "GIF Exclusion"
-msgstr "GIF Hariç Tutma"
-
-msgid "SVG Exclusion"
-msgstr "SVG Hariç Tutma"
-
-msgid "Recent Activity"
-msgstr "Son Etkinlikler"
-
-msgid "Activity Log"
-msgstr "Etkinlik Günlüğü"
-
-msgid "Last Optimized Images"
-msgstr "Son Optimize Edilen Görseller"
-
-msgid "Recent Queue Activity"
-msgstr "Son Kuyruk Etkinliği"
-
-msgid "System Health"
-msgstr "Sistem Sağlığı"
-
-msgid "GD Available"
-msgstr "GD Kullanılabilir"
-
-msgid "Imagick Available"
-msgstr "Imagick Kullanılabilir"
-
-msgid "WebP via Imagick"
-msgstr "Imagick ile WebP"
-
-msgid "WebP via GD"
-msgstr "GD ile WebP"
-
-msgid "WebP Generation Available"
-msgstr "WebP Üretimi Kullanılabilir"
-
-msgid "AVIF Supported"
-msgstr "AVIF Destekleniyor"
-
-msgid "Uploads Writable"
-msgstr "Yüklemeler Yazılabilir"
-
-msgid "Quick Actions"
-msgstr "Hızlı İşlemler"
-
-msgid "Quote of the Day"
-msgstr "Günün Sözü"
-
-msgid "No optimized images yet. Run a bulk optimization to get started."
-msgstr "Henüz optimize edilmiş görsel yok. Başlamak için toplu optimizasyon çalıştırın."
-
-msgid "Exclusion Rules"
-msgstr "Hariç Tutma Kuralları"
-
-msgid "Exclude GIF Animations"
-msgstr "GIF Animasyonlarını Hariç Tut"
-
-msgid "When enabled, GIF images are ignored by eligibility detection."
-msgstr "Etkinleştirildiğinde, GIF görselleri uygunluk tespitinde yok sayılır."
-
-msgid "Exclude SVG Files"
-msgstr "SVG Dosyalarını Hariç Tut"
-
-msgid "When enabled, SVG files are ignored by eligibility detection."
-msgstr "Etkinleştirildiğinde, SVG dosyaları uygunluk tespitinde yok sayılır."
-
-msgid "WebP & AVIF Settings"
-msgstr "WebP & AVIF Ayarları"
-
-msgid "Configure next-generation image format generation."
-msgstr "Yeni nesil görsel formatı üretimini yapılandırın."
-
-msgid "Generate WebP"
-msgstr "WebP Üret"
-
-msgid "Enable WebP generation for all optimized images."
-msgstr "Tüm optimize edilen görseller için WebP üretimini etkinleştir."
-
-msgid "Generate AVIF"
-msgstr "AVIF Üret"
-
-msgid "Enable AVIF generation. Requires server support."
-msgstr "AVIF üretimini etkinleştir. Sunucu desteği gerektirir."
-
-msgid "Fallback Chain"
-msgstr "Geri Dönüş Zinciri"
-
-msgid "Browsers will use the first supported format."
-msgstr "Tarayıcılar desteklenen ilk formatı kullanır."
-
-msgid "Enable Lazy Loading"
-msgstr "Tembel Yüklemeyi Etkinleştir"
-
-msgid "Add native browser loading=\"lazy\" to frontend images. No JavaScript is used."
-msgstr "Ön yüz görsellerine yerel tarayıcı loading=\"lazy\" ekler. JavaScript kullanılmaz."
-
-msgid "Optimization history and statistics will appear here once you start optimizing images."
-msgstr "Görselleri optimize etmeye başladığınızda optimizasyon geçmişi ve istatistikleri burada görünecek."
-
-msgid "Server Environment"
-msgstr "Sunucu Ortamı"
-
-msgid "PHP Version"
-msgstr "PHP Sürümü"
-
-msgid "WordPress Version"
-msgstr "WordPress Sürümü"
-
-msgid "Memory Limit"
-msgstr "Bellek Sınırı"
-
-msgid "Upload Max Filesize"
-msgstr "Maks. Yükleme Boyutu"
-
-msgid "Post Max Size"
-msgstr "Maks. Gönderi Boyutu"
-
-msgid "Image Engines"
-msgstr "Görsel Motorları"
-
-msgid "GD Extension"
-msgstr "GD Eklentisi"
-
-msgid "Imagick Extension"
-msgstr "Imagick Eklentisi"
-
-msgid "WebP Support"
-msgstr "WebP Desteği"
-
-msgid "AVIF via Imagick"
-msgstr "Imagick ile AVIF"
-
-msgid "AVIF via GD"
-msgstr "GD ile AVIF"
-
-msgid "AVIF Support"
-msgstr "AVIF Desteği"
-
-msgid "Production Readiness"
-msgstr "Yayına Hazırlık"
-
-msgid "Queue Table"
-msgstr "Kuyruk Tablosu"
-
-msgid "Backups Writable"
-msgstr "Yedekler Yazılabilir"
-
-msgid "WebP Available"
-msgstr "WebP Kullanılabilir"
-
-msgid "AVIF Available"
-msgstr "AVIF Kullanılabilir"
-
-msgid "Auto (AVIF → WebP → Original)"
-msgstr "Otomatik (AVIF → WebP → Orijinal)"
-
-msgid "Configuration"
-msgstr "Yapılandırma"
-
-msgid "Localization Status"
-msgstr "Yerelleştirme Durumu"
-
-msgid "Override"
-msgstr "Geçersiz Kıl"
-
-msgid "WordPress"
-msgstr "WordPress"
-
-msgid "Text Domain Loaded"
-msgstr "Metin Alanı Yüklendi"
-
-msgid "Current Locale"
-msgstr "Geçerli Yerel Ayar"
-
-msgid "Language Source"
-msgstr "Dil Kaynağı"
-
-msgid "Debug Info"
-msgstr "Hata Ayıklama Bilgisi"
-
-msgid "Copy to Clipboard"
-msgstr "Panoya Kopyala"
-
-msgid "Available"
-msgstr "Kullanılabilir"
-
-msgid "Not Available"
-msgstr "Kullanılamıyor"
-
-msgid "Vacuum Image Optimizer requires PHP 8.1 or higher."
-msgstr "Vacuum Image Optimizer, PHP 8.1 veya üzerini gerektirir."
-
-msgid "Plugin Activation Error"
-msgstr "Eklenti Etkinleştirme Hatası"
-
-msgid "Invalid attachment ID."
-msgstr "Geçersiz ek kimliği."
-
-msgid "Attachment could not be found."
-msgstr "Ek bulunamadı."
-
-msgid "This attachment format is not supported for AVIF generation."
-msgstr "Bu ek formatı AVIF üretimi için desteklenmiyor."
-
-msgid "AVIF generation is not available on this server."
-msgstr "Bu sunucuda AVIF üretimi kullanılamıyor."
-
-msgid "The original image path could not be resolved."
-msgstr "Orijinal görsel yolu çözümlenemedi."
-
-msgid "The original image file is missing or unreadable."
-msgstr "Orijinal görsel dosyası eksik veya okunamıyor."
-
-msgid "The original image file size could not be read."
-msgstr "Orijinal görsel dosyası boyutu okunamadı."
-
-msgid "The AVIF output path could not be created."
-msgstr "AVIF çıktı yolu oluşturulamadı."
-
-msgid "Existing AVIF file found. Metadata was refreshed."
-msgstr "Mevcut AVIF dosyası bulundu. Üst veriler yenilendi."
-
-msgid "No available image engine can generate AVIF on this server."
-msgstr "Bu sunucuda AVIF üretebilen kullanılabilir bir görsel motoru yok."
-
-msgid "AVIF generation failed with the available image engines."
-msgstr "Mevcut görsel motorlarıyla AVIF üretimi başarısız oldu."
-
-msgid "The generated AVIF file size could not be read."
-msgstr "Üretilen AVIF dosyası boyutu okunamadı."
-
-msgid "AVIF image generated successfully."
-msgstr "AVIF görseli başarıyla üretildi."
-
-msgid "The original backup file is missing or unreadable."
-msgstr "Orijinal yedek dosyası eksik veya okunamıyor."
-
-msgid "The attachment original path could not be resolved."
-msgstr "Ekin orijinal yolu çözümlenemedi."
-
-msgid "The original image directory could not be created."
-msgstr "Orijinal görsel dizini oluşturulamadı."
-
-msgid "The original image could not be restored from backup."
-msgstr "Orijinal görsel yedekten geri yüklenemedi."
-
-msgid "Original image restored successfully."
-msgstr "Orijinal görsel başarıyla geri yüklendi."
-
-msgid "This attachment format is not supported for WebP generation."
-msgstr "Bu ek formatı WebP üretimi için desteklenmiyor."
-
-msgid "The WebP output path could not be created."
-msgstr "WebP çıktı yolu oluşturulamadı."
-
-msgid "The original image backup could not be created."
-msgstr "Orijinal görsel yedeği oluşturulamadı."
-
-msgid "Existing WebP file found. Metadata was refreshed."
-msgstr "Mevcut WebP dosyası bulundu. Üst veriler yenilendi."
-
-msgid "No available image engine can generate WebP on this server."
-msgstr "Bu sunucuda WebP üretebilen kullanılabilir bir görsel motoru yok."
-
-msgid "WebP generation failed with the available image engines."
-msgstr "Mevcut görsel motorlarıyla WebP üretimi başarısız oldu."
-
-msgid "The generated WebP file size could not be read."
-msgstr "Üretilen WebP dosyası boyutu okunamadı."
-
-msgid "WebP image generated successfully."
-msgstr "WebP görseli başarıyla üretildi."
-
-msgid "Sorry, you are not allowed to manage this attachment."
-msgstr "Üzgünüz, bu eki yönetme izniniz yok."
-
-msgid "Backups are disabled, so no backup is available to restore this image. Enable backups before optimizing to allow restores."
-msgstr "Yedekler devre dışı olduğundan bu görseli geri yüklemek için yedek yok. Geri yüklemeye izin vermek için optimizasyondan önce yedeklemeyi etkinleştirin."
-
-msgid "Existing WebP file could not be deleted before regeneration."
-msgstr "Yeniden üretimden önce mevcut WebP dosyası silinemedi."
-
-msgid "WebP generation could not be completed."
-msgstr "WebP üretimi tamamlanamadı."
-
-msgid "AVIF generation could not be completed."
-msgstr "AVIF üretimi tamamlanamadı."
-
-msgid "WebP regeneration could not be completed."
-msgstr "WebP yeniden üretimi tamamlanamadı."
-
-msgid "Original image restore could not be completed."
-msgstr "Orijinal görsel geri yükleme tamamlanamadı."
-
-msgid "The requested attachment action is invalid."
-msgstr "İstenen ek işlemi geçersiz."
-
-msgid "Vacuum Image Optimizer actions are available for image attachments only."
-msgstr "Vacuum Image Optimizer işlemleri yalnızca görsel ekleri için kullanılabilir."
-
-msgid "%1$s (%2$s)"
-msgstr "%1$s (%2$s)"
-
-msgid "Vacuum"
-msgstr "Vacuum"
-
-msgid "Original"
-msgstr "Orijinal"
-
-msgid "Saved %"
-msgstr "Kazanım %"
-
-msgid "Saved KB"
-msgstr "Kazanım KB"
-
-msgid "Generated by"
-msgstr "Üreten"
-
-msgid "Format"
-msgstr "Format"
-
-msgid "Source"
-msgstr "Kaynak"
-
-msgid "Not optimized"
-msgstr "Optimize edilmedi"
-
-msgid "Optimized"
-msgstr "Optimize edildi"
-
-msgid "Excluded"
-msgstr "Hariç tutuldu"
-
-msgid "Unsupported"
-msgstr "Desteklenmiyor"
-
-msgid "%d image added to queue."
-msgid_plural "%d images added to queue."
-msgstr[0] "%d görsel kuyruğa eklendi."
-msgstr[1] "%d görsel kuyruğa eklendi."
-
-msgid "The failed queue job could not be retried."
-msgstr "Başarısız kuyruk işi yeniden denenemedi."
-
-msgid "You are not allowed to manage the optimization queue."
-msgstr "Optimizasyon kuyruğunu yönetme izniniz yok."
-
-msgid "WebP generation failed."
-msgstr "WebP üretimi başarısız oldu."
-
-msgid "WordPress Default"
-msgstr "WordPress Varsayılanı"
-
-msgid "Lossless"
-msgstr "Kayıpsız"
-
-msgid "Balanced"
-msgstr "Dengeli"
-
-msgid "Aggressive"
-msgstr "Agresif"
-
-msgid "Ultra"
-msgstr "Ultra"
-
-msgid "Automatic WebP generation failed."
-msgstr "Otomatik WebP üretimi başarısız oldu."
-
-msgid "The private backup belongs to a different attachment. The original image was not changed."
-msgstr "Özel yedek başka bir eke ait. Orijinal görüntü değiştirilmedi."
-
-msgid "The recorded backup path is unsafe. The original image was not changed."
-msgstr "Kayıtlı yedek yolu güvenli değil. Orijinal görüntü değiştirilmedi."
-
-msgid "The backup is not attached to a valid media item. The original image was not changed."
-msgstr "Yedek geçerli bir medya öğesine bağlı değil. Orijinal görüntü değiştirilmedi."
-
-msgid "The legacy backup filename does not match this attachment. The backup was preserved."
-msgstr "Eski yedeğin dosya adı bu ekle eşleşmiyor. Yedek korundu."
-
-msgid "The legacy backup directory does not match this attachment. The backup was preserved."
-msgstr "Eski yedeğin dizini bu ekle eşleşmiyor. Yedek korundu."
-
-msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
-msgstr "Eski yedek doğrulanamadı ve korundu. Orijinal görüntü değiştirilmedi."
-
-msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
-msgstr "Eski yedeğin sağlama toplamı kaydıyla eşleşmiyor. Yedek korundu ve orijinal görüntü değiştirilmedi."
-
-msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
-msgstr "Eski yedek ekin görüntü türüyle eşleşmiyor. Yedek korundu ve orijinal görüntü değiştirilmedi."
-
-msgid "A safe private backup destination could not be established. The legacy backup was preserved."
-msgstr "Güvenli bir özel hedef oluşturulamadı. Eski yedek korundu."
-
-msgid "The legacy backup could not be copied safely and was preserved."
-msgstr "Eski yedek güvenle kopyalanamadı ve korundu."
-
-msgid "The private backup copy failed verification. The legacy backup was preserved."
-msgstr "Özel yedek kopyası doğrulanamadı. Eski yedek korundu."
-
-msgid "The private backup destination changed during migration. The legacy backup was preserved."
-msgstr "Özel hedef taşıma sırasında değişti. Eski yedek korundu."
-
-msgid "The private backup destination failed verification. The legacy backup was preserved."
-msgstr "Özel hedef doğrulamayı geçemedi. Eski yedek korundu."
-
-msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
-msgstr "Özel yedek doğrulandı ancak kayıt güncellemesi tamamlanmadı. Kurtarma için iki kopya da korundu."
-
-msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
-msgstr "Özel yedek depolaması kullanılamıyor. WordPress’in web kökünü algılaması için Yedekleme ve Geri Yükleme sekmesini bir kez açın, web kökü dışında PHP’nin yazabileceği bir dizin sağlayın veya VACIMG_BACKUP_DIR değerini tüm web köklerinin dışında mutlak ve yazılabilir bir yol olarak tanımlayın. Orijinal görüntü değiştirilmedi."
-
+#. translators: %1$d: Number of legacy backup files.
+#: src/Admin/Views/BackupRestore.php:59
 #, php-format
-msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
-msgstr "Yükleme dizininde %1$d eski yedek kaldı. Bunlar herkese açık olabilir. Sayı sıfıra inene kadar özel depolamaya gruplar halinde taşıyın."
+msgid ""
+"%1$d legacy backup(s) remain in the uploads directory. These files may be "
+"publicly accessible. Migrate them to private storage in batches and continue "
+"until the count reaches zero."
+msgstr ""
+"Yükleme dizininde %1$d eski yedek kaldı. Bunlar herkese açık olabilir. Sayı "
+"sıfıra inene kadar özel depolamaya gruplar halinde taşıyın."
 
+#: src/Admin/Views/BackupRestore.php:60
 msgid "Migrate next batch"
 msgstr "Sonraki grubu taşı"
 
-msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
-msgstr "Eski yedek URL’leri taşımadan sonra önbellekte kalabilir. Kaynak dosyayı silmek tüm önbellekleri geçersiz kılmaz. Barındırma sağlayıcınızdan bu URL’leri engellemesini ve ilgili proxy veya CDN kayıtlarını geçersiz kılmasını isteyin. Ardından anonim isteklerin bunları alamadığını doğrulayın."
+#: src/Admin/Views/BackupRestore.php:67
+msgid ""
+"Legacy backup URLs may remain cached after migration. Removing the origin "
+"file does not invalidate every cache. Ask your host to block legacy backup "
+"URLs and invalidate the affected proxy or CDN entries, then verify anonymous "
+"requests cannot retrieve them."
+msgstr ""
+"Eski yedek URL’leri taşımadan sonra önbellekte kalabilir. Kaynak dosyayı "
+"silmek tüm önbellekleri geçersiz kılmaz. Barındırma sağlayıcınızdan bu "
+"URL’leri engellemesini ve ilgili proxy veya CDN kayıtlarını geçersiz "
+"kılmasını isteyin. Ardından anonim isteklerin bunları alamadığını doğrulayın."
 
-msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
-msgstr "Eklenti kaynak sunucudaki korumayı doğrulamadı. Taşıma tamamlanmış olsa da dış önbelleklerin durumu bilinmiyor."
+#: src/Admin/Views/BackupRestore.php:68
+msgid ""
+"Origin protection has not been verified by this plugin. External cache "
+"status is unknown, even when migration is complete."
+msgstr ""
+"Eklenti kaynak sunucudaki korumayı doğrulamadı. Taşıma tamamlanmış olsa da "
+"dış önbelleklerin durumu bilinmiyor."
 
-msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
-msgstr "Bazı yedekler taşınamadı ve korundu. Yeniden denemeden önce özel depolama izinlerini ve kayıtları kontrol edin. Dosyalar orada kaldığı sürece sağlayıcınızdan eski yedek dizinine genel erişimi engellemesini isteyin."
+#: src/Admin/Views/BackupRestore.php:73
+msgid ""
+"Some backups could not be migrated and were preserved. Check private storage "
+"permissions and the backup records before retrying. Ask your host to block "
+"public access to the legacy uploads backup directory while these files "
+"remain there."
+msgstr ""
+"Bazı yedekler taşınamadı ve korundu. Yeniden denemeden önce özel depolama "
+"izinlerini ve kayıtları kontrol edin. Dosyalar orada kaldığı sürece "
+"sağlayıcınızdan eski yedek dizinine genel erişimi engellemesini isteyin."
 
+#: src/Admin/Views/BackupRestore.php:79
+msgid ""
+"Backups are disabled. New optimizations will not create restore points, and "
+"restore actions for images without an existing backup will be unavailable. "
+"Existing backups remain untouched."
+msgstr ""
+"Yedekler devre dışı. Yeni optimizasyonlar geri yükleme noktası oluşturmaz ve "
+"mevcut yedeği olmayan görseller için geri yükleme işlemleri kullanılamaz. "
+"Mevcut yedekler korunur."
+
+#: src/Admin/Views/BackupRestore.php:88 src/Admin/Views/BackupRestore.php:92
+msgid "Enable Backups"
+msgstr "Yedeklemeyi Etkinleştir"
+
+#: src/Admin/Views/BackupRestore.php:95
+msgid ""
+"Keep a copy of each original image before generating optimized formats so it "
+"can be restored later."
+msgstr ""
+"Optimize edilmiş formatları üretmeden önce her orijinal görselin bir "
+"kopyasını saklayın; böylece daha sonra geri yüklenebilir."
+
+#: src/Admin/Views/BackupRestore.php:99
+msgid "Backup Retention"
+msgstr "Yedek saklama süresi"
+
+#: src/Admin/Views/BackupRestore.php:106
+msgid "days"
+msgstr "günler günler günler günler"
+
+#: src/Admin/Views/BackupRestore.php:107
+msgid ""
+"Automatically delete original backups older than this many days during the "
+"daily cleanup. Set to 0 to keep all backups indefinitely."
+msgstr ""
+"Belirtilen gün sayısından daha eski orijinal görüntü yedeklerini günlük "
+"temizlik sırasında otomatik olarak silin. Tüm yedekleri süresiz saklamak "
+"için 0 değerini ayarlayın."
+
+#: src/Admin/Views/BackupRestore.php:111
+msgid "Backup Location"
+msgstr "Yedek Konumu"
+
+#: src/Admin/Views/BackupRestore.php:113
 msgid "Private backup storage unavailable"
 msgstr "Özel yedek depolaması kullanılamıyor"
 
-msgid "The backup checksum does not match its record. The original image was left unchanged."
-msgstr "Yedeğin sağlama toplamı kaydıyla eşleşmiyor. Orijinal görüntü değiştirilmedi."
+#: src/Admin/Views/BackupRestore.php:118 src/Admin/Views/Compression.php:276
+#: src/Admin/Views/Exclusions.php:104 src/Admin/Views/LazyLoad.php:56
+msgid "Save Settings"
+msgstr "Ayarları Kaydet"
 
-msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
-msgstr "Güvenli geri yükleme için özel depolama ile orijinal aynı dosya sisteminde olmalıdır. Sağlayıcınızdan özel depolamayı orada yapılandırmasını isteyin."
+#: src/Admin/Views/BulkOptimize.php:36
+msgid "Bulk Optimization"
+msgstr "Toplu Optimizasyon"
 
-msgid "The staged backup failed verification. The original image was left unchanged."
-msgstr "Hazırlanan yedek doğrulamayı geçemedi. Orijinal görüntü değiştirilmedi."
+#: src/Admin/Views/BulkOptimize.php:37
+msgid ""
+"Scan eligible JPEG, PNG, and WebP images, then process the queue in safe "
+"WordPress AJAX batches."
+msgstr ""
+"Uygun JPEG, PNG ve WebP görüntüler, sonra güvenli WordPress AJAX parlar."
 
-msgid "The original WebP backup could not be created."
-msgstr "Özgün WebP yedeği oluşturulamadı."
+#: src/Admin/Views/BulkOptimize.php:39
+msgid "Optimize all unoptimized images"
+msgstr "Tüm optimize edilmemiş görüntüleri optimize edin"
+
+#: src/Admin/Views/BulkOptimize.php:40
+msgid "Scan all images"
+msgstr "Tüm görüntüleri görüntüle"
+
+#: src/Admin/Views/BulkOptimize.php:41
+msgid "Start Queue"
+msgstr "Kuyruğu Başlat"
+
+#: src/Admin/Views/BulkOptimize.php:42
+msgid "Pause Queue"
+msgstr "Kuyruğu Duraklat"
+
+#: src/Admin/Views/BulkOptimize.php:43
+msgid "Resume Queue"
+msgstr "Kuyruğa Devam Et"
+
+#: src/Admin/Views/BulkOptimize.php:44
+msgid "Cancel Pending Work"
+msgstr "Bekleyen işleri iptal et"
+
+#: src/Admin/Views/BulkOptimize.php:50 src/Admin/Views/BulkOptimize.php:66
+msgid "Queue Progress"
+msgstr "Kuyruk İlerlemesi"
+
+#: src/Admin/Views/BulkOptimize.php:54
+msgid "Total"
+msgstr "Toplam"
+
+#: src/Admin/Views/BulkOptimize.php:55 src/Admin/Views/Dashboard.php:128
+msgid "Pending"
+msgstr "Bekliyor"
+
+#: src/Admin/Views/BulkOptimize.php:56
+msgid "Processing"
+msgstr "İşleniyor"
+
+#: src/Admin/Views/BulkOptimize.php:57 src/Admin/Views/Reports.php:161
+#: src/Media/LibraryIntegration.php:196
+msgid "Optimized"
+msgstr "Optimize edildi"
+
+#: src/Admin/Views/BulkOptimize.php:58 src/Admin/Views/Dashboard.php:130
+msgid "Failed"
+msgstr "Başarısız"
+
+#: src/Admin/Views/BulkOptimize.php:59
+msgid "Remaining"
+msgstr "Kalanlar"
+
+#: src/Admin/Views/BulkOptimize.php:60
+msgid "Scanned"
+msgstr "Scannedildi"
+
+#: src/Admin/Views/BulkOptimize.php:61
+msgid "Batch Size"
+msgstr "Batch Boyutu"
+
+#: src/Admin/Views/BulkOptimize.php:62
+msgid "Elapsed"
+msgstr "Elapd"
+
+#: src/Admin/Views/BulkOptimize.php:63 src/Media/LibraryIntegration.php:215
+msgid "Skipped"
+msgstr "Atlandı"
+
+#: src/Admin/Views/BulkOptimize.php:64
+msgid "Total Saved"
+msgstr "Toplam tasarruf"
+
+#: src/Admin/Views/BulkOptimize.php:74
+msgid "Failed Jobs"
+msgstr "Başarısız İşler"
+
+#: src/Admin/Views/BulkOptimize.php:76 src/Admin/Views/BulkOptimize.php:107
+msgid "Retry Failed"
+msgstr "Başarısız olanları yeniden dene"
+
+#: src/Admin/Views/BulkOptimize.php:77
+msgid "Clear Failed Jobs"
+msgstr "Başarısız işleri temizle"
+
+#: src/Admin/Views/BulkOptimize.php:84
+msgid "Attachment"
+msgstr "Ek"
+
+#: src/Admin/Views/BulkOptimize.php:85 src/Media/LibraryIntegration.php:224
+msgid "Error"
+msgstr "Hata"
+
+#: src/Admin/Views/BulkOptimize.php:86
+msgid "Attempts"
+msgstr "Deneme"
+
+#: src/Admin/Views/BulkOptimize.php:87 src/Admin/Views/BulkOptimize.php:189
+msgid "Retry"
+msgstr "Yeniden Dene"
+
+#: src/Admin/Views/BulkOptimize.php:99
+msgid "Generate Missing Modern Formats"
+msgstr "Genrate Missing Modern Formats"
+
+#: src/Admin/Views/BulkOptimize.php:100
+msgid ""
+"Prepare existing local image attachments for automatic AVIF/WebP delivery. "
+"The scan is read-only and repeated runs preserve valid derivatives."
+msgstr ""
+"Otomatik AVIF/WebP teslimat için mevcut yerel görüntü ekleri hazırlayın. "
+"tarama sadece okunur ve tekrarlanan geçerli türleri korur."
+
+#: src/Admin/Views/BulkOptimize.php:102
+msgid "Run Readiness Scan"
+msgstr "Hazırlık taramasını çalıştır"
+
+#: src/Admin/Views/BulkOptimize.php:103
+msgid "Start Migration"
+msgstr "Göçe başlayın"
+
+#: src/Admin/Views/BulkOptimize.php:104
+msgid "Pause"
+msgstr "Duraklat"
+
+#: src/Admin/Views/BulkOptimize.php:105
+msgid "Resume"
+msgstr "Devam et"
+
+#: src/Admin/Views/BulkOptimize.php:106
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Attachments scanned"
+msgstr "Öpmüşler"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Delivery-ready"
+msgstr "Teslimat-ready"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Partially ready"
+msgstr "Kısmen hazır"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "No modern derivatives"
+msgstr "Modern Türler Yok"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Stale records"
+msgstr "Stale kayıtları"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Estimated operations"
+msgstr "Tahmin edilen işlemler"
+
+#: src/Admin/Views/BulkOptimize.php:115
+msgid ""
+"Migration never converts during anonymous frontend requests and never "
+"overwrites the original image."
+msgstr ""
+"Göç hiçbir zaman anonim ön talepler sırasında dönüşmez ve asla orijinal "
+"resmi yazmaz."
+
+#: src/Admin/Views/BulkOptimize.php:119
+msgid "Delivery Diagnostics"
+msgstr "Teslimat Teşhisleri"
+
+#: src/Admin/Views/BulkOptimize.php:120
+msgid ""
+"Inspect the exact derivative registry used by frontend delivery for one "
+"Media Library attachment."
+msgstr ""
+"Bir Media Library eki için ön teslimat tarafından kullanılan tam tür kayıt."
+
+#: src/Admin/Views/BulkOptimize.php:121
+msgid "Attachment ID"
+msgstr "Ödev ID"
+
+#: src/Admin/Views/BulkOptimize.php:121
+msgid "View delivery diagnostics"
+msgstr "Teslimat tanılarını görüntülemek"
+
+#: src/Admin/Views/BulkOptimize.php:169
+msgid "No failed jobs."
+msgstr "Başarısız iş yok."
+
+#: src/Admin/Views/BulkOptimize.php:176 src/Admin/Views/Dashboard.php:365
+#: src/Admin/Views/Dashboard.php:392 src/Admin/Views/Reports.php:221
+#: src/Queue/AjaxController.php:261
+msgid "Unknown attachment"
+msgstr "Bilinmeyen ek"
+
+#: src/Admin/Views/Compression.php:30
+msgid "Sorry, you are not allowed to manage compression settings."
+msgstr "Üzgünüz, sıkıştırma ayarlarını yönetme izniniz yok."
+
+#: src/Admin/Views/Compression.php:39 src/Admin/Views/Dashboard.php:67
+#: src/Admin/Views/Formats.php:145
+msgid "Compression Settings"
+msgstr "Sıkıştırma Ayarları"
+
+#: src/Admin/Views/Compression.php:40
+msgid ""
+"Choose the compression profile and WebP quality used for manual WebP "
+"generation and regeneration."
+msgstr ""
+"Manuel WebP üretimi ve yeniden üretimi için kullanılan sıkıştırma profilini "
+"ve WebP kalitesini seçin."
+
+#: src/Admin/Views/Compression.php:41
+msgid "Launch setup wizard"
+msgstr "Kurulum Sihirbazı"
+
+#: src/Admin/Views/Compression.php:50
+msgid "Compression Profile"
+msgstr "Sıkıştırma Profili"
+
+#: src/Admin/Views/Compression.php:70 src/Admin/Views/Dashboard.php:219
+#: src/Admin/Views/SystemStatus.php:187
+msgid "Safe Mode"
+msgstr "Güvenli mod"
+
+#: src/Admin/Views/Compression.php:80
+msgid "Enable Safe Mode"
+msgstr "Güvenli modu etkinleştir"
+
+#: src/Admin/Views/Compression.php:82
+msgid ""
+"Safe Mode preserves originals, keeps backups enabled, skips risky formats, "
+"and prefers generated alternatives over destructive replacement."
+msgstr ""
+"Güvenli mod orijinalleri korur, yedeklemeyi etkin tutar, riskli biçimleri "
+"atlar ve yıkıcı değiştirme yerine oluşturulan alternatifleri tercih eder."
+
+#: src/Admin/Views/Compression.php:87 src/Admin/Views/Dashboard.php:61
+msgid "Quality"
+msgstr "Kalite"
+
+#: src/Admin/Views/Compression.php:103
+msgid ""
+"Higher values preserve more visual detail. Lower values usually reduce file "
+"size more aggressively."
+msgstr ""
+"Yüksek değerler daha fazla görsel ayrıntıyı korur. Düşük değerler genellikle "
+"dosya boyutunu daha agresif şekilde küçültür."
+
+#: src/Admin/Views/Compression.php:107
+msgid "WebP Optimization"
+msgstr "WebP Optimizasyon"
+
+#: src/Admin/Views/Compression.php:119
+msgid ""
+"JPEG and PNG images generate WebP alternatives. Existing WebP uploads are "
+"recompressed in place only when the optimized result is smaller and a backup "
+"is available."
+msgstr ""
+"JPEG ve PNG görüntüleri WebP alternatiflerini üretir.Mevcut WebP yüklemeleri "
+"yalnızca optimize edilmiş sonucun daha küçük ve bir yedeklemenin mevcut "
+"olduğu yerde tekrarlanır."
+
+#: src/Admin/Views/Compression.php:123
+msgid "Upload Automation"
+msgstr "Yükleme Otomasyonu"
+
+#: src/Admin/Views/Compression.php:133
+msgid "Enable auto optimization for new uploads"
+msgstr "Yeni yüklemeler için otomatik optimizasyonu etkinleştir"
+
+#: src/Admin/Views/Compression.php:135 src/Admin/Views/Dashboard.php:179
+msgid "Automatically optimize new JPEG, PNG, and WebP uploads."
+msgstr "Otomatik olarak yeni JPEG, PNG ve WebP yükler."
+
+#: src/Admin/Views/Compression.php:138
+msgid "Auto optimization mode"
+msgstr "Otomatik optimizasyon modu"
+
+#: src/Admin/Views/Compression.php:141
+msgid "Queue new uploads"
+msgstr "Yeni yüklemeleri kuyruğa al"
+
+#: src/Admin/Views/Compression.php:143
+msgid ""
+"New uploads are added to the optimization queue. You can process them from "
+"Bulk Optimize."
+msgstr ""
+"Yeni yüklemeler optimizasyon kuyruğuna eklenir. Bunları Toplu "
+"Optimizasyon’dan işleyebilirsiniz."
+
+#: src/Admin/Views/Compression.php:146
+msgid "Optimize immediately"
+msgstr "Hemen optimize et"
+
+#: src/Admin/Views/Compression.php:148
+msgid ""
+"New uploads are optimized immediately after upload. Large uploads may take "
+"longer."
+msgstr ""
+"Yeni yüklemeler yüklemeden hemen sonra optimize edilir. Büyük yüklemeler "
+"daha uzun sürebilir."
+
+#: src/Admin/Views/Compression.php:153
+msgid "AVIF Generation"
+msgstr "AVIF Üretimi"
+
+#: src/Admin/Views/Compression.php:164
+msgid "Enable AVIF Generation"
+msgstr "AVIF Üretimini Etkinleştir"
+
+#: src/Admin/Views/Compression.php:166
+msgid ""
+"AVIF typically provides smaller file sizes than WebP but may require more "
+"processing time."
+msgstr ""
+"AVIF genellikle WebP’den daha küçük dosya boyutları sağlar ancak daha fazla "
+"işlem süresi gerektirebilir."
+
+#: src/Admin/Views/Compression.php:169
+msgid "AVIF Quality"
+msgstr "AVIF Kalitesi"
+
+#: src/Admin/Views/Compression.php:184
+msgid ""
+"Lower AVIF quality values usually reduce file size further. Range: 0–100."
+msgstr ""
+"Daha düşük AVIF kalite değerleri genellikle dosya boyutunu daha da küçültür. "
+"Aralık: 0–100."
+
+#: src/Admin/Views/Compression.php:188
+msgid "Resize Limits"
+msgstr "Yeniden Limitler"
+
+#: src/Admin/Views/Compression.php:190
+msgid "Max width"
+msgstr "Max genişlik"
+
+#: src/Admin/Views/Compression.php:192
+msgid "Max height"
+msgstr "Max yükseklik"
+
+#: src/Admin/Views/Compression.php:194
+msgid ""
+"Use 0 to preserve original dimensions. Resize limits are stored for safe "
+"workflows and future optimization passes."
+msgstr ""
+"Orijinal boyutları korumak için 0 değerini kullanın. Yeniden boyutlandırma "
+"sınırları güvenli işlemler ve sonraki optimizasyonlar için kaydedilir."
+
+#: src/Admin/Views/Compression.php:198 src/Admin/Views/Dashboard.php:189
+#: src/Admin/Views/Formats.php:106 src/Admin/Views/SystemStatus.php:159
+msgid "Frontend Delivery"
+msgstr "Ön Yüz Sunumu"
+
+#: src/Admin/Views/Compression.php:208
+msgid "Enable Frontend Delivery"
+msgstr "Ön Yüz Sunumunu Etkinleştir"
+
+#: src/Admin/Views/Compression.php:210
+msgid ""
+"Serve generated WebP/AVIF images on the frontend. Original media files are "
+"never modified and the browser always falls back to the original when a "
+"derivative is unavailable."
+msgstr ""
+"Üretilen WebP/AVIF görsellerini ön yüzde sunar. Orijinal medya dosyaları "
+"asla değiştirilmez ve türev kullanılamadığında tarayıcı her zaman orijinale "
+"geri döner."
+
+#: src/Admin/Views/Compression.php:213 src/Admin/Views/Dashboard.php:201
+#: src/Admin/Views/SystemStatus.php:175
+msgid "Preferred Format"
+msgstr "Tercih Edilen Format"
+
+#: src/Admin/Views/Compression.php:216 src/Admin/Views/Dashboard.php:39
+msgid "Auto"
+msgstr "Otomatik"
+
+#: src/Admin/Views/Compression.php:217 src/Admin/Views/Dashboard.php:40
+#: src/Admin/Views/Formats.php:135 src/Admin/Views/Formats.php:218
+#: src/Admin/Views/SystemStatus.php:165 src/Media/AttachmentActions.php:243
+#: src/Media/LibraryIntegration.php:100 src/Media/LibraryIntegration.php:137
+#: src/Media/LibraryIntegration.php:346
+msgid "AVIF"
+msgstr "AVIF"
+
+#: src/Admin/Views/Compression.php:218 src/Admin/Views/Dashboard.php:41
+#: src/Admin/Views/Dashboard.php:220 src/Admin/Views/Formats.php:134
+#: src/Admin/Views/Formats.php:219 src/Admin/Views/SystemStatus.php:166
+#: src/Admin/Views/SystemStatus.php:188 src/Media/AttachmentActions.php:242
+#: src/Media/LibraryIntegration.php:99 src/Media/LibraryIntegration.php:136
+msgid "WebP"
+msgstr "WebP"
+
+#: src/Admin/Views/Compression.php:220
+msgid ""
+"Auto: Serve AVIF when available, otherwise WebP, otherwise the original "
+"image."
+msgstr "Otomatik: Varsa AVIF, yoksa WebP, o da yoksa orijinal görseli sunar."
+
+#: src/Admin/Views/Compression.php:221
+msgid "AVIF: Prefer AVIF and fall back to the original image."
+msgstr "AVIF: AVIF’i tercih eder ve orijinal görsele geri döner."
+
+#: src/Admin/Views/Compression.php:222
+msgid "WebP: Prefer WebP and fall back to the original image."
+msgstr "WebP: WebP’yi tercih eder ve orijinal görsele geri döner."
+
+#: src/Admin/Views/Compression.php:227
+msgid "Generate formats for registered image sizes"
+msgstr "Kayıtlı görüntü boyutları için Genrate formatları"
+
+#: src/Admin/Views/Compression.php:229
+msgid ""
+"Create size-specific derivatives so responsive srcset candidates map to the "
+"matching image size."
+msgstr ""
+"Boyuta özgü türevler bu kadar duyarlı srcset adayları eşleştirme görüntü "
+"boyutuna harita oluşturur."
+
+#: src/Admin/Views/Compression.php:234
+msgid "Queue missing derivatives for safe regeneration"
+msgstr "Queue, güvenli yenilenme için eksik türler"
+
+#: src/Admin/Views/Compression.php:236
+msgid ""
+"Missing files fall back immediately and can be regenerated through the "
+"existing queue."
+msgstr ""
+"Eksik dosyalar hemen geri döner ve mevcut kuyruktan yeniden oluşturulabilir."
+
+#: src/Admin/Views/Compression.php:241
+msgid "Enable delivery diagnostics"
+msgstr "Enable teslimat tanıları"
+
+#: src/Admin/Views/Compression.php:247
+msgid "Interface Language"
+msgstr "Arayüz Dili"
+
+#: src/Admin/Views/Compression.php:252
+msgid "Use WordPress Language (default)"
+msgstr "WordPress Dilini Kullan (varsayılan)"
+
+#: src/Admin/Views/Compression.php:253 src/Settings/CompressionSettings.php:505
+msgid "English"
+msgstr "İngilizce"
+
+#: src/Admin/Views/Compression.php:254
+msgid "Turkish"
+msgstr "Türkçe"
+
+#: src/Admin/Views/Compression.php:255
+msgid "German"
+msgstr "Almanca"
+
+#: src/Admin/Views/Compression.php:256
+msgid "French"
+msgstr "Fransızca"
+
+#: src/Admin/Views/Compression.php:257
+msgid "Spanish"
+msgstr "İspanyolca"
+
+#: src/Admin/Views/Compression.php:258
+msgid "Italian"
+msgstr "İtalyanca"
+
+#: src/Admin/Views/Compression.php:259
+msgid "Portuguese"
+msgstr "Portekizce"
+
+#: src/Admin/Views/Compression.php:260
+msgid "Russian"
+msgstr "Rusça"
+
+#: src/Admin/Views/Compression.php:261
+msgid "Dutch"
+msgstr "Felemenkçe"
+
+#: src/Admin/Views/Compression.php:262
+msgid "Polish"
+msgstr "Lehçe"
+
+#: src/Admin/Views/Compression.php:271
+msgid ""
+"Choose the admin interface language for Vacuum Image Optimizer. Missing "
+"translations fall back to English."
+msgstr ""
+"Vacuum Image Optimizer için yönetim arayüzü dilini seçin. Eksik çeviriler "
+"İngilizceye döner."
+
+#: src/Admin/Views/Compression.php:292
+msgid "Maximum quality, minimal compression."
+msgstr "En yüksek kalite, en az sıkıştırma."
+
+#: src/Admin/Views/Compression.php:293
+msgid "Best speed to size ratio."
+msgstr "En iyi hız/boyut dengesi."
+
+#: src/Admin/Views/Compression.php:294
+msgid "Stronger size reduction for most images."
+msgstr "Çoğu görsel için daha güçlü boyut azaltma."
+
+#: src/Admin/Views/Compression.php:295
+msgid "Smallest files with the most compression."
+msgstr "En fazla sıkıştırmayla en küçük dosyalar."
+
+#. translators: 1: profile description, 2: default quality percentage.
+#: src/Admin/Views/Compression.php:302
+#, php-format
+msgid "%1$s Default: %2$d%% quality."
+msgstr "%1$s Varsayılan: %%%2$d kalite."
+
+#: src/Admin/Views/Dashboard.php:55
+msgid "Vacuum Image Optimizer logo"
+msgstr "Vacuum Image Optimizer logosu"
+
+#: src/Admin/Views/Dashboard.php:58
+msgid ""
+"Optimize smarter. Deliver faster. Keep your WordPress media library clean, "
+"lightweight, and future-ready."
+msgstr ""
+"Daha akıllı optimize edin. Daha hızlı sunun. WordPress medya kütüphanenizi "
+"temiz, hafif ve geleceğe hazır tutun."
+
+#: src/Admin/Views/Dashboard.php:60
+msgid "Profile"
+msgstr "Profil"
+
+#: src/Admin/Views/Dashboard.php:62
+msgid "Language"
+msgstr "Dil"
+
+#: src/Admin/Views/Dashboard.php:77
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#: src/Admin/Views/Dashboard.php:78
+msgid "A quick snapshot of your media library and savings."
+msgstr "Medya kütüphanenizin ve kazanımlarınızın hızlı bir özeti."
+
+#: src/Admin/Views/Dashboard.php:83
+msgid "Total Images Scanned"
+msgstr "Total Images Scannedildi"
+
+#: src/Admin/Views/Dashboard.php:87 src/Admin/Views/Dashboard.php:272
+#: src/Admin/Views/Reports.php:62
+msgid "Optimized Images"
+msgstr "Optimize Edilen Görseller"
+
+#: src/Admin/Views/Dashboard.php:91
+msgid "Pending Images"
+msgstr "Bekleyen Görseller"
+
+#: src/Admin/Views/Dashboard.php:95
+msgid "Skipped Images"
+msgstr "Atlanan görseller"
+
+#: src/Admin/Views/Dashboard.php:99
+msgid "Space Saved"
+msgstr "Kazanılan Alan"
+
+#: src/Admin/Views/Dashboard.php:103
+msgid "Last Optimization"
+msgstr "Son optimizasyon"
+
+#: src/Admin/Views/Dashboard.php:111
+msgid "Optimization & Queue"
+msgstr "Optimizasyon ve Kuyruk"
+
+#: src/Admin/Views/Dashboard.php:115
+msgid "Optimization Impact"
+msgstr "Optimizasyon Etkisi"
+
+#: src/Admin/Views/Dashboard.php:117 src/Admin/Views/Reports.php:91
+msgid "Total Original Size"
+msgstr "Toplam Orijinal Boyut"
+
+#: src/Admin/Views/Dashboard.php:118 src/Admin/Views/Reports.php:92
+msgid "Total WebP Size"
+msgstr "Toplam WebP Boyutu"
+
+#: src/Admin/Views/Dashboard.php:119 src/Admin/Views/Dashboard.php:271
+#: src/Admin/Views/Reports.php:94
+msgid "Total Saved Space"
+msgstr "Toplam Kazanılan Alan"
+
+#: src/Admin/Views/Dashboard.php:120 src/Admin/Views/Reports.php:95
+msgid "Average Savings %"
+msgstr "Ortalama Kazanım %"
+
+#: src/Admin/Views/Dashboard.php:125
+msgid "Queue Overview"
+msgstr "Kuyruk Genel Bakışı"
+
+#: src/Admin/Views/Dashboard.php:127
+msgid "State"
+msgstr "Durum"
+
+#: src/Admin/Views/Dashboard.php:129
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#: src/Admin/Views/Dashboard.php:133
+msgid "Queue completion"
+msgstr "Kuyruk tamamlanması"
+
+#. translators: 1: percent complete, 2: completed count, 3: total count.
+#: src/Admin/Views/Dashboard.php:140
+#, php-format
+msgid "%1$d%% complete (%2$s of %3$s)"
+msgstr "%1$d%% tamamlandı (%2$s / %3$s)"
+
+#: src/Admin/Views/Dashboard.php:148 src/Admin/Views/Dashboard.php:385
+msgid "No queue activity yet."
+msgstr "Henüz kuyruk etkinliği yok."
+
+#: src/Admin/Views/Dashboard.php:157 src/Admin/Views/Formats.php:46
+msgid "Format Generation"
+msgstr "Format Üretimi"
+
+#: src/Admin/Views/Dashboard.php:161 src/Admin/Views/Reports.php:120
+msgid "WebP Generated"
+msgstr "Üretilen WebP"
+
+#: src/Admin/Views/Dashboard.php:162 src/Admin/Views/Reports.php:121
+msgid "AVIF Generated"
+msgstr "Üretilen AVIF"
+
+#: src/Admin/Views/Dashboard.php:163
+msgid "AVIF Files Generated"
+msgstr "Üretilen AVIF Dosyaları"
+
+#: src/Admin/Views/Dashboard.php:164
+msgid "Generated WebP Attachments"
+msgstr "Üretilen WebP Ekleri"
+
+#: src/Admin/Views/Dashboard.php:165
+msgid "Generated AVIF Attachments"
+msgstr "Üretilen AVIF Ekleri"
+
+#: src/Admin/Views/Dashboard.php:166
+msgid "Total AVIF Savings"
+msgstr "Toplam AVIF Kazanımı"
+
+#: src/Admin/Views/Dashboard.php:174
+msgid "Automation & Delivery"
+msgstr "Otomasyon ve Sunum"
+
+#: src/Admin/Views/Dashboard.php:178
+msgid "Auto Optimization"
+msgstr "Otomatik Optimizasyon"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/SystemStatus.php:171 src/Media/LibraryIntegration.php:97
+msgid "Status"
+msgstr "Durum"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/Dashboard.php:228 src/Admin/Views/Formats.php:83
+#: src/Admin/Views/Formats.php:111 src/Admin/Views/SystemStatus.php:172
+#: src/Admin/Views/SystemStatus.php:197
+msgid "Enabled"
+msgstr "Etkin"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/Dashboard.php:228 src/Admin/Views/Formats.php:83
+#: src/Admin/Views/Formats.php:111 src/Admin/Views/SystemStatus.php:172
+#: src/Admin/Views/SystemStatus.php:197
+msgid "Disabled"
+msgstr "Devre Dışı"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Upload Mode"
+msgstr "Yükleme Modu"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Immediate"
+msgstr "Anında"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Queue"
+msgstr "Kuyruk"
+
+#: src/Admin/Views/Dashboard.php:183
+msgid "Processed Today"
+msgstr "Bugün İşlenen"
+
+#: src/Admin/Views/Dashboard.php:184
+msgid "Last Auto Processed"
+msgstr "Son Otomatik İşlenen"
+
+#: src/Admin/Views/Dashboard.php:194
+msgid "Serving generated WebP/AVIF images with safe fallback to originals."
+msgstr ""
+"Üretilen WebP/AVIF görselleri, orijinallere güvenli geri dönüşle sunuluyor."
+
+#: src/Admin/Views/Dashboard.php:195
+msgid "Frontend delivery is currently disabled."
+msgstr "Ön yüz sunumu şu anda devre dışı."
+
+#: src/Admin/Views/Dashboard.php:202
+msgid "Estimated Optimized Images Available"
+msgstr "Tahmini Kullanılabilir Optimize Görsel"
+
+#: src/Admin/Views/Dashboard.php:211
+msgid "Feature Status"
+msgstr "Özellik Durumu"
+
+#: src/Admin/Views/Dashboard.php:217 src/Admin/Views/SystemStatus.php:185
+msgid "Backups"
+msgstr "Yedekler"
+
+#: src/Admin/Views/Dashboard.php:218 src/Admin/Views/LazyLoad.php:35
+#: src/Admin/Views/SystemStatus.php:186
+msgid "Lazy Loading"
+msgstr "Tembel Yükleme"
+
+#: src/Admin/Views/Dashboard.php:221 src/Admin/Views/SystemStatus.php:189
+msgid "GIF Exclusion"
+msgstr "GIF Hariç Tutma"
+
+#: src/Admin/Views/Dashboard.php:222 src/Admin/Views/SystemStatus.php:190
+msgid "SVG Exclusion"
+msgstr "SVG Hariç Tutma"
+
+#: src/Admin/Views/Dashboard.php:238 src/Admin/Views/Reports.php:129
+msgid "Recent Activity"
+msgstr "Son Etkinlikler"
+
+#: src/Admin/Views/Dashboard.php:242
+msgid "Activity Log"
+msgstr "Etkinlik Günlüğü"
+
+#: src/Admin/Views/Dashboard.php:243
+msgid "Last Optimized Images"
+msgstr "Son Optimize Edilen Görseller"
+
+#: src/Admin/Views/Dashboard.php:245
+msgid "Recent Queue Activity"
+msgstr "Son Kuyruk Etkinliği"
+
+#: src/Admin/Views/Dashboard.php:250
+msgid "System Health"
+msgstr "Sistem Sağlığı"
+
+#: src/Admin/Views/Dashboard.php:252
+msgid "GD Available"
+msgstr "GD Kullanılabilir"
+
+#: src/Admin/Views/Dashboard.php:253
+msgid "Imagick Available"
+msgstr "Imagick Kullanılabilir"
+
+#: src/Admin/Views/Dashboard.php:254 src/Admin/Views/SystemStatus.php:98
+msgid "WebP via Imagick"
+msgstr "Imagick ile WebP"
+
+#: src/Admin/Views/Dashboard.php:255 src/Admin/Views/SystemStatus.php:102
+msgid "WebP via GD"
+msgstr "GD ile WebP"
+
+#: src/Admin/Views/Dashboard.php:256
+msgid "WebP Generation Available"
+msgstr "WebP Üretimi Kullanılabilir"
+
+#: src/Admin/Views/Dashboard.php:257
+msgid "AVIF Supported"
+msgstr "AVIF Destekleniyor"
+
+#: src/Admin/Views/Dashboard.php:258 src/Admin/Views/SystemStatus.php:137
+msgid "Uploads Writable"
+msgstr "Yüklemeler Yazılabilir"
+
+#: src/Admin/Views/Dashboard.php:273
+msgid "Last Optimization Date"
+msgstr "Son Optimizasyon Tarihi"
+
+#: src/Admin/Views/Dashboard.php:276
+msgid "View Full Reports"
+msgstr "Tüm raporları görüntüle"
+
+#: src/Admin/Views/Dashboard.php:284 src/Admin/Views/Formats.php:143
+msgid "Quick Actions"
+msgstr "Hızlı İşlemler"
+
+#: src/Admin/Views/Dashboard.php:325
+msgid "Quote of the Day"
+msgstr "Günün Sözü"
+
+#: src/Admin/Views/Dashboard.php:358 src/Admin/Views/Reports.php:208
+msgid "No optimized images yet. Run a bulk optimization to get started."
+msgstr ""
+"Henüz optimize edilmiş görsel yok. Başlamak için toplu optimizasyon "
+"çalıştırın."
+
+#: src/Admin/Views/Exclusions.php:35
+msgid "Exclusion Rules"
+msgstr "Hariç Tutma Kuralları"
+
+#: src/Admin/Views/Exclusions.php:45
+msgid "Specific MIME Types"
+msgstr "Özel MIME Tipleri"
+
+#: src/Admin/Views/Exclusions.php:49
+msgid "One MIME type per line, for example image/tiff."
+msgstr "Örneğin görüntü/tiff için bir MIME türü."
+
+#: src/Admin/Views/Exclusions.php:53
+msgid "File Size Limits"
+msgstr "Dosya Boyut Sınırları"
+
+#: src/Admin/Views/Exclusions.php:55
+msgid "Minimum bytes"
+msgstr "En az bayt"
+
+#: src/Admin/Views/Exclusions.php:57
+msgid "Maximum bytes"
+msgstr "En fazla"
+
+#: src/Admin/Views/Exclusions.php:59
+msgid "Use 0 for no limit."
+msgstr "Limit için 0 kullanın."
+
+#: src/Admin/Views/Exclusions.php:64
+msgid "Filename Patterns"
+msgstr "Filename Kalıpları"
+
+#: src/Admin/Views/Exclusions.php:68
+msgid "One plain-text pattern per line. Matching filenames are skipped."
+msgstr "Hat başına bir düz metin deseni. Eşleştirme dosya isimleri atılır."
+
+#: src/Admin/Views/Exclusions.php:73
+msgid "Folder / Path Patterns"
+msgstr "Folder / Path Desenleri"
+
+#: src/Admin/Views/Exclusions.php:77
+msgid "One plain-text pattern per line. Matching upload paths are skipped."
+msgstr "Hat başına bir düz metin modeli. Çöp yükleme yolları atılır."
+
+#: src/Admin/Views/Exclusions.php:81 src/Admin/Views/Exclusions.php:85
+msgid "Exclude GIF Animations"
+msgstr "GIF Animasyonlarını Hariç Tut"
+
+#: src/Admin/Views/Exclusions.php:88
+msgid "When enabled, GIF images are ignored by eligibility detection."
+msgstr "Etkinleştirildiğinde, GIF görselleri uygunluk tespitinde yok sayılır."
+
+#: src/Admin/Views/Exclusions.php:92 src/Admin/Views/Exclusions.php:96
+msgid "Exclude SVG Files"
+msgstr "SVG Dosyalarını Hariç Tut"
+
+#: src/Admin/Views/Exclusions.php:99
+msgid "When enabled, SVG files are ignored by eligibility detection."
+msgstr "Etkinleştirildiğinde, SVG dosyaları uygunluk tespitinde yok sayılır."
+
+#: src/Admin/Views/Formats.php:47
+msgid ""
+"Monitor WebP and AVIF generation, check delivery readiness, and jump to the "
+"tools that control optimization behavior."
+msgstr ""
+"WebP ve AVIF nesli, teslimat hazırlığı kontrol edin ve optimizasyon "
+"davranışını kontrol eden araçlara atlamak."
+
+#: src/Admin/Views/Formats.php:54
+msgid "WebP Status"
+msgstr "WebP Durum"
+
+#: src/Admin/Views/Formats.php:55
+msgid ""
+"WebP is generated automatically by manual actions, bulk processing, and "
+"upload automation."
+msgstr ""
+"WebP otomatik olarak manuel eylemler, toplu işleme ve otomasyon yükler."
+
+#: src/Admin/Views/Formats.php:58 src/Admin/Views/Formats.php:86
+msgid "Engine support"
+msgstr "Motor desteği"
+
+#: src/Admin/Views/Formats.php:62
+msgid "Generated WebP files"
+msgstr "Genrated WebP dosyaları"
+
+#: src/Admin/Views/Formats.php:66
+msgid "WebP Media Library items"
+msgstr "WebP Media Library öğeleri"
+
+#: src/Admin/Views/Formats.php:70
+msgid "WebP quality"
+msgstr "WebP kaliteli"
+
+#: src/Admin/Views/Formats.php:78
+msgid "AVIF Status"
+msgstr "AVIF Durum"
+
+#: src/Admin/Views/Formats.php:79
+msgid ""
+"AVIF is optional and depends on server support. Enable it from Compression "
+"Settings."
+msgstr ""
+"AVIF isteğe bağlı ve sunucu desteğine bağlıdır.Inable it from pricing "
+"Settings."
+
+#: src/Admin/Views/Formats.php:82
+msgid "Generation"
+msgstr "Nesil Nesil"
+
+#: src/Admin/Views/Formats.php:90
+msgid "Generated AVIF files"
+msgstr "Genrated AVIF dosyaları"
+
+#: src/Admin/Views/Formats.php:94
+msgid "AVIF Media Library items"
+msgstr "AVIF Media Library öğeleri"
+
+#: src/Admin/Views/Formats.php:107
+msgid ""
+"Frontend Delivery serves optimized formats when derivatives exist and the "
+"browser supports them."
+msgstr ""
+"Frontend Delivery, türevler var olduğunda optimize edilmiş formatlara hizmet "
+"eder ve tarayıcı onları destekler."
+
+#: src/Admin/Views/Formats.php:110
+msgid "Delivery"
+msgstr "Teslimat"
+
+#: src/Admin/Views/Formats.php:114
+msgid "Preferred format"
+msgstr "Tercih edilen format"
+
+#: src/Admin/Views/Formats.php:118
+msgid "Deliverable images"
+msgstr "Verilen görüntüler"
+
+#: src/Admin/Views/Formats.php:128
+msgid "Format Workflow"
+msgstr "Biçim iş akışı"
+
+#: src/Admin/Views/Formats.php:129
+msgid "How a source image flows through Vacuum Image Optimizer."
+msgstr "Bir kaynak görüntüsü Vacuum Image Optimizer aracılığıyla nasıl akır."
+
+#: src/Admin/Views/Formats.php:132
+msgid "Original image"
+msgstr "Orijinal resim"
+
+#: src/Admin/Views/Formats.php:132 src/Media/LibraryIntegration.php:157
+msgid "Source"
+msgstr "Kaynak"
+
+#: src/Admin/Views/Formats.php:133
+msgid "Backup"
+msgstr "Yedek"
+
+#: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:136
+msgid "On"
+msgstr "Onda"
+
+#: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:135
+#: src/Admin/Views/Formats.php:136
+msgid "Off"
+msgstr "Off Off Off Off Off"
+
+#: src/Admin/Views/Formats.php:134 src/Admin/Views/Formats.php:135
+msgid "Ready"
+msgstr "Hazır Hazır Hazır Hazır"
+
+#: src/Admin/Views/Formats.php:134
+msgid "Unavailable"
+msgstr "Un available"
+
+#: src/Admin/Views/Formats.php:136
+msgid "Frontend delivery"
+msgstr "Frontend teslimat teslimatı"
+
+#: src/Admin/Views/Formats.php:164 src/Admin/Views/SystemStatus.php:248
+msgid "Available"
+msgstr "Kullanılabilir"
+
+#: src/Admin/Views/Formats.php:165 src/Admin/Views/SystemStatus.php:63
+#: src/Admin/Views/SystemStatus.php:248
+msgid "Not available"
+msgstr "Mevcut değil"
+
+#: src/Admin/Views/Formats.php:217
+msgid "Auto (AVIF, then WebP)"
+msgstr "Auto (AVIF, sonra WebP)"
+
+#: src/Admin/Views/LazyLoad.php:44 src/Admin/Views/LazyLoad.php:48
+msgid "Enable Lazy Loading"
+msgstr "Tembel Yüklemeyi Etkinleştir"
+
+#: src/Admin/Views/LazyLoad.php:51
+msgid ""
+"Add native browser loading=\"lazy\" to frontend images. No JavaScript is "
+"used."
+msgstr ""
+"Ön yüz görsellerine yerel tarayıcı loading=\"lazy\" ekler. JavaScript "
+"kullanılmaz."
+
+#: src/Admin/Views/Reports.php:30
+msgid "Sorry, you are not allowed to view reports."
+msgstr "Üzgünüm, raporları görüntülemek için izin verilmez."
+
+#: src/Admin/Views/Reports.php:48
+msgid "Optimization history, savings, and media insights."
+msgstr "Optimizasyon tarihi, tasarruf ve medya içgörüleri."
+
+#: src/Admin/Views/Reports.php:51
+msgid "Export CSV"
+msgstr "CSV dışa aktar"
+
+#: src/Admin/Views/Reports.php:58
+msgid "Total Images"
+msgstr "Toplam Görsel"
+
+#: src/Admin/Views/Reports.php:66
+msgid "Generated WebP Files"
+msgstr "Genrated WebP Files"
+
+#: src/Admin/Views/Reports.php:70
+msgid "Generated AVIF Files"
+msgstr "Genrated AVIF Files"
+
+#: src/Admin/Views/Reports.php:74
+msgid "Queue Jobs Completed"
+msgstr "Queue Jobs Tamamlandı"
+
+#: src/Admin/Views/Reports.php:78
+msgid "Queue Jobs Failed"
+msgstr "Queue Jobs Başarısız Oldu"
+
+#: src/Admin/Views/Reports.php:86
+msgid "Storage Savings"
+msgstr "Depolama Tasarrufları"
+
+#: src/Admin/Views/Reports.php:93
+msgid "Total AVIF Size"
+msgstr "Toplam AVIF Boyut"
+
+#: src/Admin/Views/Reports.php:100
+msgid "Automation"
+msgstr "Otomasyon"
+
+#: src/Admin/Views/Reports.php:102
+msgid "Auto Optimized Uploads"
+msgstr "Otomatik optimize edilen yüklemeler"
+
+#: src/Admin/Views/Reports.php:103
+msgid "Queue Processed Uploads"
+msgstr "Kuyrukla işlenen yüklemeler"
+
+#: src/Admin/Views/Reports.php:104
+msgid "Immediate Mode Uploads"
+msgstr "Anında modda işlenen yüklemeler"
+
+#: src/Admin/Views/Reports.php:105
+msgid "Last Automated Optimization"
+msgstr "Son Otomatik Optimizasyon"
+
+#: src/Admin/Views/Reports.php:114
+msgid "Format Distribution"
+msgstr "Format Dağıtım Dağı"
+
+#: src/Admin/Views/Reports.php:119
+msgid "Original Images"
+msgstr "Orijinal Resimler"
+
+#: src/Admin/Views/Reports.php:136 src/Admin/Views/Reports.php:159
+msgid "Image"
+msgstr "Image Image Image"
+
+#: src/Admin/Views/Reports.php:137 src/Media/LibraryIntegration.php:150
+msgid "Format"
+msgstr "Format Format"
+
+#: src/Admin/Views/Reports.php:138
+msgid "Original Size"
+msgstr "Orijinal Boyut"
+
+#: src/Admin/Views/Reports.php:139
+msgid "Optimized Size"
+msgstr "Geliştirilmiş Boyut"
+
+#: src/Admin/Views/Reports.php:140
+msgid "Savings"
+msgstr "Tasarruf Tasarrufları"
+
+#: src/Admin/Views/Reports.php:141
+msgid "Date"
+msgstr "Tarih Tarihi"
+
+#: src/Admin/Views/Reports.php:152
+msgid "Top Savings"
+msgstr "En yüksek tasarruf"
+
+#: src/Admin/Views/Reports.php:160 src/Media/LibraryIntegration.php:98
+msgid "Original"
+msgstr "Orijinal"
+
+#: src/Admin/Views/Reports.php:162
+msgid "Saved"
+msgstr "Saved Saved"
+
+#: src/Admin/Views/Reports.php:163
+msgid "Percentage"
+msgstr "Yüzde"
+
+#: src/Admin/Views/SystemStatus.php:30
+msgid "WordPress Compatibility"
+msgstr "WordPress Uyumluluk"
+
+#: src/Admin/Views/SystemStatus.php:32
+msgid "Current WordPress"
+msgstr "Şu anki WordPress"
+
+#: src/Admin/Views/SystemStatus.php:33
+msgid "Tested up to"
+msgstr "Test edildi"
+
+#: src/Admin/Views/SystemStatus.php:34 src/Admin/Views/SystemStatus.php:44
+msgid "PHP Version"
+msgstr "PHP Sürümü"
+
+#: src/Admin/Views/SystemStatus.php:35
+msgid "Filesystem Permissions"
+msgstr "Dosya sistemi izinleri"
+
+#: src/Admin/Views/SystemStatus.php:36
+msgid "Debug Mode"
+msgstr "Hata ayıklama modu"
+
+#: src/Admin/Views/SystemStatus.php:41
+msgid "Server Environment"
+msgstr "Sunucu Ortamı"
+
+#: src/Admin/Views/SystemStatus.php:49
+msgid "WordPress Version"
+msgstr "WordPress Sürümü"
+
+#: src/Admin/Views/SystemStatus.php:54
+msgid "Memory Limit"
+msgstr "Bellek Sınırı"
+
+#: src/Admin/Views/SystemStatus.php:58
+msgid "Max Execution Time"
+msgstr "En uzun çalışma süresi"
+
+#: src/Admin/Views/SystemStatus.php:62
+msgid "Disk Free Space"
+msgstr "Disk Ücretsiz Uzay"
+
+#: src/Admin/Views/SystemStatus.php:66
+msgid "Upload Max Filesize"
+msgstr "Maks. Yükleme Boyutu"
+
+#: src/Admin/Views/SystemStatus.php:70
+msgid "Post Max Size"
+msgstr "Maks. Gönderi Boyutu"
+
+#: src/Admin/Views/SystemStatus.php:77
+msgid "Image Engines"
+msgstr "Görsel Motorları"
+
+#: src/Admin/Views/SystemStatus.php:80
+msgid "GD Extension"
+msgstr "GD Eklentisi"
+
+#: src/Admin/Views/SystemStatus.php:85
+msgid "Imagick Extension"
+msgstr "Imagick Eklentisi"
+
+#: src/Admin/Views/SystemStatus.php:90
+msgid "WebP Read Support"
+msgstr "WebP Desteklerini Oku"
+
+#: src/Admin/Views/SystemStatus.php:94
+msgid "WebP Write Support"
+msgstr "WebP yazma desteği"
+
+#: src/Admin/Views/SystemStatus.php:106
+msgid "AVIF via Imagick"
+msgstr "Imagick ile AVIF"
+
+#: src/Admin/Views/SystemStatus.php:110
+msgid "AVIF via GD"
+msgstr "GD ile AVIF"
+
+#: src/Admin/Views/SystemStatus.php:114
+msgid "AVIF Read Support"
+msgstr "AVIF Desteklerini Oku"
+
+#: src/Admin/Views/SystemStatus.php:118
+msgid "AVIF Write Support"
+msgstr "AVIF yazma desteği"
+
+#: src/Admin/Views/SystemStatus.php:122
+msgid "AVIF Support"
+msgstr "AVIF Desteği"
+
+#: src/Admin/Views/SystemStatus.php:130
+msgid "Production Readiness"
+msgstr "Yayına Hazırlık"
+
+#: src/Admin/Views/SystemStatus.php:133
+msgid "Queue Table"
+msgstr "Kuyruk Tablosu"
+
+#: src/Admin/Views/SystemStatus.php:141
+msgid "Backups Writable"
+msgstr "Yedekler Yazılabilir"
+
+#: src/Admin/Views/SystemStatus.php:145
+msgid "WebP Available"
+msgstr "WebP Kullanılabilir"
+
+#: src/Admin/Views/SystemStatus.php:149
+msgid "AVIF Available"
+msgstr "AVIF Kullanılabilir"
+
+#: src/Admin/Views/SystemStatus.php:152
+msgid "WordPress Cron"
+msgstr "WordPress zamanlayıcısı"
+
+#: src/Admin/Views/SystemStatus.php:153
+msgid "REST API"
+msgstr "REST API"
+
+#: src/Admin/Views/SystemStatus.php:154
+msgid "Admin AJAX"
+msgstr "Admin AJAX"
+
+#: src/Admin/Views/SystemStatus.php:164
+msgid "Auto (AVIF → WebP → Original)"
+msgstr "Otomatik (AVIF → WebP → Orijinal)"
+
+#: src/Admin/Views/SystemStatus.php:182
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#: src/Admin/Views/SystemStatus.php:204
+msgid "Localization Status"
+msgstr "Yerelleştirme Durumu"
+
+#: src/Admin/Views/SystemStatus.php:208
+msgid "Override"
+msgstr "Geçersiz Kıl"
+
+#: src/Admin/Views/SystemStatus.php:209
+msgid "WordPress"
+msgstr "WordPress"
+
+#: src/Admin/Views/SystemStatus.php:213
+msgid "Text Domain Loaded"
+msgstr "Metin Alanı Yüklendi"
+
+#: src/Admin/Views/SystemStatus.php:217
+msgid "Current Locale"
+msgstr "Geçerli Yerel Ayar"
+
+#: src/Admin/Views/SystemStatus.php:221
+msgid "Language Source"
+msgstr "Dil Kaynağı"
+
+#: src/Admin/Views/SystemStatus.php:228
+msgid "Debug Info"
+msgstr "Hata Ayıklama Bilgisi"
+
+#: src/Admin/Views/SystemStatus.php:232
+msgid "Copy Diagnostics"
+msgstr "Tanıklar"
+
+#: src/Admin/Views/SystemStatus.php:262
+msgid "Supported"
+msgstr "Desteklendi Desteklendi"
+
+#: src/Admin/Views/SystemStatus.php:262
+msgid "Not supported"
+msgstr "desteklenmedi"
+
+#: src/Admin/Views/SystemStatus.php:271 src/Admin/Views/SystemStatus.php:279
+msgid "OK"
+msgstr "Tamam tamam"
+
+#: src/Admin/Views/SystemStatus.php:271
+msgid "Recommended upgrade"
+msgstr "Önerilen yükseltme"
+
+#: src/Admin/Views/SystemStatus.php:279
+msgid "Warning"
+msgstr "Uyarı Uyarı Uyarı Uyarı"
+
+#: src/Backup/BackupManager.php:57
+msgid ""
+"Private backup storage is unavailable. Visit the plugin Backup & Restore tab "
+"once so WordPress can detect the web root, make the directory outside the "
+"web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute "
+"writable directory outside every web root. The original image was left "
+"unchanged."
+msgstr ""
+"Özel yedek depolaması kullanılamıyor. WordPress’in web kökünü algılaması "
+"için Yedekleme ve Geri Yükleme sekmesini bir kez açın, web kökü dışında "
+"PHP’nin yazabileceği bir dizin sağlayın veya VACIMG_BACKUP_DIR değerini tüm "
+"web köklerinin dışında mutlak ve yazılabilir bir yol olarak tanımlayın. "
+"Orijinal görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:76
+msgid ""
+"The private backup belongs to a different attachment. The original image was "
+"not changed."
+msgstr "Özel yedek başka bir eke ait. Orijinal görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:91
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr "Kayıtlı yedek yolu güvenli değil. Orijinal görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:108
+msgid ""
+"The backup is not attached to a valid media item. The original image was not "
+"changed."
+msgstr ""
+"Yedek geçerli bir medya öğesine bağlı değil. Orijinal görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:122
+msgid ""
+"The legacy backup filename does not match this attachment. The backup was "
+"preserved."
+msgstr "Eski yedeğin dosya adı bu ekle eşleşmiyor. Yedek korundu."
+
+#: src/Backup/BackupMigrator.php:146
+msgid ""
+"The legacy backup directory does not match this attachment. The backup was "
+"preserved."
+msgstr "Eski yedeğin dizini bu ekle eşleşmiyor. Yedek korundu."
+
+#: src/Backup/BackupMigrator.php:155
+msgid ""
+"The legacy backup could not be verified and was preserved. The original "
+"image was not changed."
+msgstr "Eski yedek doğrulanamadı ve korundu. Orijinal görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:164
+msgid ""
+"The legacy backup checksum does not match its record. The backup was "
+"preserved and the original image was not changed."
+msgstr ""
+"Eski yedeğin sağlama toplamı kaydıyla eşleşmiyor. Yedek korundu ve orijinal "
+"görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:174
+msgid ""
+"The legacy backup does not match the attachment image type. It was preserved "
+"and the original image was not changed."
+msgstr ""
+"Eski yedek ekin görüntü türüyle eşleşmiyor. Yedek korundu ve orijinal "
+"görüntü değiştirilmedi."
+
+#: src/Backup/BackupMigrator.php:192
+msgid ""
+"A safe private backup destination could not be established. The legacy "
+"backup was preserved."
+msgstr "Güvenli bir özel hedef oluşturulamadı. Eski yedek korundu."
+
+#: src/Backup/BackupMigrator.php:203 src/Backup/BackupMigrator.php:212
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "Eski yedek güvenle kopyalanamadı ve korundu."
+
+#: src/Backup/BackupMigrator.php:222
+msgid ""
+"The private backup copy failed verification. The legacy backup was preserved."
+msgstr "Özel yedek kopyası doğrulanamadı. Eski yedek korundu."
+
+#: src/Backup/BackupMigrator.php:231
+msgid ""
+"The private backup destination changed during migration. The legacy backup "
+"was preserved."
+msgstr "Özel hedef taşıma sırasında değişti. Eski yedek korundu."
+
+#: src/Backup/BackupMigrator.php:242
+msgid ""
+"The private backup destination failed verification. The legacy backup was "
+"preserved."
+msgstr "Özel hedef doğrulamayı geçemedi. Eski yedek korundu."
+
+#: src/Backup/BackupMigrator.php:256
+msgid ""
+"The private backup was verified but its registry update did not complete. "
+"Both copies were preserved for recovery."
+msgstr ""
+"Özel yedek doğrulandı ancak kayıt güncellemesi tamamlanmadı. Kurtarma için "
+"iki kopya da korundu."
+
+#: src/Core/Installer.php:151
+msgid "Vacuum Image Optimizer requires PHP 8.1 or higher."
+msgstr "Vacuum Image Optimizer, PHP 8.1 veya üzerini gerektirir."
+
+#: src/Core/Installer.php:152
+msgid "Plugin Activation Error"
+msgstr "Eklenti Etkinleştirme Hatası"
+
+#: src/Engine/AVIFGenerator.php:109 src/Engine/AVIFGenerator.php:220
+#: src/Media/AttachmentActions.php:157
+msgid "AVIF generation failed with the available image engines."
+msgstr "Mevcut görsel motorlarıyla AVIF üretimi başarısız oldu."
+
+#: src/Engine/AVIFGenerator.php:131 src/Engine/RestoreEngine.php:30
+#: src/Engine/RestoreEngine.php:54 src/Engine/WebPGenerator.php:120
+msgid "Invalid attachment ID."
+msgstr "Geçersiz ek kimliği."
+
+#: src/Engine/AVIFGenerator.php:136 src/Engine/RestoreEngine.php:59
+#: src/Engine/WebPGenerator.php:129
+msgid "Attachment could not be found."
+msgstr "Ek bulunamadı."
+
+#: src/Engine/AVIFGenerator.php:145
+msgid "AVIF generation is not available on this server."
+msgstr "Bu sunucuda AVIF üretimi kullanılamıyor."
+
+#: src/Engine/AVIFGenerator.php:150 src/Engine/WebPGenerator.php:139
+msgid "The original image path could not be resolved."
+msgstr "Orijinal görsel yolu çözümlenemedi."
+
+#: src/Engine/AVIFGenerator.php:157 src/Engine/WebPGenerator.php:146
+msgid "The original image file is missing or unreadable."
+msgstr "Orijinal görsel dosyası eksik veya okunamıyor."
+
+#: src/Engine/AVIFGenerator.php:162 src/Engine/WebPGenerator.php:151
+msgid "The original image file size could not be read."
+msgstr "Orijinal görsel dosyası boyutu okunamadı."
+
+#: src/Engine/AVIFGenerator.php:169
+msgid "The AVIF output path could not be created."
+msgstr "AVIF çıktı yolu oluşturulamadı."
+
+#: src/Engine/AVIFGenerator.php:184
+msgid "Existing AVIF file found. Metadata was refreshed."
+msgstr "Mevcut AVIF dosyası bulundu. Üst veriler yenilendi."
+
+#: src/Engine/AVIFGenerator.php:219
+msgid "No available image engine can generate AVIF on this server."
+msgstr "Bu sunucuda AVIF üretebilen kullanılabilir bir görsel motoru yok."
+
+#: src/Engine/AVIFGenerator.php:228
+msgid "The generated AVIF file size could not be read."
+msgstr "Üretilen AVIF dosyası boyutu okunamadı."
+
+#: src/Engine/AVIFGenerator.php:234
+msgid "The AVIF encoder is not available or returned an invalid file."
+msgstr "AVIF encoder mevcut değildir veya geçersiz bir dosyayı geri döndürür."
+
+#: src/Engine/AVIFGenerator.php:237 src/Media/AttachmentActions.php:309
+msgid "AVIF image generated successfully."
+msgstr "AVIF görseli başarıyla üretildi."
+
+#: src/Engine/RestoreEngine.php:34 src/Engine/RestoreEngine.php:152
+#: src/Media/AttachmentActions.php:154
+msgid "The original image could not be restored safely from backup."
+msgstr "Orijinal görüntü yedekten güvenli bir şekilde geri yüklenemedi."
+
+#: src/Engine/RestoreEngine.php:72
+msgid ""
+"The original backup file is missing, unreadable, or outside the backup "
+"directory."
+msgstr ""
+"Orijinal yedek dosyası yok, okunamıyor veya yedekleme dizininin dışında."
+
+#: src/Engine/RestoreEngine.php:79
+msgid "The attachment original path could not be resolved."
+msgstr "Ekin orijinal yolu çözümlenemedi."
+
+#: src/Engine/RestoreEngine.php:88
+msgid ""
+"The backup or attachment path failed image and uploads-directory validation."
+msgstr ""
+"Yedek veya medya eki yolu, görüntü dosyası ve yükleme dizini doğrulamasından "
+"geçmedi."
+
+#: src/Engine/RestoreEngine.php:93
+msgid "The original image directory could not be created."
+msgstr "Orijinal görsel dizini oluşturulamadı."
+
+#: src/Engine/RestoreEngine.php:99
+msgid ""
+"The backup checksum does not match its record. The original image was left "
+"unchanged."
+msgstr ""
+"Yedeğin sağlama toplamı kaydıyla eşleşmiyor. Orijinal görüntü değiştirilmedi."
+
+#: src/Engine/RestoreEngine.php:106
+msgid ""
+"Private backup storage and the original must be on the same filesystem mount "
+"for a safe restore. Ask your host to configure private storage on that mount."
+msgstr ""
+"Güvenli geri yükleme için özel yedek deposu ile orijinal dosya aynı dosya "
+"sistemi bağlama noktasında bulunmalıdır. Barındırma sağlayıcınızdan özel "
+"depoyu bu bağlama noktasında yapılandırmasını isteyin."
+
+#: src/Engine/RestoreEngine.php:116
+msgid ""
+"Private backup storage and the original must share a filesystem mount for a "
+"safe restore. Ask your host to configure private storage on the same mount."
+msgstr ""
+"Güvenli bir geri yükleme için özel yedek depolama alanı ile orijinal dosya "
+"aynı dosya sistemi bağlama noktasında bulunmalıdır. Barındırma "
+"sağlayıcınızdan özel depolama alanını aynı bağlama noktasında "
+"yapılandırmasını isteyin."
+
+#: src/Engine/RestoreEngine.php:123
+msgid "The original image could not be staged from backup."
+msgstr "Orijinal görüntü yedekten geri yükleme için hazırlanamadı."
+
+#: src/Engine/RestoreEngine.php:131
+msgid ""
+"The staged backup failed verification. The original image was left unchanged."
+msgstr ""
+"Hazırlanan yedek doğrulamayı geçemedi. Orijinal görüntü değiştirilmedi."
+
+#: src/Engine/RestoreEngine.php:137
+msgid ""
+"The original image directory changed during restore. The original image was "
+"left unchanged."
+msgstr ""
+"Orijinal görüntü rehberi geri yükleme sırasında değişti. Orijinal görüntü "
+"değişmedi."
+
+#: src/Engine/RestoreEngine.php:144
+msgid ""
+"The filesystem mount changed during restore. The original image was left "
+"unchanged."
+msgstr ""
+"Geri yükleme sırasında dosya sisteminin bağlama noktası değişti. Orijinal "
+"görüntü değiştirilmedi."
+
+#: src/Engine/RestoreEngine.php:159
+msgid ""
+"The original image was restored, but pending optimization could not be "
+"cancelled. Keep the backup and retry after database access is restored."
+msgstr ""
+"Orijinal görüntü geri yüklendi ancak bekleyen optimizasyon işlemi iptal "
+"edilemedi. Yedeği saklayın ve veritabanı erişimi yeniden sağlandığında "
+"tekrar deneyin."
+
+#: src/Engine/RestoreEngine.php:168
+msgid ""
+"The original image was restored, but generated derivatives could not be "
+"removed safely. Keep the backup and retry after resolving the derivative "
+"file obstruction."
+msgstr ""
+"Orijinal görüntü geri yüklendi ancak oluşturulan türev dosyalar güvenli "
+"biçimde kaldırılamadı. Yedeği saklayın ve türev dosyaların silinmesini "
+"engelleyen sorun giderildikten sonra tekrar deneyin."
+
+#: src/Engine/RestoreEngine.php:171
+msgid ""
+"The original image was restored, but optimization metadata could not be "
+"reset safely. Keep the backup and retry the restore after database access is "
+"restored."
+msgstr ""
+"Orijinal görüntü geri yüklendi ancak optimizasyon meta verileri güvenli "
+"biçimde sıfırlanamadı. Yedeği saklayın ve veritabanı erişimi yeniden "
+"sağlandığında geri yüklemeyi tekrar deneyin."
+
+#: src/Engine/RestoreEngine.php:174 src/Media/AttachmentActions.php:312
+msgid "Original image restored successfully."
+msgstr "Orijinal görsel başarıyla geri yüklendi."
+
+#: src/Engine/WebPGenerator.php:105 src/Media/AttachmentActions.php:160
+#: src/Queue/QueueProcessor.php:129
+msgid "WebP generation failed."
+msgstr "WebP üretimi başarısız oldu."
+
+#: src/Engine/WebPGenerator.php:124
+msgid "WebP generation is disabled in settings."
+msgstr "WebP nesli ayarlarda devre dışı bırakılır."
+
+#: src/Engine/WebPGenerator.php:163
+msgid "The WebP output path could not be created."
+msgstr "WebP çıktı yolu oluşturulamadı."
+
+#: src/Engine/WebPGenerator.php:188
+msgid "Existing WebP file found. Metadata was refreshed."
+msgstr "Mevcut WebP dosyası bulundu. Üst veriler yenilendi."
+
+#: src/Engine/WebPGenerator.php:198
+msgid "The WebP output path is occupied by a directory."
+msgstr "WebP çıkış yolu bir dizi tarafından işgal edilir."
+
+#: src/Engine/WebPGenerator.php:203
+msgid "The incomplete WebP output could not be removed safely."
+msgstr "Eksik WebP dosyası güvenli biçimde kaldırılamadı."
+
+#: src/Engine/WebPGenerator.php:235
+msgid "No available image engine can generate WebP on this server."
+msgstr "Bu sunucuda WebP üretebilen kullanılabilir bir görsel motoru yok."
+
+#: src/Engine/WebPGenerator.php:236
+msgid "WebP generation failed with the available image engines."
+msgstr "Mevcut görsel motorlarıyla WebP üretimi başarısız oldu."
+
+#: src/Engine/WebPGenerator.php:243
+msgid "The generated WebP file size could not be read."
+msgstr "Üretilen WebP dosyası boyutu okunamadı."
+
+#: src/Engine/WebPGenerator.php:246 src/Media/AttachmentActions.php:307
+msgid "WebP image generated successfully."
+msgstr "WebP görseli başarıyla üretildi."
+
+#: src/Engine/WebPGenerator.php:386
+msgid "A temporary WebP optimization path could not be created."
+msgstr "Geçici bir WebP optimizasyon yolu oluşturulamadı."
+
+#: src/Engine/WebPGenerator.php:418
+msgid ""
+"No available image engine can optimize WebP source files on this server."
+msgstr ""
+"Mevcut görüntü motoru bu sunucuda WebP kaynak dosyalarını optimize edemez."
+
+#: src/Engine/WebPGenerator.php:419
+msgid "WebP source optimization failed with the available image engines."
+msgstr "WebP kaynak optimizasyonu mevcut görüntü motorları ile başarısız oldu."
+
+#: src/Engine/WebPGenerator.php:427
+msgid "The optimized WebP file size could not be read."
+msgstr "optimize edilmiş WebP dosya büyüklüğü okunamadı."
+
+#: src/Engine/WebPGenerator.php:435
+msgid ""
+"WebP source already appears optimized; the original file was left unchanged."
+msgstr ""
+"WebP kaynağı zaten optimize edilmiş görünüyor; orijinal dosya değişmedi."
+
+#: src/Engine/WebPGenerator.php:443
+msgid "The optimized WebP file failed MIME validation."
+msgstr "optimize edilmiş WebP dosyası MIME geçerliliği başarısız oldu."
+
+#: src/Engine/WebPGenerator.php:449
+msgid "The optimized WebP file could not replace the source image safely."
+msgstr "optimize edilmiş WebP dosyası kaynak imajını güvenle değiştiremedi."
+
+#: src/Engine/WebPGenerator.php:453
+msgid "WebP source image optimized successfully."
+msgstr "WebP kaynak görüntüsü başarıyla optimize edildi."
+
+#: src/Frontend/ModernFormatMigration.php:117
+msgid "The attachment is outside the local uploads directory."
+msgstr "Ek, yerel yükleme dizininin dışında."
+
+#: src/Media/AttachmentActions.php:113 src/Media/AttachmentActions.php:124
+msgid "Sorry, you are not allowed to manage this attachment."
+msgstr "Üzgünüz, bu eki yönetme izniniz yok."
+
+#: src/Media/AttachmentActions.php:137
+msgid ""
+"Backups are disabled, so no backup is available to restore this image. "
+"Enable backups before optimizing to allow restores."
+msgstr ""
+"Yedekler devre dışı olduğundan bu görseli geri yüklemek için yedek yok. Geri "
+"yüklemeye izin vermek için optimizasyondan önce yedeklemeyi etkinleştirin."
+
+#: src/Media/AttachmentActions.php:182
+msgid "Existing WebP file could not be deleted before regeneration."
+msgstr "Yeniden üretimden önce mevcut WebP dosyası silinemedi."
+
+#: src/Media/AttachmentActions.php:241 src/Media/LibraryIntegration.php:341
+msgid "Optimize"
+msgstr "Optimize Optimize Optimize Optimize"
+
+#: src/Media/AttachmentActions.php:244
+msgid "Regenerate"
+msgstr "Yeniden oluştur"
+
+#: src/Media/AttachmentActions.php:245 src/Media/LibraryIntegration.php:351
+msgid "Restore"
+msgstr "geri yükleme geri yükleme"
+
+#: src/Media/AttachmentActions.php:308
+msgid "WebP generation could not be completed."
+msgstr "WebP üretimi tamamlanamadı."
+
+#: src/Media/AttachmentActions.php:310
+msgid "AVIF generation could not be completed."
+msgstr "AVIF üretimi tamamlanamadı."
+
+#: src/Media/AttachmentActions.php:311
+msgid "WebP regeneration could not be completed."
+msgstr "WebP yeniden üretimi tamamlanamadı."
+
+#: src/Media/AttachmentActions.php:313
+msgid "Original image restore could not be completed."
+msgstr "Orijinal görsel geri yükleme tamamlanamadı."
+
+#: src/Media/AttachmentActions.php:314
+msgid "The requested attachment action is invalid."
+msgstr "İstenen ek işlemi geçersiz."
+
+#: src/Media/AttachmentActions.php:315
+msgid ""
+"Vacuum Image Optimizer actions are available for image attachments only."
+msgstr ""
+"Vacuum Image Optimizer işlemleri yalnızca görsel ekleri için kullanılabilir."
+
+#. translators: 1: original media title, 2: derivative format label (WebP/AVIF).
+#: src/Media/DerivativeLibrary.php:123
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: src/Media/LibraryIntegration.php:53
+msgid "Vacuum"
+msgstr "Vacuum"
+
+#: src/Media/LibraryIntegration.php:101
+msgid "Saved %"
+msgstr "Kazanım %"
+
+#: src/Media/LibraryIntegration.php:102
+msgid "Saved KB"
+msgstr "Kazanım KB"
+
+#: src/Media/LibraryIntegration.php:145
+msgid "Generated by"
+msgstr "Üreten"
+
+#: src/Media/LibraryIntegration.php:184
+msgid "Not optimized"
+msgstr "Optimize edilmedi"
+
+#: src/Media/LibraryIntegration.php:195
+msgid "Optimized automatically"
+msgstr "Otomatik olarak optimize edin"
+
+#: src/Media/LibraryIntegration.php:207
+msgid "Skipped by exclusion"
+msgstr "Örterek"
+
+#: src/Media/LibraryIntegration.php:208
+msgid "Excluded"
+msgstr "Hariç tutuldu"
+
+#: src/Media/LibraryIntegration.php:223
+msgid "Failed, retry available"
+msgstr "Başarısız; yeniden denenebilir."
+
+#: src/Media/LibraryIntegration.php:231
+msgid "Pending automatic optimization"
+msgstr "Otomatik optimizasyon"
+
+#: src/Media/LibraryIntegration.php:342
+msgid "Generate WebP"
+msgstr "WebP Üret"
+
+#. translators: %d: number of queued images.
+#: src/Queue/AjaxController.php:71
+#, php-format
+msgid "%d image added to queue."
+msgid_plural "%d images added to queue."
+msgstr[0] "Kuyruğa %d görsel eklendi."
+msgstr[1] "Kuyruğa %d görsel eklendi."
+
+#. translators: %d: maximum number of retry attempts.
+#: src/Queue/AjaxController.php:164
+#, php-format
+msgid "This job reached the maximum of %d attempts and will stay failed."
+msgstr "Bu iş %d girişimlerinin maksimumına ulaştı ve başarısız kalacak."
+
+#: src/Queue/AjaxController.php:167
+msgid "The failed queue job could not be retried."
+msgstr "Başarısız kuyruk işi yeniden denenemedi."
+
+#. translators: %d is the number of failed queue jobs requeued.
+#: src/Queue/AjaxController.php:187
+#, php-format
+msgid "%d failed queue job requeued."
+msgid_plural "%d failed queue jobs requeued."
+msgstr[0] "%d başarısız kuyruk işi yeniden kuyruğa alındı."
+msgstr[1] "%d başarısız kuyruk işi yeniden kuyruğa alındı."
+
+#. translators: %d is the number of terminal queue failures cleared.
+#: src/Queue/AjaxController.php:202
+#, php-format
+msgid "%d failed queue job cleared."
+msgid_plural "%d failed queue jobs cleared."
+msgstr[0] "%d başarısız kuyruk işi temizlendi."
+msgstr[1] "%d başarısız kuyruk işi temizlendi."
+
+#. translators: %d is the number of pending queue jobs cancelled.
+#: src/Queue/AjaxController.php:217
+#, php-format
+msgid "%d pending queue job cancelled."
+msgid_plural "%d pending queue jobs cancelled."
+msgstr[0] "%d bekleyen kuyruk işi iptal edildi."
+msgstr[1] "%d bekleyen kuyruk işi iptal edildi."
+
+#: src/Queue/AjaxController.php:242
+msgid "You are not allowed to manage the optimization queue."
+msgstr "Optimizasyon kuyruğunu yönetme izniniz yok."
+
+#: src/Queue/QueueProcessor.php:121
+msgid ""
+"Optimization finished, but the queue could not save its completion state."
+msgstr "Optimizasyon tamamlandı, ancak kuyruk tamamlanma durumunu kurtaramadı."
+
+#: src/Settings/CompressionSettings.php:504
+msgid "WordPress Default"
+msgstr "WordPress Varsayılanı"
+
+#: src/Settings/CompressionSettings.php:584
+msgid "Lossless"
+msgstr "Kayıpsız"
+
+#: src/Settings/CompressionSettings.php:585
+msgid "Balanced"
+msgstr "Dengeli"
+
+#: src/Settings/CompressionSettings.php:586
+msgid "Aggressive"
+msgstr "Agresif"
+
+#: src/Settings/CompressionSettings.php:587
+msgid "Ultra"
+msgstr "Ultra"
+
+#: src/Upload/UploadAutomation.php:326 src/Upload/UploadAutomation.php:354
+msgid "Automatic WebP generation failed."
+msgstr "Otomatik WebP üretimi başarısız oldu."
+
+#: src/Utils/ImageFormat.php:371
+msgid "SVG files are skipped for safety."
+msgstr "SVG dosyaları güvenlik için atılır."
+
+#: src/Utils/ImageFormat.php:377
+msgid "Animated GIF files are skipped."
+msgstr "Animation GIF dosyaları atılır."
+
+#: src/Utils/ImageFormat.php:380
+msgid "Malformed or truncated GIF files are skipped for safety."
+msgstr "Malified or truncated GIF dosyaları güvenlik için atılır."
+
+#: src/Utils/ImageFormat.php:381
+msgid "GIF files are skipped unless safe support is available."
+msgstr "GIF dosyaları güvenli destek mevcut olmadıkça atılır."
+
+#: src/Utils/ImageFormat.php:385
+msgid "This MIME type is excluded by settings."
+msgstr "Bu MIME tipi ayarlar tarafından dışlanır."
+
+#: src/Utils/ImageFormat.php:389
+msgid "This image format is not supported."
+msgstr "Bu görüntü formatı desteklenmez."
+
+#: src/Utils/ImageFormat.php:393
+msgid "The source file is missing or unreadable."
+msgstr "Kaynak dosyası eksik veya anlaşılır."
+
+#: src/Utils/ImageFormat.php:399
+msgid "Animated WebP files are skipped."
+msgstr "Animation WebP dosyaları atılır."
+
+#: src/Utils/ImageFormat.php:402
+msgid "Malformed or truncated WebP files are skipped for safety."
+msgstr "Malified or truncated WebP dosyaları güvenlik için atılır."
+
+#: src/Utils/ImageFormat.php:407
+msgid "This file is outside the configured size limits."
+msgstr "Bu dosya, yapılandırılmış boyut sınırları dışındadır."
+
+#: src/Utils/ImageFormat.php:411
+msgid "This file matches an exclusion pattern."
+msgstr "Bu dosya dışlanmış bir modelle karşılaşır."
+
+#: src/Utils/ImageFormat.php:414
+msgid "This image is pending optimization."
+msgstr "Bu görüntü optimizasyon bekliyor."
+
+#: src/Utils/UploadQuota.php:103
+msgid ""
+"The current site does not have enough WordPress network upload quota for "
+"this image file. The original was preserved."
+msgstr ""
+"Mevcut sitede bu görüntü dosyası için yeterli WordPress ağ yükleme kotası "
+"yok. Orijinal dosya korundu."
+
+#~ msgid "Scan Library"
+#~ msgstr "Kütüphaneyi Tara"
+
+#~ msgid "WebP & AVIF Settings"
+#~ msgstr "WebP & AVIF Ayarları"
+
+#~ msgid "Configure next-generation image format generation."
+#~ msgstr "Yeni nesil görsel formatı üretimini yapılandırın."
+
+#~ msgid "Fallback Chain"
+#~ msgstr "Geri Dönüş Zinciri"
+
+#~ msgid "Browsers will use the first supported format."
+#~ msgstr "Tarayıcılar desteklenen ilk formatı kullanır."
+
+#~ msgid ""
+#~ "Optimization history and statistics will appear here once you start "
+#~ "optimizing images."
+#~ msgstr ""
+#~ "Görselleri optimize etmeye başladığınızda optimizasyon geçmişi ve "
+#~ "istatistikleri burada görünecek."
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "Panoya Kopyala"
+
+#~ msgid "This attachment format is not supported for WebP generation."
+#~ msgstr "Bu ek formatı WebP üretimi için desteklenmiyor."
+
+#~ msgid "The original image backup could not be created."
+#~ msgstr "Orijinal görsel yedeği oluşturulamadı."
+
+#~ msgid "The original WebP backup could not be created."
+#~ msgstr "Özgün WebP yedeği oluşturulamadı."

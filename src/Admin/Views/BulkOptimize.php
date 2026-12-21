@@ -74,7 +74,7 @@ class BulkOptimize {
 					<h2 id="vacimg-failed-jobs-heading"><?php esc_html_e( 'Failed Jobs', 'vacuum-image-optimizer' ); ?></h2>
 					<div class="vacimg-button-row">
 						<button type="button" class="vacimg-button vacimg-button--secondary vacimg-button--small" data-vacimg-queue-action="retry-failed"><?php esc_html_e( 'Retry Failed', 'vacuum-image-optimizer' ); ?></button>
-						<button type="button" class="vacimg-button vacimg-button--secondary vacimg-button--small" data-vacimg-queue-action="clear-failed"><?php esc_html_e( 'Clear Failed', 'vacuum-image-optimizer' ); ?></button>
+						<button type="button" class="vacimg-button vacimg-button--secondary vacimg-button--small" data-vacimg-queue-action="clear-failed"><?php esc_html_e( 'Clear Failed Jobs', 'vacuum-image-optimizer' ); ?></button>
 					</div>
 				</div>
 				<div class="vacimg-table-wrap" role="region" tabindex="0" aria-labelledby="vacimg-failed-jobs-heading">

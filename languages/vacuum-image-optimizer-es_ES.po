@@ -1,858 +1,2334 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Vacuum Image Optimizer 1.2.1\n"
+"Project-Id-Version: Vacuum Image Optimizer 1.2.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vacuum-image-"
+"optimizer\n"
+"POT-Creation-Date: 2026-12-21T13:09:57+00:00\n"
+"PO-Revision-Date: 2026-12-21 12:33+0000\n"
+"Last-Translator: Automated local translation (Argos Translate); no human "
+"review claimed\n"
+"Language-Team: Spanish (Spain) (automated draft)\n"
+"Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: vacuum-image-optimizer\n"
+"X-Translation-Method: Argos Translate 1.11.0 local CPU model; automated "
+"draft\n"
 
-msgid "Scanning library…"
-msgstr "Analizando la biblioteca…"
-
-msgid "Processing queue…"
-msgstr "Procesando la cola…"
-
-msgid "The queue request could not be completed."
-msgstr "No se pudo completar la solicitud de la cola."
-
+#. Plugin Name of the plugin
+#: vacuum-image-optimizer.php:3 src/Admin/Menu.php:46
+#: src/Admin/Views/Dashboard.php:56 src/Media/LibraryIntegration.php:146
 msgid "Vacuum Image Optimizer"
 msgstr "Vacuum Image Optimizer"
 
+#. Plugin URI of the plugin
+#: vacuum-image-optimizer.php:4
+msgid "https://mcorucu.com/en/projects/vacuum-image-optimizer"
+msgstr "https://mcorucu.com/en/projects/vacuum-image-optimizer"
+
+#. Description of the plugin
+#: vacuum-image-optimizer.php:5
+msgid ""
+"Modern image optimization toolkit for WordPress. Generate WebP and AVIF "
+"variants, automate optimization workflows, optimize media libraries in bulk, "
+"improve frontend delivery, and reduce image footprint with a streamlined "
+"optimization pipeline."
+msgstr ""
+"Herramienta de optimización de imagen moderna para WordPress. Generar WebP y "
+"AVIF variantes, automatizar flujos de trabajo de optimización, optimizar las "
+"bibliotecas de medios a granel, mejorar la entrega de frontend y reducir la "
+"huella de imagen con un oleoducto de optimización simplificado."
+
+#. Author of the plugin
+#: vacuum-image-optimizer.php:7
+msgid "Mehmet Can Orucu"
+msgstr "Mehmet Can Orucu"
+
+#. Author URI of the plugin
+#: vacuum-image-optimizer.php:8
+msgid "https://mcorucu.com"
+msgstr "https://mcorucu.com"
+
+#: src/Admin/Assets.php:115
+msgid "Scanning library…"
+msgstr "Analizando la biblioteca…"
+
+#: src/Admin/Assets.php:116
+msgid "Processing queue…"
+msgstr "Procesando la cola…"
+
+#: src/Admin/Assets.php:117
+msgid "The queue request could not be completed."
+msgstr "No se pudo completar la solicitud de la cola."
+
+#: src/Admin/Assets.php:118
+msgid "The migration request could not be completed."
+msgstr "No se pudo completar la solicitud de migración."
+
+#: src/Admin/DeliveryMigrationAjax.php:28
+msgid "Select a valid attachment."
+msgstr "Seleccione un accesorio válido."
+
+#: src/Admin/DeliveryMigrationAjax.php:31
+msgid "You are not allowed to manage delivery preparation."
+msgstr "No se le permite administrar la preparación de la entrega."
+
+#: src/Admin/Menu.php:47
 msgid "Vacuum Optimizer"
 msgstr "Vacuum Optimizer"
 
+#: src/Admin/Menu.php:61 src/Admin/Router.php:50
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Lo sentimos, no tienes permiso para acceder a esta página."
 
-msgid "Modern image optimization for WordPress — WebP &amp; AVIF generation, bulk tools, and clean delivery."
-msgstr "Optimización de imágenes moderna para WordPress: generación de WebP &amp; AVIF, herramientas masivas y entrega limpia."
+#: src/Admin/Onboarding.php:74
+msgid "Setup Wizard"
+msgstr "Asistente de configuración"
 
+#: src/Admin/Onboarding.php:75
+msgid "Skip setup"
+msgstr "Omitir la configuración"
+
+#: src/Admin/Onboarding.php:84
+msgid "1. Welcome"
+msgstr "1. Bienvenidos"
+
+#: src/Admin/Onboarding.php:85
+msgid ""
+"Choose safe defaults for local image optimization. You can change everything "
+"later."
+msgstr ""
+"Elija predeterminados seguros para la optimización de la imagen local. Puede "
+"cambiar todo más tarde."
+
+#: src/Admin/Onboarding.php:89
+msgid "2. Optimization Mode"
+msgstr "2. Modo de optimización"
+
+#: src/Admin/Onboarding.php:90
+msgid "Safe mode: preserve originals and prefer generated alternatives"
+msgstr ""
+"Modo seguro: conservar los originales y preferir las alternativas generadas."
+
+#: src/Admin/Onboarding.php:91
+msgid "Standard mode: optimize with backups enabled"
+msgstr "Modo estándar: optimizar con las copias de seguridad activadas."
+
+#: src/Admin/Onboarding.php:95
+msgid "3. Format Options"
+msgstr "3. Opciones de formato"
+
+#: src/Admin/Onboarding.php:96 src/Admin/Views/Compression.php:117
+msgid "Enable WebP generation and WebP source optimization"
+msgstr "Activar la generación WebP y la optimización de fuentes WebP"
+
+#: src/Admin/Onboarding.php:97
+msgid "Enable AVIF generation when supported"
+msgstr "Activar la generación AVIF cuando se admite"
+
+#: src/Admin/Onboarding.php:101
+msgid "4. Quality Settings"
+msgstr "4. Ajustes de calidad"
+
+#: src/Admin/Onboarding.php:102
+msgid "JPEG/WebP quality"
+msgstr "Calidad JPEG/WebP"
+
+#: src/Admin/Onboarding.php:103 src/Admin/Views/Formats.php:98
+msgid "AVIF quality"
+msgstr "Calidad AVIF"
+
+#: src/Admin/Onboarding.php:107
+msgid "5. Resize Options"
+msgstr "5. Redimensionar las opciones"
+
+#: src/Admin/Onboarding.php:108
+msgid "Optional max width"
+msgstr "Ancho máximo opcional"
+
+#: src/Admin/Onboarding.php:109
+msgid "Optional max height"
+msgstr "Altura máxima opcional"
+
+#: src/Admin/Onboarding.php:113
+msgid "6. Backup Preference"
+msgstr "6. Preferencia de copias de seguridad"
+
+#: src/Admin/Onboarding.php:114
+msgid "Keep original backups enabled"
+msgstr "Mantener activadas las copias de seguridad de las imágenes originales."
+
+#: src/Admin/Onboarding.php:118
+msgid "7. Lazy Loading"
+msgstr "7. Carga perezosa"
+
+#: src/Admin/Onboarding.php:119
+msgid "Enable native browser lazy loading"
+msgstr "Activar carga perezosa navegador nativo"
+
+#: src/Admin/Onboarding.php:123
+msgid "8. Finish"
+msgstr "8. Final"
+
+#: src/Admin/Onboarding.php:125
+msgid "Save settings"
+msgstr "Guardar configuración"
+
+#: src/Admin/Onboarding.php:126
+msgid "Go to Bulk Optimize"
+msgstr "Vaya a Bulk Optimize"
+
+#: src/Admin/Onboarding.php:127
+msgid "Go to Dashboard"
+msgstr "Ve a Dashboard"
+
+#: src/Admin/Onboarding.php:143 src/Admin/Onboarding.php:181
+msgid "Sorry, you are not allowed to manage setup."
+msgstr "Lo siento, no se le permite manejar la configuración."
+
+#: src/Admin/ReportExporter.php:78
+msgid "Sorry, you are not allowed to export reports."
+msgstr "Lo siento, no se le permite exportar informes."
+
+#: src/Admin/Router.php:117
+msgid ""
+"Modern image optimization for WordPress — WebP &amp; AVIF generation, bulk "
+"tools, and clean delivery."
+msgstr ""
+"Optimización de imágenes moderna para WordPress: generación de WebP &amp; "
+"AVIF, herramientas masivas y entrega limpia."
+
+#: src/Admin/Router.php:133
 msgid "Vacuum Optimizer Sections"
 msgstr "Secciones de Vacuum Optimizer"
 
+#: src/Admin/Router.php:156
 msgid "Dashboard"
 msgstr "Panel"
 
+#: src/Admin/Router.php:157 src/Admin/Views/Dashboard.php:66
+#: src/Admin/Views/Dashboard.php:288 src/Admin/Views/Formats.php:146
 msgid "Bulk Optimize"
 msgstr "Optimización masiva"
 
+#: src/Admin/Router.php:158 src/Admin/Views/Dashboard.php:290
 msgid "WebP & AVIF"
 msgstr "WebP & AVIF"
 
+#: src/Admin/Router.php:159 src/Admin/Views/Dashboard.php:289
 msgid "Compression"
 msgstr "Compresión"
 
+#: src/Admin/Router.php:160
 msgid "Lazy Load"
 msgstr "Carga diferida"
 
+#: src/Admin/Router.php:161 src/Admin/Views/BackupRestore.php:45
 msgid "Backup & Restore"
 msgstr "Copia de seguridad y restauración"
 
+#: src/Admin/Router.php:162
 msgid "Exclusions"
 msgstr "Exclusiones"
 
+#: src/Admin/Router.php:163 src/Admin/Views/Dashboard.php:267
+#: src/Admin/Views/Formats.php:147 src/Admin/Views/Reports.php:47
 msgid "Reports"
 msgstr "Informes"
 
+#: src/Admin/Router.php:164 src/Admin/Views/Dashboard.php:68
+#: src/Admin/Views/Dashboard.php:291 src/Admin/Views/Formats.php:148
 msgid "System Status"
 msgstr "Estado del sistema"
 
+#: src/Admin/Router.php:180
 msgid "This feature is coming soon."
 msgstr "Esta función estará disponible pronto."
 
+#: src/Admin/Views/BackupRestore.php:31 src/Admin/Views/Exclusions.php:28
+#: src/Admin/Views/LazyLoad.php:28
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr "Lo sentimos, no tienes permiso para gestionar estos ajustes."
 
-msgid "Backups are disabled. New optimizations will not create restore points, and restore actions for images without an existing backup will be unavailable. Existing backups remain untouched."
-msgstr "Las copias de seguridad están desactivadas. Las nuevas optimizaciones no crearán puntos de restauración y la restauración de imágenes sin copia de seguridad existente no estará disponible. Las copias existentes permanecen intactas."
-
-msgid "Enable Backups"
-msgstr "Activar copias de seguridad"
-
-msgid "Keep a copy of each original image before generating optimized formats so it can be restored later."
-msgstr "Conserva una copia de cada imagen original antes de generar formatos optimizados para poder restaurarla más adelante."
-
-msgid "Backup Location"
-msgstr "Ubicación de la copia de seguridad"
-
-msgid "Uploads directory unavailable"
-msgstr "Directorio de subidas no disponible"
-
-msgid "Save Settings"
-msgstr "Guardar ajustes"
-
-msgid "Bulk Optimization"
-msgstr "Optimización masiva"
-
-msgid "Scan eligible JPEG and PNG images, then process the queue in safe WordPress AJAX batches."
-msgstr "Analiza las imágenes JPEG y PNG aptas y luego procesa la cola en lotes AJAX seguros de WordPress."
-
-msgid "Scan Library"
-msgstr "Analizar biblioteca"
-
-msgid "Start Queue"
-msgstr "Iniciar cola"
-
-msgid "Pause Queue"
-msgstr "Pausar cola"
-
-msgid "Resume Queue"
-msgstr "Reanudar cola"
-
-msgid "Queue Progress"
-msgstr "Progreso de la cola"
-
-msgid "Total"
-msgstr "Total"
-
-msgid "Pending"
-msgstr "Pendiente"
-
-msgid "Processing"
-msgstr "Procesando"
-
-msgid "Completed"
-msgstr "Completado"
-
-msgid "Failed"
-msgstr "Fallido"
-
-msgid "Failed Jobs"
-msgstr "Tareas fallidas"
-
-msgid "Attachment"
-msgstr "Adjunto"
-
-msgid "Error"
-msgstr "Error"
-
-msgid "Attempts"
-msgstr "Intentos"
-
-msgid "Retry"
-msgstr "Reintentar"
-
-msgid "No failed jobs."
-msgstr "No hay tareas fallidas."
-
-msgid "Unknown attachment"
-msgstr "Adjunto desconocido"
-
-msgid "Sorry, you are not allowed to manage compression settings."
-msgstr "Lo sentimos, no tienes permiso para gestionar los ajustes de compresión."
-
-msgid "Compression Settings"
-msgstr "Ajustes de compresión"
-
-msgid "Choose the compression profile and WebP quality used for manual WebP generation and regeneration."
-msgstr "Elige el perfil de compresión y la calidad WebP utilizados para la generación y regeneración manual de WebP."
-
-msgid "Compression Profile"
-msgstr "Perfil de compresión"
-
-msgid "Quality"
-msgstr "Calidad"
-
-msgid "Higher values preserve more visual detail. Lower values usually reduce file size more aggressively."
-msgstr "Los valores más altos conservan más detalle visual. Los valores más bajos suelen reducir el tamaño del archivo de forma más agresiva."
-
-msgid "Upload Automation"
-msgstr "Automatización de subidas"
-
-msgid "Enable auto optimization for new uploads"
-msgstr "Activar la optimización automática para nuevas subidas"
-
-msgid "Automatically optimize new JPEG and PNG uploads."
-msgstr "Optimizar automáticamente las nuevas subidas JPEG y PNG."
-
-msgid "Auto optimization mode"
-msgstr "Modo de optimización automática"
-
-msgid "Queue new uploads"
-msgstr "Poner en cola las nuevas subidas"
-
-msgid "New uploads are added to the optimization queue. You can process them from Bulk Optimize."
-msgstr "Las nuevas subidas se añaden a la cola de optimización. Puedes procesarlas desde Optimización masiva."
-
-msgid "Optimize immediately"
-msgstr "Optimizar inmediatamente"
-
-msgid "New uploads are optimized immediately after upload. Large uploads may take longer."
-msgstr "Las nuevas subidas se optimizan inmediatamente después de subirlas. Las subidas grandes pueden tardar más."
-
-msgid "AVIF Generation"
-msgstr "Generación de AVIF"
-
-msgid "Enable AVIF Generation"
-msgstr "Activar la generación de AVIF"
-
-msgid "AVIF typically provides smaller file sizes than WebP but may require more processing time."
-msgstr "AVIF normalmente ofrece tamaños de archivo más pequeños que WebP, pero puede requerir más tiempo de procesamiento."
-
-msgid "AVIF Quality"
-msgstr "Calidad AVIF"
-
-msgid "Lower AVIF quality values usually reduce file size further. Range: 0–100."
-msgstr "Los valores de calidad AVIF más bajos suelen reducir aún más el tamaño del archivo. Rango: 0–100."
-
-msgid "Frontend Delivery"
-msgstr "Entrega en el sitio"
-
-msgid "Enable Frontend Delivery"
-msgstr "Activar la entrega en el sitio"
-
-msgid "Serve generated WebP/AVIF images on the frontend. Original media files are never modified and the browser always falls back to the original when a derivative is unavailable."
-msgstr "Sirve las imágenes WebP/AVIF generadas en el sitio. Los archivos multimedia originales nunca se modifican y el navegador siempre recurre al original cuando no hay una versión derivada disponible."
-
-msgid "Preferred Format"
-msgstr "Formato preferido"
-
-msgid "Auto"
-msgstr "Automático"
-
-msgid "AVIF"
-msgstr "AVIF"
-
-msgid "WebP"
-msgstr "WebP"
-
-msgid "Auto: Serve AVIF when available, otherwise WebP, otherwise the original image."
-msgstr "Automático: sirve AVIF cuando esté disponible, si no WebP y, en su defecto, la imagen original."
-
-msgid "AVIF: Prefer AVIF and fall back to the original image."
-msgstr "AVIF: prefiere AVIF y recurre a la imagen original."
-
-msgid "WebP: Prefer WebP and fall back to the original image."
-msgstr "WebP: prefiere WebP y recurre a la imagen original."
-
-msgid "Interface Language"
-msgstr "Idioma de la interfaz"
-
-msgid "Use WordPress Language (default)"
-msgstr "Usar el idioma de WordPress (predeterminado)"
-
-msgid "English"
-msgstr "Inglés"
-
-msgid "Turkish"
-msgstr "Turco"
-
-msgid "German"
-msgstr "Alemán"
-
-msgid "French"
-msgstr "Francés"
-
-msgid "Spanish"
-msgstr "Español"
-
-msgid "Italian"
-msgstr "Italiano"
-
-msgid "Portuguese"
-msgstr "Portugués"
-
-msgid "Russian"
-msgstr "Ruso"
-
-msgid "Dutch"
-msgstr "Neerlandés"
-
-msgid "Polish"
-msgstr "Polaco"
-
-msgid "Choose the admin interface language for Vacuum Image Optimizer. Missing translations fall back to English."
-msgstr "Elige el idioma de la interfaz de administración de Vacuum Image Optimizer. Las traducciones que falten recurren al inglés."
-
-msgid "Maximum quality, minimal compression."
-msgstr "Máxima calidad, mínima compresión."
-
-msgid "Best speed to size ratio."
-msgstr "La mejor relación entre velocidad y tamaño."
-
-msgid "Stronger size reduction for most images."
-msgstr "Mayor reducción de tamaño para la mayoría de las imágenes."
-
-msgid "Smallest files with the most compression."
-msgstr "Archivos más pequeños con la máxima compresión."
-
-msgid "%1$s Default: %2$d%% quality."
-msgstr "%1$s Predeterminado: %2$d%% de calidad."
-
-msgid "Vacuum Image Optimizer logo"
-msgstr "Logotipo de Vacuum Image Optimizer"
-
-msgid "Optimize smarter. Deliver faster. Keep your WordPress media library clean, lightweight, and future-ready."
-msgstr "Optimiza de forma más inteligente. Entrega más rápido. Mantén tu biblioteca de medios de WordPress limpia, ligera y preparada para el futuro."
-
-msgid "Profile"
-msgstr "Perfil"
-
-msgid "Language"
-msgstr "Idioma"
-
-msgid "Overview"
-msgstr "Resumen"
-
-msgid "A quick snapshot of your media library and savings."
-msgstr "Un vistazo rápido a tu biblioteca de medios y a tus ahorros."
-
-msgid "Total Images"
-msgstr "Imágenes totales"
-
-msgid "Optimized Images"
-msgstr "Imágenes optimizadas"
-
-msgid "Pending Images"
-msgstr "Imágenes pendientes"
-
-msgid "Space Saved"
-msgstr "Espacio ahorrado"
-
-msgid "Optimization & Queue"
-msgstr "Optimización y cola"
-
-msgid "Optimization Impact"
-msgstr "Impacto de la optimización"
-
-msgid "Total Original Size"
-msgstr "Tamaño original total"
-
-msgid "Total WebP Size"
-msgstr "Tamaño WebP total"
-
-msgid "Total Saved Space"
-msgstr "Espacio total ahorrado"
-
-msgid "Average Savings %"
-msgstr "Ahorro medio %"
-
-msgid "Queue Overview"
-msgstr "Resumen de la cola"
-
-msgid "State"
-msgstr "Estado"
-
-msgid "Queue completion"
-msgstr "Finalización de la cola"
-
-msgid "%1$d%% complete (%2$s of %3$s)"
-msgstr "%1$d%% completado (%2$s de %3$s)"
-
-msgid "No queue activity yet."
-msgstr "Aún no hay actividad en la cola."
-
-msgid "Format Generation"
-msgstr "Generación de formatos"
-
-msgid "WebP Generated"
-msgstr "WebP generados"
-
-msgid "AVIF Generated"
-msgstr "AVIF generados"
-
-msgid "AVIF Files Generated"
-msgstr "Archivos AVIF generados"
-
-msgid "Generated WebP Attachments"
-msgstr "Adjuntos WebP generados"
-
-msgid "Generated AVIF Attachments"
-msgstr "Adjuntos AVIF generados"
-
-msgid "Total AVIF Savings"
-msgstr "Ahorro total de AVIF"
-
-msgid "Automation & Delivery"
-msgstr "Automatización y entrega"
-
-msgid "Auto Optimization"
-msgstr "Optimización automática"
-
-msgid "Status"
-msgstr "Estado"
-
-msgid "Enabled"
-msgstr "Activado"
-
-msgid "Disabled"
-msgstr "Desactivado"
-
-msgid "Upload Mode"
-msgstr "Modo de subida"
-
-msgid "Immediate"
-msgstr "Inmediato"
-
-msgid "Queue"
-msgstr "Cola"
-
-msgid "Processed Today"
-msgstr "Procesados hoy"
-
-msgid "Last Auto Processed"
-msgstr "Último procesado automático"
-
-msgid "Serving generated WebP/AVIF images with safe fallback to originals."
-msgstr "Sirviendo las imágenes WebP/AVIF generadas con retorno seguro a los originales."
-
-msgid "Frontend delivery is currently disabled."
-msgstr "La entrega en el sitio está desactivada actualmente."
-
-msgid "Estimated Optimized Images Available"
-msgstr "Imágenes optimizadas disponibles (estimación)"
-
-msgid "Feature Status"
-msgstr "Estado de funciones"
-
-msgid "Backups"
-msgstr "Copias de seguridad"
-
-msgid "Lazy Loading"
-msgstr "Carga diferida"
-
-msgid "GIF Exclusion"
-msgstr "Exclusión de GIF"
-
-msgid "SVG Exclusion"
-msgstr "Exclusión de SVG"
-
-msgid "Recent Activity"
-msgstr "Actividad reciente"
-
-msgid "Activity Log"
-msgstr "Registro de actividad"
-
-msgid "Last Optimized Images"
-msgstr "Últimas imágenes optimizadas"
-
-msgid "Recent Queue Activity"
-msgstr "Actividad reciente de la cola"
-
-msgid "System Health"
-msgstr "Salud del sistema"
-
-msgid "GD Available"
-msgstr "GD disponible"
-
-msgid "Imagick Available"
-msgstr "Imagick disponible"
-
-msgid "WebP via Imagick"
-msgstr "WebP mediante Imagick"
-
-msgid "WebP via GD"
-msgstr "WebP mediante GD"
-
-msgid "WebP Generation Available"
-msgstr "Generación WebP disponible"
-
-msgid "AVIF Supported"
-msgstr "AVIF compatible"
-
-msgid "Uploads Writable"
-msgstr "Subidas con permiso de escritura"
-
-msgid "Quick Actions"
-msgstr "Acciones rápidas"
-
-msgid "Quote of the Day"
-msgstr "Cita del día"
-
-msgid "No optimized images yet. Run a bulk optimization to get started."
-msgstr "Aún no hay imágenes optimizadas. Ejecuta una optimización masiva para empezar."
-
-msgid "Exclusion Rules"
-msgstr "Reglas de exclusión"
-
-msgid "Exclude GIF Animations"
-msgstr "Excluir animaciones GIF"
-
-msgid "When enabled, GIF images are ignored by eligibility detection."
-msgstr "Cuando está activado, las imágenes GIF se ignoran en la detección de elegibilidad."
-
-msgid "Exclude SVG Files"
-msgstr "Excluir archivos SVG"
-
-msgid "When enabled, SVG files are ignored by eligibility detection."
-msgstr "Cuando está activado, los archivos SVG se ignoran en la detección de elegibilidad."
-
-msgid "WebP & AVIF Settings"
-msgstr "Ajustes de WebP & AVIF"
-
-msgid "Configure next-generation image format generation."
-msgstr "Configura la generación de formatos de imagen de nueva generación."
-
-msgid "Generate WebP"
-msgstr "Generar WebP"
-
-msgid "Enable WebP generation for all optimized images."
-msgstr "Activar la generación de WebP para todas las imágenes optimizadas."
-
-msgid "Generate AVIF"
-msgstr "Generar AVIF"
-
-msgid "Enable AVIF generation. Requires server support."
-msgstr "Activar la generación de AVIF. Requiere compatibilidad del servidor."
-
-msgid "Fallback Chain"
-msgstr "Cadena de reserva"
-
-msgid "Browsers will use the first supported format."
-msgstr "Los navegadores usarán el primer formato compatible."
-
-msgid "Enable Lazy Loading"
-msgstr "Activar la carga diferida"
-
-msgid "Add native browser loading=\"lazy\" to frontend images. No JavaScript is used."
-msgstr "Añade el atributo nativo del navegador loading=\"lazy\" a las imágenes del sitio. No se usa JavaScript."
-
-msgid "Optimization history and statistics will appear here once you start optimizing images."
-msgstr "El historial de optimización y las estadísticas aparecerán aquí cuando empieces a optimizar imágenes."
-
-msgid "Server Environment"
-msgstr "Entorno del servidor"
-
-msgid "PHP Version"
-msgstr "Versión de PHP"
-
-msgid "WordPress Version"
-msgstr "Versión de WordPress"
-
-msgid "Memory Limit"
-msgstr "Límite de memoria"
-
-msgid "Upload Max Filesize"
-msgstr "Tamaño máximo de subida"
-
-msgid "Post Max Size"
-msgstr "Tamaño máximo de POST"
-
-msgid "Image Engines"
-msgstr "Motores de imagen"
-
-msgid "GD Extension"
-msgstr "Extensión GD"
-
-msgid "Imagick Extension"
-msgstr "Extensión Imagick"
-
-msgid "WebP Support"
-msgstr "Compatibilidad con WebP"
-
-msgid "AVIF via Imagick"
-msgstr "AVIF mediante Imagick"
-
-msgid "AVIF via GD"
-msgstr "AVIF mediante GD"
-
-msgid "AVIF Support"
-msgstr "Compatibilidad con AVIF"
-
-msgid "Production Readiness"
-msgstr "Preparación para producción"
-
-msgid "Queue Table"
-msgstr "Tabla de la cola"
-
-msgid "Backups Writable"
-msgstr "Copias con permiso de escritura"
-
-msgid "WebP Available"
-msgstr "WebP disponible"
-
-msgid "AVIF Available"
-msgstr "AVIF disponible"
-
-msgid "Auto (AVIF → WebP → Original)"
-msgstr "Automático (AVIF → WebP → Original)"
-
-msgid "Configuration"
-msgstr "Configuración"
-
-msgid "Localization Status"
-msgstr "Estado de la localización"
-
-msgid "Override"
-msgstr "Anulación"
-
-msgid "WordPress"
-msgstr "WordPress"
-
-msgid "Text Domain Loaded"
-msgstr "Dominio de texto cargado"
-
-msgid "Current Locale"
-msgstr "Configuración regional actual"
-
-msgid "Language Source"
-msgstr "Origen del idioma"
-
-msgid "Debug Info"
-msgstr "Información de depuración"
-
-msgid "Copy to Clipboard"
-msgstr "Copiar al portapapeles"
-
-msgid "Available"
-msgstr "Disponible"
-
-msgid "Not Available"
-msgstr "No disponible"
-
-msgid "Vacuum Image Optimizer requires PHP 8.1 or higher."
-msgstr "Vacuum Image Optimizer requiere PHP 8.1 o superior."
-
-msgid "Plugin Activation Error"
-msgstr "Error de activación del plugin"
-
-msgid "Invalid attachment ID."
-msgstr "ID de adjunto no válido."
-
-msgid "Attachment could not be found."
-msgstr "No se pudo encontrar el adjunto."
-
-msgid "This attachment format is not supported for AVIF generation."
-msgstr "Este formato de adjunto no es compatible con la generación de AVIF."
-
-msgid "AVIF generation is not available on this server."
-msgstr "La generación de AVIF no está disponible en este servidor."
-
-msgid "The original image path could not be resolved."
-msgstr "No se pudo resolver la ruta de la imagen original."
-
-msgid "The original image file is missing or unreadable."
-msgstr "El archivo de la imagen original falta o no se puede leer."
-
-msgid "The original image file size could not be read."
-msgstr "No se pudo leer el tamaño del archivo de la imagen original."
-
-msgid "The AVIF output path could not be created."
-msgstr "No se pudo crear la ruta de salida del AVIF."
-
-msgid "Existing AVIF file found. Metadata was refreshed."
-msgstr "Se encontró un archivo AVIF existente. Se actualizaron los metadatos."
-
-msgid "No available image engine can generate AVIF on this server."
-msgstr "Ningún motor de imagen disponible puede generar AVIF en este servidor."
-
-msgid "AVIF generation failed with the available image engines."
-msgstr "La generación de AVIF falló con los motores de imagen disponibles."
-
-msgid "The generated AVIF file size could not be read."
-msgstr "No se pudo leer el tamaño del archivo AVIF generado."
-
-msgid "AVIF image generated successfully."
-msgstr "Imagen AVIF generada correctamente."
-
-msgid "The original backup file is missing or unreadable."
-msgstr "El archivo de copia de seguridad original falta o no se puede leer."
-
-msgid "The attachment original path could not be resolved."
-msgstr "No se pudo resolver la ruta original del adjunto."
-
-msgid "The original image directory could not be created."
-msgstr "No se pudo crear el directorio de la imagen original."
-
-msgid "The original image could not be restored from backup."
-msgstr "No se pudo restaurar la imagen original desde la copia de seguridad."
-
-msgid "Original image restored successfully."
-msgstr "Imagen original restaurada correctamente."
-
-msgid "This attachment format is not supported for WebP generation."
-msgstr "Este formato de adjunto no es compatible con la generación de WebP."
-
-msgid "The WebP output path could not be created."
-msgstr "No se pudo crear la ruta de salida del WebP."
-
-msgid "The original image backup could not be created."
-msgstr "No se pudo crear la copia de seguridad de la imagen original."
-
-msgid "Existing WebP file found. Metadata was refreshed."
-msgstr "Se encontró un archivo WebP existente. Se actualizaron los metadatos."
-
-msgid "No available image engine can generate WebP on this server."
-msgstr "Ningún motor de imagen disponible puede generar WebP en este servidor."
-
-msgid "WebP generation failed with the available image engines."
-msgstr "La generación de WebP falló con los motores de imagen disponibles."
-
-msgid "The generated WebP file size could not be read."
-msgstr "No se pudo leer el tamaño del archivo WebP generado."
-
-msgid "WebP image generated successfully."
-msgstr "Imagen WebP generada correctamente."
-
-msgid "Sorry, you are not allowed to manage this attachment."
-msgstr "Lo sentimos, no tienes permiso para gestionar este adjunto."
-
-msgid "Backups are disabled, so no backup is available to restore this image. Enable backups before optimizing to allow restores."
-msgstr "Las copias de seguridad están desactivadas, por lo que no hay ninguna copia disponible para restaurar esta imagen. Activa las copias antes de optimizar para permitir las restauraciones."
-
-msgid "Existing WebP file could not be deleted before regeneration."
-msgstr "No se pudo eliminar el archivo WebP existente antes de la regeneración."
-
-msgid "WebP generation could not be completed."
-msgstr "No se pudo completar la generación de WebP."
-
-msgid "AVIF generation could not be completed."
-msgstr "No se pudo completar la generación de AVIF."
-
-msgid "WebP regeneration could not be completed."
-msgstr "No se pudo completar la regeneración de WebP."
-
-msgid "Original image restore could not be completed."
-msgstr "No se pudo completar la restauración de la imagen original."
-
-msgid "The requested attachment action is invalid."
-msgstr "La acción solicitada sobre el adjunto no es válida."
-
-msgid "Vacuum Image Optimizer actions are available for image attachments only."
-msgstr "Las acciones de Vacuum Image Optimizer solo están disponibles para adjuntos de imagen."
-
-msgid "%1$s (%2$s)"
-msgstr "%1$s (%2$s)"
-
-msgid "Vacuum"
-msgstr "Vacuum"
-
-msgid "Original"
-msgstr "Original"
-
-msgid "Saved %"
-msgstr "Ahorro %"
-
-msgid "Saved KB"
-msgstr "Ahorro KB"
-
-msgid "Generated by"
-msgstr "Generado por"
-
-msgid "Format"
-msgstr "Formato"
-
-msgid "Source"
-msgstr "Origen"
-
-msgid "Not optimized"
-msgstr "Sin optimizar"
-
-msgid "Optimized"
-msgstr "Optimizado"
-
-msgid "Excluded"
-msgstr "Excluido"
-
-msgid "Unsupported"
-msgstr "No compatible"
-
-msgid "%d image added to queue."
-msgid_plural "%d images added to queue."
-msgstr[0] "%d imagen añadida a la cola."
-msgstr[1] "%d imágenes añadidas a la cola."
-
-msgid "The failed queue job could not be retried."
-msgstr "No se pudo reintentar la tarea fallida de la cola."
-
-msgid "You are not allowed to manage the optimization queue."
-msgstr "No tienes permiso para gestionar la cola de optimización."
-
-msgid "WebP generation failed."
-msgstr "La generación de WebP falló."
-
-msgid "WordPress Default"
-msgstr "Predeterminado de WordPress"
-
-msgid "Lossless"
-msgstr "Sin pérdida"
-
-msgid "Balanced"
-msgstr "Equilibrado"
-
-msgid "Aggressive"
-msgstr "Agresivo"
-
-msgid "Ultra"
-msgstr "Ultra"
-
-msgid "Automatic WebP generation failed."
-msgstr "La generación automática de WebP falló."
-
-msgid "The private backup belongs to a different attachment. The original image was not changed."
-msgstr "La copia privada pertenece a otro archivo adjunto. La imagen original no se modificó."
-
-msgid "The recorded backup path is unsafe. The original image was not changed."
-msgstr "La ruta de copia registrada es insegura. La imagen original no se modificó."
-
-msgid "The backup is not attached to a valid media item. The original image was not changed."
-msgstr "La copia no está asociada a un elemento multimedia válido. La imagen original no se modificó."
-
-msgid "The legacy backup filename does not match this attachment. The backup was preserved."
-msgstr "El nombre de la copia antigua no coincide con este adjunto. Se conservó la copia."
-
-msgid "The legacy backup directory does not match this attachment. The backup was preserved."
-msgstr "El directorio de la copia antigua no coincide con este adjunto. Se conservó la copia."
-
-msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
-msgstr "No se pudo verificar la copia antigua y se conservó. La imagen original no se modificó."
-
-msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
-msgstr "La suma de comprobación de la copia antigua no coincide con su registro. Se conservó la copia y no se modificó la imagen original."
-
-msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
-msgstr "La copia antigua no coincide con el tipo de imagen del adjunto. Se conservó y no se modificó la imagen original."
-
-msgid "A safe private backup destination could not be established. The legacy backup was preserved."
-msgstr "No se pudo establecer un destino privado seguro. Se conservó la copia antigua."
-
-msgid "The legacy backup could not be copied safely and was preserved."
-msgstr "No se pudo copiar la copia antigua de forma segura y se conservó."
-
-msgid "The private backup copy failed verification. The legacy backup was preserved."
-msgstr "La copia privada no superó la verificación. Se conservó la copia antigua."
-
-msgid "The private backup destination changed during migration. The legacy backup was preserved."
-msgstr "El destino privado cambió durante la migración. Se conservó la copia antigua."
-
-msgid "The private backup destination failed verification. The legacy backup was preserved."
-msgstr "El destino privado no superó la verificación. Se conservó la copia antigua."
-
-msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
-msgstr "Se verificó la copia privada, pero no se completó la actualización de su registro. Se conservaron ambas copias para su recuperación."
-
-msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
-msgstr "El almacenamiento privado de copias no está disponible. Visite una vez la pestaña Copia y restauración para que WordPress detecte la raíz web, permita a PHP escribir fuera de ella o defina VACIMG_BACKUP_DIR como una ruta absoluta escribible fuera de todas las raíces web. La imagen original no se modificó."
-
+#. translators: %1$d: Number of legacy backup files.
+#: src/Admin/Views/BackupRestore.php:59
 #, php-format
-msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
-msgstr "Quedan %1$d copias antiguas en el directorio de subidas. Podrían ser accesibles públicamente. Migre las copias al almacenamiento privado por lotes hasta que el número llegue a cero."
+msgid ""
+"%1$d legacy backup(s) remain in the uploads directory. These files may be "
+"publicly accessible. Migrate them to private storage in batches and continue "
+"until the count reaches zero."
+msgstr ""
+"Quedan %1$d copias antiguas en el directorio de subidas. Podrían ser "
+"accesibles públicamente. Migre las copias al almacenamiento privado por "
+"lotes hasta que el número llegue a cero."
 
+#: src/Admin/Views/BackupRestore.php:60
 msgid "Migrate next batch"
 msgstr "Migrar el siguiente lote"
 
-msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
-msgstr "Las URL de copias antiguas pueden seguir en caché tras la migración. Borrar el archivo de origen no invalida todas las cachés. Pida a su proveedor que bloquee esas URL e invalide las entradas afectadas del proxy o CDN. Verifique después que las solicitudes anónimas no puedan recuperarlas."
+#: src/Admin/Views/BackupRestore.php:67
+msgid ""
+"Legacy backup URLs may remain cached after migration. Removing the origin "
+"file does not invalidate every cache. Ask your host to block legacy backup "
+"URLs and invalidate the affected proxy or CDN entries, then verify anonymous "
+"requests cannot retrieve them."
+msgstr ""
+"Las URL de copias antiguas pueden seguir en caché tras la migración. Borrar "
+"el archivo de origen no invalida todas las cachés. Pida a su proveedor que "
+"bloquee esas URL e invalide las entradas afectadas del proxy o CDN. "
+"Verifique después que las solicitudes anónimas no puedan recuperarlas."
 
-msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
-msgstr "El complemento no ha verificado la protección en el origen. Se desconoce el estado de las cachés externas, incluso si la migración ha terminado."
+#: src/Admin/Views/BackupRestore.php:68
+msgid ""
+"Origin protection has not been verified by this plugin. External cache "
+"status is unknown, even when migration is complete."
+msgstr ""
+"El complemento no ha verificado la protección en el origen. Se desconoce el "
+"estado de las cachés externas, incluso si la migración ha terminado."
 
-msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
-msgstr "Algunas copias no pudieron migrarse y se conservaron. Revise los permisos del almacenamiento privado y los registros antes de reintentar. Pida a su proveedor que bloquee el acceso público al antiguo directorio de copias mientras sigan allí."
+#: src/Admin/Views/BackupRestore.php:73
+msgid ""
+"Some backups could not be migrated and were preserved. Check private storage "
+"permissions and the backup records before retrying. Ask your host to block "
+"public access to the legacy uploads backup directory while these files "
+"remain there."
+msgstr ""
+"Algunas copias no pudieron migrarse y se conservaron. Revise los permisos "
+"del almacenamiento privado y los registros antes de reintentar. Pida a su "
+"proveedor que bloquee el acceso público al antiguo directorio de copias "
+"mientras sigan allí."
 
+#: src/Admin/Views/BackupRestore.php:79
+msgid ""
+"Backups are disabled. New optimizations will not create restore points, and "
+"restore actions for images without an existing backup will be unavailable. "
+"Existing backups remain untouched."
+msgstr ""
+"Las copias de seguridad están desactivadas. Las nuevas optimizaciones no "
+"crearán puntos de restauración y la restauración de imágenes sin copia de "
+"seguridad existente no estará disponible. Las copias existentes permanecen "
+"intactas."
+
+#: src/Admin/Views/BackupRestore.php:88 src/Admin/Views/BackupRestore.php:92
+msgid "Enable Backups"
+msgstr "Activar copias de seguridad"
+
+#: src/Admin/Views/BackupRestore.php:95
+msgid ""
+"Keep a copy of each original image before generating optimized formats so it "
+"can be restored later."
+msgstr ""
+"Conserva una copia de cada imagen original antes de generar formatos "
+"optimizados para poder restaurarla más adelante."
+
+#: src/Admin/Views/BackupRestore.php:99
+msgid "Backup Retention"
+msgstr "Retención de respaldo"
+
+#: src/Admin/Views/BackupRestore.php:106
+msgid "days"
+msgstr "días"
+
+#: src/Admin/Views/BackupRestore.php:107
+msgid ""
+"Automatically delete original backups older than this many days during the "
+"daily cleanup. Set to 0 to keep all backups indefinitely."
+msgstr ""
+"Durante la limpieza diaria, eliminar automáticamente las copias de seguridad "
+"originales que tengan más días que el valor indicado. Establezca 0 para "
+"conservarlas indefinidamente."
+
+#: src/Admin/Views/BackupRestore.php:111
+msgid "Backup Location"
+msgstr "Ubicación de la copia de seguridad"
+
+#: src/Admin/Views/BackupRestore.php:113
 msgid "Private backup storage unavailable"
 msgstr "Almacenamiento privado de copias no disponible"
 
-msgid "The backup checksum does not match its record. The original image was left unchanged."
-msgstr "La suma de comprobación no coincide con el registro. La imagen original no se modificó."
+#: src/Admin/Views/BackupRestore.php:118 src/Admin/Views/Compression.php:276
+#: src/Admin/Views/Exclusions.php:104 src/Admin/Views/LazyLoad.php:56
+msgid "Save Settings"
+msgstr "Guardar ajustes"
 
-msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
-msgstr "El almacenamiento privado y el original deben estar en el mismo sistema de archivos para restaurar de forma segura. Pida a su proveedor que configure allí el almacenamiento privado."
+#: src/Admin/Views/BulkOptimize.php:36
+msgid "Bulk Optimization"
+msgstr "Optimización masiva"
 
-msgid "The staged backup failed verification. The original image was left unchanged."
-msgstr "La copia preparada no superó la verificación. La imagen original no se modificó."
+#: src/Admin/Views/BulkOptimize.php:37
+msgid ""
+"Scan eligible JPEG, PNG, and WebP images, then process the queue in safe "
+"WordPress AJAX batches."
+msgstr ""
+"Escanear las imágenes JPEG, PNG y WebP elegibles, luego procesar la cola en "
+"los lotes WordPress AJAX seguros."
 
-msgid "The original WebP backup could not be created."
-msgstr "No se pudo crear la copia de seguridad del WebP original."
+#: src/Admin/Views/BulkOptimize.php:39
+msgid "Optimize all unoptimized images"
+msgstr "Optimizar todas las imágenes no optimizadas"
+
+#: src/Admin/Views/BulkOptimize.php:40
+msgid "Scan all images"
+msgstr "Explorar todas las imágenes"
+
+#: src/Admin/Views/BulkOptimize.php:41
+msgid "Start Queue"
+msgstr "Iniciar cola"
+
+#: src/Admin/Views/BulkOptimize.php:42
+msgid "Pause Queue"
+msgstr "Pausar cola"
+
+#: src/Admin/Views/BulkOptimize.php:43
+msgid "Resume Queue"
+msgstr "Reanudar cola"
+
+#: src/Admin/Views/BulkOptimize.php:44
+msgid "Cancel Pending Work"
+msgstr "Cancelar el trabajo pendiente"
+
+#: src/Admin/Views/BulkOptimize.php:50 src/Admin/Views/BulkOptimize.php:66
+msgid "Queue Progress"
+msgstr "Progreso de la cola"
+
+#: src/Admin/Views/BulkOptimize.php:54
+msgid "Total"
+msgstr "Total"
+
+#: src/Admin/Views/BulkOptimize.php:55 src/Admin/Views/Dashboard.php:128
+msgid "Pending"
+msgstr "Pendiente"
+
+#: src/Admin/Views/BulkOptimize.php:56
+msgid "Processing"
+msgstr "Procesando"
+
+#: src/Admin/Views/BulkOptimize.php:57 src/Admin/Views/Reports.php:161
+#: src/Media/LibraryIntegration.php:196
+msgid "Optimized"
+msgstr "Optimizado"
+
+#: src/Admin/Views/BulkOptimize.php:58 src/Admin/Views/Dashboard.php:130
+msgid "Failed"
+msgstr "Fallido"
+
+#: src/Admin/Views/BulkOptimize.php:59
+msgid "Remaining"
+msgstr "Permaneciendo"
+
+#: src/Admin/Views/BulkOptimize.php:60
+msgid "Scanned"
+msgstr "escaneado"
+
+#: src/Admin/Views/BulkOptimize.php:61
+msgid "Batch Size"
+msgstr "Tamaño del lote"
+
+#: src/Admin/Views/BulkOptimize.php:62
+msgid "Elapsed"
+msgstr "Salto"
+
+#: src/Admin/Views/BulkOptimize.php:63 src/Media/LibraryIntegration.php:215
+msgid "Skipped"
+msgstr "Omitidas"
+
+#: src/Admin/Views/BulkOptimize.php:64
+msgid "Total Saved"
+msgstr "Total ahorrado"
+
+#: src/Admin/Views/BulkOptimize.php:74
+msgid "Failed Jobs"
+msgstr "Tareas fallidas"
+
+#: src/Admin/Views/BulkOptimize.php:76 src/Admin/Views/BulkOptimize.php:107
+msgid "Retry Failed"
+msgstr "Reintentar las tareas fallidas"
+
+#: src/Admin/Views/BulkOptimize.php:77
+msgid "Clear Failed Jobs"
+msgstr "Borrar tareas fallidas"
+
+#: src/Admin/Views/BulkOptimize.php:84
+msgid "Attachment"
+msgstr "Adjunto"
+
+#: src/Admin/Views/BulkOptimize.php:85 src/Media/LibraryIntegration.php:224
+msgid "Error"
+msgstr "Error"
+
+#: src/Admin/Views/BulkOptimize.php:86
+msgid "Attempts"
+msgstr "Intentos"
+
+#: src/Admin/Views/BulkOptimize.php:87 src/Admin/Views/BulkOptimize.php:189
+msgid "Retry"
+msgstr "Reintentar"
+
+#: src/Admin/Views/BulkOptimize.php:99
+msgid "Generate Missing Modern Formats"
+msgstr "Generar formatos modernos perdidos"
+
+#: src/Admin/Views/BulkOptimize.php:100
+msgid ""
+"Prepare existing local image attachments for automatic AVIF/WebP delivery. "
+"The scan is read-only and repeated runs preserve valid derivatives."
+msgstr ""
+"Prepare los accesorios de imagen locales existentes para la entrega "
+"automática AVIF/WebP. El escaneo es solo leído y repetidas carreras "
+"conservan los derivados válidos."
+
+#: src/Admin/Views/BulkOptimize.php:102
+msgid "Run Readiness Scan"
+msgstr "Escáneos de lectura"
+
+#: src/Admin/Views/BulkOptimize.php:103
+msgid "Start Migration"
+msgstr "Iniciar la migración"
+
+#: src/Admin/Views/BulkOptimize.php:104
+msgid "Pause"
+msgstr "Pausa"
+
+#: src/Admin/Views/BulkOptimize.php:105
+msgid "Resume"
+msgstr "Resumen"
+
+#: src/Admin/Views/BulkOptimize.php:106
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Attachments scanned"
+msgstr "Activos escaneados"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Delivery-ready"
+msgstr "Listo para la entrega"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Partially ready"
+msgstr "Parcialmente listo"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "No modern derivatives"
+msgstr "No hay derivados modernos"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Stale records"
+msgstr "Registros estadísticos"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Estimated operations"
+msgstr "Operaciones estimadas"
+
+#: src/Admin/Views/BulkOptimize.php:115
+msgid ""
+"Migration never converts during anonymous frontend requests and never "
+"overwrites the original image."
+msgstr ""
+"La migración nunca se convierte durante solicitudes anónimas de frontend y "
+"nunca sobrescribe la imagen original."
+
+#: src/Admin/Views/BulkOptimize.php:119
+msgid "Delivery Diagnostics"
+msgstr "Diagnósticos de entrega"
+
+#: src/Admin/Views/BulkOptimize.php:120
+msgid ""
+"Inspect the exact derivative registry used by frontend delivery for one "
+"Media Library attachment."
+msgstr ""
+"Inspeccione el registro derivativo exacto utilizado por la entrega de "
+"frontend para un accesorio de Media Library."
+
+#: src/Admin/Views/BulkOptimize.php:121
+msgid "Attachment ID"
+msgstr "ID de acoplamiento"
+
+#: src/Admin/Views/BulkOptimize.php:121
+msgid "View delivery diagnostics"
+msgstr "Ver diagnóstico de entrega"
+
+#: src/Admin/Views/BulkOptimize.php:169
+msgid "No failed jobs."
+msgstr "No hay tareas fallidas."
+
+#: src/Admin/Views/BulkOptimize.php:176 src/Admin/Views/Dashboard.php:365
+#: src/Admin/Views/Dashboard.php:392 src/Admin/Views/Reports.php:221
+#: src/Queue/AjaxController.php:261
+msgid "Unknown attachment"
+msgstr "Adjunto desconocido"
+
+#: src/Admin/Views/Compression.php:30
+msgid "Sorry, you are not allowed to manage compression settings."
+msgstr ""
+"Lo sentimos, no tienes permiso para gestionar los ajustes de compresión."
+
+#: src/Admin/Views/Compression.php:39 src/Admin/Views/Dashboard.php:67
+#: src/Admin/Views/Formats.php:145
+msgid "Compression Settings"
+msgstr "Ajustes de compresión"
+
+#: src/Admin/Views/Compression.php:40
+msgid ""
+"Choose the compression profile and WebP quality used for manual WebP "
+"generation and regeneration."
+msgstr ""
+"Elige el perfil de compresión y la calidad WebP utilizados para la "
+"generación y regeneración manual de WebP."
+
+#: src/Admin/Views/Compression.php:41
+msgid "Launch setup wizard"
+msgstr "Asistente de puesta en marcha"
+
+#: src/Admin/Views/Compression.php:50
+msgid "Compression Profile"
+msgstr "Perfil de compresión"
+
+#: src/Admin/Views/Compression.php:70 src/Admin/Views/Dashboard.php:219
+#: src/Admin/Views/SystemStatus.php:187
+msgid "Safe Mode"
+msgstr "Modo seguro"
+
+#: src/Admin/Views/Compression.php:80
+msgid "Enable Safe Mode"
+msgstr "Activar el modo seguro"
+
+#: src/Admin/Views/Compression.php:82
+msgid ""
+"Safe Mode preserves originals, keeps backups enabled, skips risky formats, "
+"and prefers generated alternatives over destructive replacement."
+msgstr ""
+"El modo seguro conserva los originales, mantiene activadas las copias de "
+"seguridad, omite los formatos de riesgo y prefiere las alternativas "
+"generadas a la sustitución destructiva."
+
+#: src/Admin/Views/Compression.php:87 src/Admin/Views/Dashboard.php:61
+msgid "Quality"
+msgstr "Calidad"
+
+#: src/Admin/Views/Compression.php:103
+msgid ""
+"Higher values preserve more visual detail. Lower values usually reduce file "
+"size more aggressively."
+msgstr ""
+"Los valores más altos conservan más detalle visual. Los valores más bajos "
+"suelen reducir el tamaño del archivo de forma más agresiva."
+
+#: src/Admin/Views/Compression.php:107
+msgid "WebP Optimization"
+msgstr "Optimización WebP"
+
+#: src/Admin/Views/Compression.php:119
+msgid ""
+"JPEG and PNG images generate WebP alternatives. Existing WebP uploads are "
+"recompressed in place only when the optimized result is smaller and a backup "
+"is available."
+msgstr ""
+"Las imágenes JPEG y PNG generan alternativas WebP. Las subidas WebP "
+"existentes se recomprimen sólo cuando el resultado optimizado es más pequeño "
+"y hay una copia de seguridad disponible."
+
+#: src/Admin/Views/Compression.php:123
+msgid "Upload Automation"
+msgstr "Automatización de subidas"
+
+#: src/Admin/Views/Compression.php:133
+msgid "Enable auto optimization for new uploads"
+msgstr "Activar la optimización automática para nuevas subidas"
+
+#: src/Admin/Views/Compression.php:135 src/Admin/Views/Dashboard.php:179
+msgid "Automatically optimize new JPEG, PNG, and WebP uploads."
+msgstr "Optimización automática de nuevas cargas JPEG, PNG y WebP."
+
+#: src/Admin/Views/Compression.php:138
+msgid "Auto optimization mode"
+msgstr "Modo de optimización automática"
+
+#: src/Admin/Views/Compression.php:141
+msgid "Queue new uploads"
+msgstr "Poner en cola las nuevas subidas"
+
+#: src/Admin/Views/Compression.php:143
+msgid ""
+"New uploads are added to the optimization queue. You can process them from "
+"Bulk Optimize."
+msgstr ""
+"Las nuevas subidas se añaden a la cola de optimización. Puedes procesarlas "
+"desde Optimización masiva."
+
+#: src/Admin/Views/Compression.php:146
+msgid "Optimize immediately"
+msgstr "Optimizar inmediatamente"
+
+#: src/Admin/Views/Compression.php:148
+msgid ""
+"New uploads are optimized immediately after upload. Large uploads may take "
+"longer."
+msgstr ""
+"Las nuevas subidas se optimizan inmediatamente después de subirlas. Las "
+"subidas grandes pueden tardar más."
+
+#: src/Admin/Views/Compression.php:153
+msgid "AVIF Generation"
+msgstr "Generación de AVIF"
+
+#: src/Admin/Views/Compression.php:164
+msgid "Enable AVIF Generation"
+msgstr "Activar la generación de AVIF"
+
+#: src/Admin/Views/Compression.php:166
+msgid ""
+"AVIF typically provides smaller file sizes than WebP but may require more "
+"processing time."
+msgstr ""
+"AVIF normalmente ofrece tamaños de archivo más pequeños que WebP, pero puede "
+"requerir más tiempo de procesamiento."
+
+#: src/Admin/Views/Compression.php:169
+msgid "AVIF Quality"
+msgstr "Calidad AVIF"
+
+#: src/Admin/Views/Compression.php:184
+msgid ""
+"Lower AVIF quality values usually reduce file size further. Range: 0–100."
+msgstr ""
+"Los valores de calidad AVIF más bajos suelen reducir aún más el tamaño del "
+"archivo. Rango: 0–100."
+
+#: src/Admin/Views/Compression.php:188
+msgid "Resize Limits"
+msgstr "Límites de redimensionamiento"
+
+#: src/Admin/Views/Compression.php:190
+msgid "Max width"
+msgstr "Ancho máximo"
+
+#: src/Admin/Views/Compression.php:192
+msgid "Max height"
+msgstr "Altura máxima"
+
+#: src/Admin/Views/Compression.php:194
+msgid ""
+"Use 0 to preserve original dimensions. Resize limits are stored for safe "
+"workflows and future optimization passes."
+msgstr ""
+"Use 0 para conservar las dimensiones originales. Los límites de "
+"redimensionamiento se guardan para procesos seguros y futuras optimizaciones."
+
+#: src/Admin/Views/Compression.php:198 src/Admin/Views/Dashboard.php:189
+#: src/Admin/Views/Formats.php:106 src/Admin/Views/SystemStatus.php:159
+msgid "Frontend Delivery"
+msgstr "Entrega en el sitio"
+
+#: src/Admin/Views/Compression.php:208
+msgid "Enable Frontend Delivery"
+msgstr "Activar la entrega en el sitio"
+
+#: src/Admin/Views/Compression.php:210
+msgid ""
+"Serve generated WebP/AVIF images on the frontend. Original media files are "
+"never modified and the browser always falls back to the original when a "
+"derivative is unavailable."
+msgstr ""
+"Sirve las imágenes WebP/AVIF generadas en el sitio. Los archivos multimedia "
+"originales nunca se modifican y el navegador siempre recurre al original "
+"cuando no hay una versión derivada disponible."
+
+#: src/Admin/Views/Compression.php:213 src/Admin/Views/Dashboard.php:201
+#: src/Admin/Views/SystemStatus.php:175
+msgid "Preferred Format"
+msgstr "Formato preferido"
+
+#: src/Admin/Views/Compression.php:216 src/Admin/Views/Dashboard.php:39
+msgid "Auto"
+msgstr "Automático"
+
+#: src/Admin/Views/Compression.php:217 src/Admin/Views/Dashboard.php:40
+#: src/Admin/Views/Formats.php:135 src/Admin/Views/Formats.php:218
+#: src/Admin/Views/SystemStatus.php:165 src/Media/AttachmentActions.php:243
+#: src/Media/LibraryIntegration.php:100 src/Media/LibraryIntegration.php:137
+#: src/Media/LibraryIntegration.php:346
+msgid "AVIF"
+msgstr "AVIF"
+
+#: src/Admin/Views/Compression.php:218 src/Admin/Views/Dashboard.php:41
+#: src/Admin/Views/Dashboard.php:220 src/Admin/Views/Formats.php:134
+#: src/Admin/Views/Formats.php:219 src/Admin/Views/SystemStatus.php:166
+#: src/Admin/Views/SystemStatus.php:188 src/Media/AttachmentActions.php:242
+#: src/Media/LibraryIntegration.php:99 src/Media/LibraryIntegration.php:136
+msgid "WebP"
+msgstr "WebP"
+
+#: src/Admin/Views/Compression.php:220
+msgid ""
+"Auto: Serve AVIF when available, otherwise WebP, otherwise the original "
+"image."
+msgstr ""
+"Automático: sirve AVIF cuando esté disponible, si no WebP y, en su defecto, "
+"la imagen original."
+
+#: src/Admin/Views/Compression.php:221
+msgid "AVIF: Prefer AVIF and fall back to the original image."
+msgstr "AVIF: prefiere AVIF y recurre a la imagen original."
+
+#: src/Admin/Views/Compression.php:222
+msgid "WebP: Prefer WebP and fall back to the original image."
+msgstr "WebP: prefiere WebP y recurre a la imagen original."
+
+#: src/Admin/Views/Compression.php:227
+msgid "Generate formats for registered image sizes"
+msgstr "Generar formatos para tamaños de imagen registrados"
+
+#: src/Admin/Views/Compression.php:229
+msgid ""
+"Create size-specific derivatives so responsive srcset candidates map to the "
+"matching image size."
+msgstr ""
+"Crear derivados específicos de tamaño, así que los candidatos srcset "
+"sensibles mapean al tamaño de imagen coincidente."
+
+#: src/Admin/Views/Compression.php:234
+msgid "Queue missing derivatives for safe regeneration"
+msgstr "Derivados desaparecidos de cola para una regeneración segura"
+
+#: src/Admin/Views/Compression.php:236
+msgid ""
+"Missing files fall back immediately and can be regenerated through the "
+"existing queue."
+msgstr ""
+"Los archivos perdidos retroceden inmediatamente y pueden regenerarse a "
+"través de la cola existente."
+
+#: src/Admin/Views/Compression.php:241
+msgid "Enable delivery diagnostics"
+msgstr "Diagnóstico de entrega"
+
+#: src/Admin/Views/Compression.php:247
+msgid "Interface Language"
+msgstr "Idioma de la interfaz"
+
+#: src/Admin/Views/Compression.php:252
+msgid "Use WordPress Language (default)"
+msgstr "Usar el idioma de WordPress (predeterminado)"
+
+#: src/Admin/Views/Compression.php:253 src/Settings/CompressionSettings.php:505
+msgid "English"
+msgstr "Inglés"
+
+#: src/Admin/Views/Compression.php:254
+msgid "Turkish"
+msgstr "Turco"
+
+#: src/Admin/Views/Compression.php:255
+msgid "German"
+msgstr "Alemán"
+
+#: src/Admin/Views/Compression.php:256
+msgid "French"
+msgstr "Francés"
+
+#: src/Admin/Views/Compression.php:257
+msgid "Spanish"
+msgstr "Español"
+
+#: src/Admin/Views/Compression.php:258
+msgid "Italian"
+msgstr "Italiano"
+
+#: src/Admin/Views/Compression.php:259
+msgid "Portuguese"
+msgstr "Portugués"
+
+#: src/Admin/Views/Compression.php:260
+msgid "Russian"
+msgstr "Ruso"
+
+#: src/Admin/Views/Compression.php:261
+msgid "Dutch"
+msgstr "Neerlandés"
+
+#: src/Admin/Views/Compression.php:262
+msgid "Polish"
+msgstr "Polaco"
+
+#: src/Admin/Views/Compression.php:271
+msgid ""
+"Choose the admin interface language for Vacuum Image Optimizer. Missing "
+"translations fall back to English."
+msgstr ""
+"Elige el idioma de la interfaz de administración de Vacuum Image Optimizer. "
+"Las traducciones que falten recurren al inglés."
+
+#: src/Admin/Views/Compression.php:292
+msgid "Maximum quality, minimal compression."
+msgstr "Máxima calidad, mínima compresión."
+
+#: src/Admin/Views/Compression.php:293
+msgid "Best speed to size ratio."
+msgstr "La mejor relación entre velocidad y tamaño."
+
+#: src/Admin/Views/Compression.php:294
+msgid "Stronger size reduction for most images."
+msgstr "Mayor reducción de tamaño para la mayoría de las imágenes."
+
+#: src/Admin/Views/Compression.php:295
+msgid "Smallest files with the most compression."
+msgstr "Archivos más pequeños con la máxima compresión."
+
+#. translators: 1: profile description, 2: default quality percentage.
+#: src/Admin/Views/Compression.php:302
+#, php-format
+msgid "%1$s Default: %2$d%% quality."
+msgstr "%1$s Predeterminado: %2$d%% de calidad."
+
+#: src/Admin/Views/Dashboard.php:55
+msgid "Vacuum Image Optimizer logo"
+msgstr "Logotipo de Vacuum Image Optimizer"
+
+#: src/Admin/Views/Dashboard.php:58
+msgid ""
+"Optimize smarter. Deliver faster. Keep your WordPress media library clean, "
+"lightweight, and future-ready."
+msgstr ""
+"Optimiza de forma más inteligente. Entrega más rápido. Mantén tu biblioteca "
+"de medios de WordPress limpia, ligera y preparada para el futuro."
+
+#: src/Admin/Views/Dashboard.php:60
+msgid "Profile"
+msgstr "Perfil"
+
+#: src/Admin/Views/Dashboard.php:62
+msgid "Language"
+msgstr "Idioma"
+
+#: src/Admin/Views/Dashboard.php:77
+msgid "Overview"
+msgstr "Resumen"
+
+#: src/Admin/Views/Dashboard.php:78
+msgid "A quick snapshot of your media library and savings."
+msgstr "Un vistazo rápido a tu biblioteca de medios y a tus ahorros."
+
+#: src/Admin/Views/Dashboard.php:83
+msgid "Total Images Scanned"
+msgstr "Imágenes totales escaneadas"
+
+#: src/Admin/Views/Dashboard.php:87 src/Admin/Views/Dashboard.php:272
+#: src/Admin/Views/Reports.php:62
+msgid "Optimized Images"
+msgstr "Imágenes optimizadas"
+
+#: src/Admin/Views/Dashboard.php:91
+msgid "Pending Images"
+msgstr "Imágenes pendientes"
+
+#: src/Admin/Views/Dashboard.php:95
+msgid "Skipped Images"
+msgstr "Imágenes pasadas"
+
+#: src/Admin/Views/Dashboard.php:99
+msgid "Space Saved"
+msgstr "Espacio ahorrado"
+
+#: src/Admin/Views/Dashboard.php:103
+msgid "Last Optimization"
+msgstr "Última optimización"
+
+#: src/Admin/Views/Dashboard.php:111
+msgid "Optimization & Queue"
+msgstr "Optimización y cola"
+
+#: src/Admin/Views/Dashboard.php:115
+msgid "Optimization Impact"
+msgstr "Impacto de la optimización"
+
+#: src/Admin/Views/Dashboard.php:117 src/Admin/Views/Reports.php:91
+msgid "Total Original Size"
+msgstr "Tamaño original total"
+
+#: src/Admin/Views/Dashboard.php:118 src/Admin/Views/Reports.php:92
+msgid "Total WebP Size"
+msgstr "Tamaño WebP total"
+
+#: src/Admin/Views/Dashboard.php:119 src/Admin/Views/Dashboard.php:271
+#: src/Admin/Views/Reports.php:94
+msgid "Total Saved Space"
+msgstr "Espacio total ahorrado"
+
+#: src/Admin/Views/Dashboard.php:120 src/Admin/Views/Reports.php:95
+msgid "Average Savings %"
+msgstr "Ahorro medio %"
+
+#: src/Admin/Views/Dashboard.php:125
+msgid "Queue Overview"
+msgstr "Resumen de la cola"
+
+#: src/Admin/Views/Dashboard.php:127
+msgid "State"
+msgstr "Estado"
+
+#: src/Admin/Views/Dashboard.php:129
+msgid "Completed"
+msgstr "Completado"
+
+#: src/Admin/Views/Dashboard.php:133
+msgid "Queue completion"
+msgstr "Finalización de la cola"
+
+#. translators: 1: percent complete, 2: completed count, 3: total count.
+#: src/Admin/Views/Dashboard.php:140
+#, php-format
+msgid "%1$d%% complete (%2$s of %3$s)"
+msgstr "%1$d%% completado (%2$s de %3$s)"
+
+#: src/Admin/Views/Dashboard.php:148 src/Admin/Views/Dashboard.php:385
+msgid "No queue activity yet."
+msgstr "Aún no hay actividad en la cola."
+
+#: src/Admin/Views/Dashboard.php:157 src/Admin/Views/Formats.php:46
+msgid "Format Generation"
+msgstr "Generación de formatos"
+
+#: src/Admin/Views/Dashboard.php:161 src/Admin/Views/Reports.php:120
+msgid "WebP Generated"
+msgstr "WebP generados"
+
+#: src/Admin/Views/Dashboard.php:162 src/Admin/Views/Reports.php:121
+msgid "AVIF Generated"
+msgstr "AVIF generados"
+
+#: src/Admin/Views/Dashboard.php:163
+msgid "AVIF Files Generated"
+msgstr "Archivos AVIF generados"
+
+#: src/Admin/Views/Dashboard.php:164
+msgid "Generated WebP Attachments"
+msgstr "Adjuntos WebP generados"
+
+#: src/Admin/Views/Dashboard.php:165
+msgid "Generated AVIF Attachments"
+msgstr "Adjuntos AVIF generados"
+
+#: src/Admin/Views/Dashboard.php:166
+msgid "Total AVIF Savings"
+msgstr "Ahorro total de AVIF"
+
+#: src/Admin/Views/Dashboard.php:174
+msgid "Automation & Delivery"
+msgstr "Automatización y entrega"
+
+#: src/Admin/Views/Dashboard.php:178
+msgid "Auto Optimization"
+msgstr "Optimización automática"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/SystemStatus.php:171 src/Media/LibraryIntegration.php:97
+msgid "Status"
+msgstr "Estado"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/Dashboard.php:228 src/Admin/Views/Formats.php:83
+#: src/Admin/Views/Formats.php:111 src/Admin/Views/SystemStatus.php:172
+#: src/Admin/Views/SystemStatus.php:197
+msgid "Enabled"
+msgstr "Activado"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/Dashboard.php:228 src/Admin/Views/Formats.php:83
+#: src/Admin/Views/Formats.php:111 src/Admin/Views/SystemStatus.php:172
+#: src/Admin/Views/SystemStatus.php:197
+msgid "Disabled"
+msgstr "Desactivado"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Upload Mode"
+msgstr "Modo de subida"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Immediate"
+msgstr "Inmediato"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Queue"
+msgstr "Cola"
+
+#: src/Admin/Views/Dashboard.php:183
+msgid "Processed Today"
+msgstr "Procesados hoy"
+
+#: src/Admin/Views/Dashboard.php:184
+msgid "Last Auto Processed"
+msgstr "Último procesado automático"
+
+#: src/Admin/Views/Dashboard.php:194
+msgid "Serving generated WebP/AVIF images with safe fallback to originals."
+msgstr ""
+"Sirviendo las imágenes WebP/AVIF generadas con retorno seguro a los "
+"originales."
+
+#: src/Admin/Views/Dashboard.php:195
+msgid "Frontend delivery is currently disabled."
+msgstr "La entrega en el sitio está desactivada actualmente."
+
+#: src/Admin/Views/Dashboard.php:202
+msgid "Estimated Optimized Images Available"
+msgstr "Imágenes optimizadas disponibles (estimación)"
+
+#: src/Admin/Views/Dashboard.php:211
+msgid "Feature Status"
+msgstr "Estado de funciones"
+
+#: src/Admin/Views/Dashboard.php:217 src/Admin/Views/SystemStatus.php:185
+msgid "Backups"
+msgstr "Copias de seguridad"
+
+#: src/Admin/Views/Dashboard.php:218 src/Admin/Views/LazyLoad.php:35
+#: src/Admin/Views/SystemStatus.php:186
+msgid "Lazy Loading"
+msgstr "Carga diferida"
+
+#: src/Admin/Views/Dashboard.php:221 src/Admin/Views/SystemStatus.php:189
+msgid "GIF Exclusion"
+msgstr "Exclusión de GIF"
+
+#: src/Admin/Views/Dashboard.php:222 src/Admin/Views/SystemStatus.php:190
+msgid "SVG Exclusion"
+msgstr "Exclusión de SVG"
+
+#: src/Admin/Views/Dashboard.php:238 src/Admin/Views/Reports.php:129
+msgid "Recent Activity"
+msgstr "Actividad reciente"
+
+#: src/Admin/Views/Dashboard.php:242
+msgid "Activity Log"
+msgstr "Registro de actividad"
+
+#: src/Admin/Views/Dashboard.php:243
+msgid "Last Optimized Images"
+msgstr "Últimas imágenes optimizadas"
+
+#: src/Admin/Views/Dashboard.php:245
+msgid "Recent Queue Activity"
+msgstr "Actividad reciente de la cola"
+
+#: src/Admin/Views/Dashboard.php:250
+msgid "System Health"
+msgstr "Salud del sistema"
+
+#: src/Admin/Views/Dashboard.php:252
+msgid "GD Available"
+msgstr "GD disponible"
+
+#: src/Admin/Views/Dashboard.php:253
+msgid "Imagick Available"
+msgstr "Imagick disponible"
+
+#: src/Admin/Views/Dashboard.php:254 src/Admin/Views/SystemStatus.php:98
+msgid "WebP via Imagick"
+msgstr "WebP mediante Imagick"
+
+#: src/Admin/Views/Dashboard.php:255 src/Admin/Views/SystemStatus.php:102
+msgid "WebP via GD"
+msgstr "WebP mediante GD"
+
+#: src/Admin/Views/Dashboard.php:256
+msgid "WebP Generation Available"
+msgstr "Generación WebP disponible"
+
+#: src/Admin/Views/Dashboard.php:257
+msgid "AVIF Supported"
+msgstr "AVIF compatible"
+
+#: src/Admin/Views/Dashboard.php:258 src/Admin/Views/SystemStatus.php:137
+msgid "Uploads Writable"
+msgstr "Subidas con permiso de escritura"
+
+#: src/Admin/Views/Dashboard.php:273
+msgid "Last Optimization Date"
+msgstr "Última fecha de optimización"
+
+#: src/Admin/Views/Dashboard.php:276
+msgid "View Full Reports"
+msgstr "Ver informes completos"
+
+#: src/Admin/Views/Dashboard.php:284 src/Admin/Views/Formats.php:143
+msgid "Quick Actions"
+msgstr "Acciones rápidas"
+
+#: src/Admin/Views/Dashboard.php:325
+msgid "Quote of the Day"
+msgstr "Cita del día"
+
+#: src/Admin/Views/Dashboard.php:358 src/Admin/Views/Reports.php:208
+msgid "No optimized images yet. Run a bulk optimization to get started."
+msgstr ""
+"Aún no hay imágenes optimizadas. Ejecuta una optimización masiva para "
+"empezar."
+
+#: src/Admin/Views/Exclusions.php:35
+msgid "Exclusion Rules"
+msgstr "Reglas de exclusión"
+
+#: src/Admin/Views/Exclusions.php:45
+msgid "Specific MIME Types"
+msgstr "Tipos específicos de MIME"
+
+#: src/Admin/Views/Exclusions.php:49
+msgid "One MIME type per line, for example image/tiff."
+msgstr "Un tipo MIME por línea, por ejemplo imagen/tiff."
+
+#: src/Admin/Views/Exclusions.php:53
+msgid "File Size Limits"
+msgstr "Límites de tamaño de archivo"
+
+#: src/Admin/Views/Exclusions.php:55
+msgid "Minimum bytes"
+msgstr "Bytes mínimos"
+
+#: src/Admin/Views/Exclusions.php:57
+msgid "Maximum bytes"
+msgstr "Bytes máximos"
+
+#: src/Admin/Views/Exclusions.php:59
+msgid "Use 0 for no limit."
+msgstr "Use 0 sin límite."
+
+#: src/Admin/Views/Exclusions.php:64
+msgid "Filename Patterns"
+msgstr "Patrones de nombre de archivo"
+
+#: src/Admin/Views/Exclusions.php:68
+msgid "One plain-text pattern per line. Matching filenames are skipped."
+msgstr "Un patrón de texto simple por línea."
+
+#: src/Admin/Views/Exclusions.php:73
+msgid "Folder / Path Patterns"
+msgstr "Carpeta / Patrones de Sendero"
+
+#: src/Admin/Views/Exclusions.php:77
+msgid "One plain-text pattern per line. Matching upload paths are skipped."
+msgstr ""
+"Un patrón de texto simple por línea. Los caminos de carga coincidentes son "
+"saltados."
+
+#: src/Admin/Views/Exclusions.php:81 src/Admin/Views/Exclusions.php:85
+msgid "Exclude GIF Animations"
+msgstr "Excluir animaciones GIF"
+
+#: src/Admin/Views/Exclusions.php:88
+msgid "When enabled, GIF images are ignored by eligibility detection."
+msgstr ""
+"Cuando está activado, las imágenes GIF se ignoran en la detección de "
+"elegibilidad."
+
+#: src/Admin/Views/Exclusions.php:92 src/Admin/Views/Exclusions.php:96
+msgid "Exclude SVG Files"
+msgstr "Excluir archivos SVG"
+
+#: src/Admin/Views/Exclusions.php:99
+msgid "When enabled, SVG files are ignored by eligibility detection."
+msgstr ""
+"Cuando está activado, los archivos SVG se ignoran en la detección de "
+"elegibilidad."
+
+#: src/Admin/Views/Formats.php:47
+msgid ""
+"Monitor WebP and AVIF generation, check delivery readiness, and jump to the "
+"tools that control optimization behavior."
+msgstr ""
+"Monitor WebP y generación AVIF, check delivery preparedness, y saltar a las "
+"herramientas que controlan el comportamiento de optimización."
+
+#: src/Admin/Views/Formats.php:54
+msgid "WebP Status"
+msgstr "Situación WebP"
+
+#: src/Admin/Views/Formats.php:55
+msgid ""
+"WebP is generated automatically by manual actions, bulk processing, and "
+"upload automation."
+msgstr ""
+"WebP se genera automáticamente mediante acciones manuales, procesamiento a "
+"granel y automatización de carga."
+
+#: src/Admin/Views/Formats.php:58 src/Admin/Views/Formats.php:86
+msgid "Engine support"
+msgstr "Apoyo al motor"
+
+#: src/Admin/Views/Formats.php:62
+msgid "Generated WebP files"
+msgstr "Generado archivos WebP"
+
+#: src/Admin/Views/Formats.php:66
+msgid "WebP Media Library items"
+msgstr "Artículos de la Biblioteca de Medios WebP"
+
+#: src/Admin/Views/Formats.php:70
+msgid "WebP quality"
+msgstr "Calidad WebP"
+
+#: src/Admin/Views/Formats.php:78
+msgid "AVIF Status"
+msgstr "Situación AVIF"
+
+#: src/Admin/Views/Formats.php:79
+msgid ""
+"AVIF is optional and depends on server support. Enable it from Compression "
+"Settings."
+msgstr ""
+"AVIF es opcional y depende del soporte del servidor. Hágalo desde Ajustes de "
+"Compresión."
+
+#: src/Admin/Views/Formats.php:82
+msgid "Generation"
+msgstr "Generación"
+
+#: src/Admin/Views/Formats.php:90
+msgid "Generated AVIF files"
+msgstr "Generado archivos AVIF"
+
+#: src/Admin/Views/Formats.php:94
+msgid "AVIF Media Library items"
+msgstr "Artículos de la Biblioteca de Medios AVIF"
+
+#: src/Admin/Views/Formats.php:107
+msgid ""
+"Frontend Delivery serves optimized formats when derivatives exist and the "
+"browser supports them."
+msgstr ""
+"Frontend Delivery sirve formatos optimizados cuando existen derivados y el "
+"navegador los admite."
+
+#: src/Admin/Views/Formats.php:110
+msgid "Delivery"
+msgstr "Entrega"
+
+#: src/Admin/Views/Formats.php:114
+msgid "Preferred format"
+msgstr "Formato preferido"
+
+#: src/Admin/Views/Formats.php:118
+msgid "Deliverable images"
+msgstr "Imágenes entregables"
+
+#: src/Admin/Views/Formats.php:128
+msgid "Format Workflow"
+msgstr "Formato de flujo de trabajo"
+
+#: src/Admin/Views/Formats.php:129
+msgid "How a source image flows through Vacuum Image Optimizer."
+msgstr "Cómo una imagen fuente fluye a través de Vacuum Image Optimizer."
+
+#: src/Admin/Views/Formats.php:132
+msgid "Original image"
+msgstr "Imagen original"
+
+#: src/Admin/Views/Formats.php:132 src/Media/LibraryIntegration.php:157
+msgid "Source"
+msgstr "Origen"
+
+#: src/Admin/Views/Formats.php:133
+msgid "Backup"
+msgstr "Copia de seguridad"
+
+#: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:136
+msgid "On"
+msgstr "Activado"
+
+#: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:135
+#: src/Admin/Views/Formats.php:136
+msgid "Off"
+msgstr "Fuera."
+
+#: src/Admin/Views/Formats.php:134 src/Admin/Views/Formats.php:135
+msgid "Ready"
+msgstr "Listo"
+
+#: src/Admin/Views/Formats.php:134
+msgid "Unavailable"
+msgstr "No disponible"
+
+#: src/Admin/Views/Formats.php:136
+msgid "Frontend delivery"
+msgstr "Entrega en Frontend"
+
+#: src/Admin/Views/Formats.php:164 src/Admin/Views/SystemStatus.php:248
+msgid "Available"
+msgstr "Disponible"
+
+#: src/Admin/Views/Formats.php:165 src/Admin/Views/SystemStatus.php:63
+#: src/Admin/Views/SystemStatus.php:248
+msgid "Not available"
+msgstr "No disponible"
+
+#: src/Admin/Views/Formats.php:217
+msgid "Auto (AVIF, then WebP)"
+msgstr "Auto (AVIF, luego WebP)"
+
+#: src/Admin/Views/LazyLoad.php:44 src/Admin/Views/LazyLoad.php:48
+msgid "Enable Lazy Loading"
+msgstr "Activar la carga diferida"
+
+#: src/Admin/Views/LazyLoad.php:51
+msgid ""
+"Add native browser loading=\"lazy\" to frontend images. No JavaScript is "
+"used."
+msgstr ""
+"Añade el atributo nativo del navegador loading=\"lazy\" a las imágenes del "
+"sitio. No se usa JavaScript."
+
+#: src/Admin/Views/Reports.php:30
+msgid "Sorry, you are not allowed to view reports."
+msgstr "Lo siento, no se le permite ver informes."
+
+#: src/Admin/Views/Reports.php:48
+msgid "Optimization history, savings, and media insights."
+msgstr "Historial de optimización, ahorros y medios de información."
+
+#: src/Admin/Views/Reports.php:51
+msgid "Export CSV"
+msgstr "Exportar CSV"
+
+#: src/Admin/Views/Reports.php:58
+msgid "Total Images"
+msgstr "Imágenes totales"
+
+#: src/Admin/Views/Reports.php:66
+msgid "Generated WebP Files"
+msgstr "Archivos WebP generados"
+
+#: src/Admin/Views/Reports.php:70
+msgid "Generated AVIF Files"
+msgstr "Archivos AVIF generados"
+
+#: src/Admin/Views/Reports.php:74
+msgid "Queue Jobs Completed"
+msgstr "Trabajos completados"
+
+#: src/Admin/Views/Reports.php:78
+msgid "Queue Jobs Failed"
+msgstr "Trabajos fracasados"
+
+#: src/Admin/Views/Reports.php:86
+msgid "Storage Savings"
+msgstr "Ahorros de almacenamiento"
+
+#: src/Admin/Views/Reports.php:93
+msgid "Total AVIF Size"
+msgstr "Total AVIF Tamaño"
+
+#: src/Admin/Views/Reports.php:100
+msgid "Automation"
+msgstr "Automatización"
+
+#: src/Admin/Views/Reports.php:102
+msgid "Auto Optimized Uploads"
+msgstr "Cargas optimizadas automáticas"
+
+#: src/Admin/Views/Reports.php:103
+msgid "Queue Processed Uploads"
+msgstr "Carga procesada"
+
+#: src/Admin/Views/Reports.php:104
+msgid "Immediate Mode Uploads"
+msgstr "Modo inmediato Sube"
+
+#: src/Admin/Views/Reports.php:105
+msgid "Last Automated Optimization"
+msgstr "Última optimización automatizada"
+
+#: src/Admin/Views/Reports.php:114
+msgid "Format Distribution"
+msgstr "Distribución del formato"
+
+#: src/Admin/Views/Reports.php:119
+msgid "Original Images"
+msgstr "Imágenes originales"
+
+#: src/Admin/Views/Reports.php:136 src/Admin/Views/Reports.php:159
+msgid "Image"
+msgstr "Imagen"
+
+#: src/Admin/Views/Reports.php:137 src/Media/LibraryIntegration.php:150
+msgid "Format"
+msgstr "Formato"
+
+#: src/Admin/Views/Reports.php:138
+msgid "Original Size"
+msgstr "Tamaño original"
+
+#: src/Admin/Views/Reports.php:139
+msgid "Optimized Size"
+msgstr "Tamaño optimizado"
+
+#: src/Admin/Views/Reports.php:140
+msgid "Savings"
+msgstr "Ahorros"
+
+#: src/Admin/Views/Reports.php:141
+msgid "Date"
+msgstr "Fecha"
+
+#: src/Admin/Views/Reports.php:152
+msgid "Top Savings"
+msgstr "Principales ahorros"
+
+#: src/Admin/Views/Reports.php:160 src/Media/LibraryIntegration.php:98
+msgid "Original"
+msgstr "Original"
+
+#: src/Admin/Views/Reports.php:162
+msgid "Saved"
+msgstr "Guardado"
+
+#: src/Admin/Views/Reports.php:163
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#: src/Admin/Views/SystemStatus.php:30
+msgid "WordPress Compatibility"
+msgstr "WordPress Compatibilidad"
+
+#: src/Admin/Views/SystemStatus.php:32
+msgid "Current WordPress"
+msgstr "WordPress actual"
+
+#: src/Admin/Views/SystemStatus.php:33
+msgid "Tested up to"
+msgstr "Pruebas hasta"
+
+#: src/Admin/Views/SystemStatus.php:34 src/Admin/Views/SystemStatus.php:44
+msgid "PHP Version"
+msgstr "Versión de PHP"
+
+#: src/Admin/Views/SystemStatus.php:35
+msgid "Filesystem Permissions"
+msgstr "Permisos del sistema de archivos"
+
+#: src/Admin/Views/SystemStatus.php:36
+msgid "Debug Mode"
+msgstr "Modo de depuración"
+
+#: src/Admin/Views/SystemStatus.php:41
+msgid "Server Environment"
+msgstr "Entorno del servidor"
+
+#: src/Admin/Views/SystemStatus.php:49
+msgid "WordPress Version"
+msgstr "Versión de WordPress"
+
+#: src/Admin/Views/SystemStatus.php:54
+msgid "Memory Limit"
+msgstr "Límite de memoria"
+
+#: src/Admin/Views/SystemStatus.php:58
+msgid "Max Execution Time"
+msgstr "Tiempo máximo de ejecución"
+
+#: src/Admin/Views/SystemStatus.php:62
+msgid "Disk Free Space"
+msgstr "Espacio libre de disco"
+
+#: src/Admin/Views/SystemStatus.php:66
+msgid "Upload Max Filesize"
+msgstr "Tamaño máximo de subida"
+
+#: src/Admin/Views/SystemStatus.php:70
+msgid "Post Max Size"
+msgstr "Tamaño máximo de POST"
+
+#: src/Admin/Views/SystemStatus.php:77
+msgid "Image Engines"
+msgstr "Motores de imagen"
+
+#: src/Admin/Views/SystemStatus.php:80
+msgid "GD Extension"
+msgstr "Extensión GD"
+
+#: src/Admin/Views/SystemStatus.php:85
+msgid "Imagick Extension"
+msgstr "Extensión Imagick"
+
+#: src/Admin/Views/SystemStatus.php:90
+msgid "WebP Read Support"
+msgstr "Compatibilidad de lectura WebP"
+
+#: src/Admin/Views/SystemStatus.php:94
+msgid "WebP Write Support"
+msgstr "Compatibilidad de escritura WebP"
+
+#: src/Admin/Views/SystemStatus.php:106
+msgid "AVIF via Imagick"
+msgstr "AVIF mediante Imagick"
+
+#: src/Admin/Views/SystemStatus.php:110
+msgid "AVIF via GD"
+msgstr "AVIF mediante GD"
+
+#: src/Admin/Views/SystemStatus.php:114
+msgid "AVIF Read Support"
+msgstr "Compatibilidad de lectura AVIF"
+
+#: src/Admin/Views/SystemStatus.php:118
+msgid "AVIF Write Support"
+msgstr "Compatibilidad de escritura AVIF"
+
+#: src/Admin/Views/SystemStatus.php:122
+msgid "AVIF Support"
+msgstr "Compatibilidad con AVIF"
+
+#: src/Admin/Views/SystemStatus.php:130
+msgid "Production Readiness"
+msgstr "Preparación para producción"
+
+#: src/Admin/Views/SystemStatus.php:133
+msgid "Queue Table"
+msgstr "Tabla de la cola"
+
+#: src/Admin/Views/SystemStatus.php:141
+msgid "Backups Writable"
+msgstr "Copias con permiso de escritura"
+
+#: src/Admin/Views/SystemStatus.php:145
+msgid "WebP Available"
+msgstr "WebP disponible"
+
+#: src/Admin/Views/SystemStatus.php:149
+msgid "AVIF Available"
+msgstr "AVIF disponible"
+
+#: src/Admin/Views/SystemStatus.php:152
+msgid "WordPress Cron"
+msgstr "Cron de WordPress"
+
+#: src/Admin/Views/SystemStatus.php:153
+msgid "REST API"
+msgstr "REST API"
+
+#: src/Admin/Views/SystemStatus.php:154
+msgid "Admin AJAX"
+msgstr "Admin AJAX"
+
+#: src/Admin/Views/SystemStatus.php:164
+msgid "Auto (AVIF → WebP → Original)"
+msgstr "Automático (AVIF → WebP → Original)"
+
+#: src/Admin/Views/SystemStatus.php:182
+msgid "Configuration"
+msgstr "Configuración"
+
+#: src/Admin/Views/SystemStatus.php:204
+msgid "Localization Status"
+msgstr "Estado de la localización"
+
+#: src/Admin/Views/SystemStatus.php:208
+msgid "Override"
+msgstr "Anulación"
+
+#: src/Admin/Views/SystemStatus.php:209
+msgid "WordPress"
+msgstr "WordPress"
+
+#: src/Admin/Views/SystemStatus.php:213
+msgid "Text Domain Loaded"
+msgstr "Dominio de texto cargado"
+
+#: src/Admin/Views/SystemStatus.php:217
+msgid "Current Locale"
+msgstr "Configuración regional actual"
+
+#: src/Admin/Views/SystemStatus.php:221
+msgid "Language Source"
+msgstr "Origen del idioma"
+
+#: src/Admin/Views/SystemStatus.php:228
+msgid "Debug Info"
+msgstr "Información de depuración"
+
+#: src/Admin/Views/SystemStatus.php:232
+msgid "Copy Diagnostics"
+msgstr "Diagnósticos de copia"
+
+#: src/Admin/Views/SystemStatus.php:262
+msgid "Supported"
+msgstr "Apoyo"
+
+#: src/Admin/Views/SystemStatus.php:262
+msgid "Not supported"
+msgstr "No apoyado"
+
+#: src/Admin/Views/SystemStatus.php:271 src/Admin/Views/SystemStatus.php:279
+msgid "OK"
+msgstr "OK"
+
+#: src/Admin/Views/SystemStatus.php:271
+msgid "Recommended upgrade"
+msgstr "Mejora recomendada"
+
+#: src/Admin/Views/SystemStatus.php:279
+msgid "Warning"
+msgstr "Advertencia"
+
+#: src/Backup/BackupManager.php:57
+msgid ""
+"Private backup storage is unavailable. Visit the plugin Backup & Restore tab "
+"once so WordPress can detect the web root, make the directory outside the "
+"web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute "
+"writable directory outside every web root. The original image was left "
+"unchanged."
+msgstr ""
+"El almacenamiento privado de copias no está disponible. Abra una vez la "
+"pestaña Copia y restauración para que WordPress detecte la raíz web. Dé "
+"permisos de escritura de PHP a un directorio situado fuera de la raíz web o "
+"defina VACIMG_BACKUP_DIR como una ruta absoluta y escribible fuera de todas "
+"las raíces web. La imagen original no se modificó."
+
+#: src/Backup/BackupMigrator.php:76
+msgid ""
+"The private backup belongs to a different attachment. The original image was "
+"not changed."
+msgstr ""
+"La copia privada pertenece a otro archivo adjunto. La imagen original no se "
+"modificó."
+
+#: src/Backup/BackupMigrator.php:91
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr ""
+"La ruta de copia registrada es insegura. La imagen original no se modificó."
+
+#: src/Backup/BackupMigrator.php:108
+msgid ""
+"The backup is not attached to a valid media item. The original image was not "
+"changed."
+msgstr ""
+"La copia no está asociada a un elemento multimedia válido. La imagen "
+"original no se modificó."
+
+#: src/Backup/BackupMigrator.php:122
+msgid ""
+"The legacy backup filename does not match this attachment. The backup was "
+"preserved."
+msgstr ""
+"El nombre de la copia antigua no coincide con este adjunto. Se conservó la "
+"copia."
+
+#: src/Backup/BackupMigrator.php:146
+msgid ""
+"The legacy backup directory does not match this attachment. The backup was "
+"preserved."
+msgstr ""
+"El directorio de la copia antigua no coincide con este adjunto. Se conservó "
+"la copia."
+
+#: src/Backup/BackupMigrator.php:155
+msgid ""
+"The legacy backup could not be verified and was preserved. The original "
+"image was not changed."
+msgstr ""
+"No se pudo verificar la copia antigua y se conservó. La imagen original no "
+"se modificó."
+
+#: src/Backup/BackupMigrator.php:164
+msgid ""
+"The legacy backup checksum does not match its record. The backup was "
+"preserved and the original image was not changed."
+msgstr ""
+"La suma de comprobación de la copia antigua no coincide con su registro. Se "
+"conservó la copia y no se modificó la imagen original."
+
+#: src/Backup/BackupMigrator.php:174
+msgid ""
+"The legacy backup does not match the attachment image type. It was preserved "
+"and the original image was not changed."
+msgstr ""
+"La copia antigua no coincide con el tipo de imagen del adjunto. Se conservó "
+"y no se modificó la imagen original."
+
+#: src/Backup/BackupMigrator.php:192
+msgid ""
+"A safe private backup destination could not be established. The legacy "
+"backup was preserved."
+msgstr ""
+"No se pudo establecer un destino privado seguro. Se conservó la copia "
+"antigua."
+
+#: src/Backup/BackupMigrator.php:203 src/Backup/BackupMigrator.php:212
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "No se pudo copiar la copia antigua de forma segura y se conservó."
+
+#: src/Backup/BackupMigrator.php:222
+msgid ""
+"The private backup copy failed verification. The legacy backup was preserved."
+msgstr ""
+"La copia privada no superó la verificación. Se conservó la copia antigua."
+
+#: src/Backup/BackupMigrator.php:231
+msgid ""
+"The private backup destination changed during migration. The legacy backup "
+"was preserved."
+msgstr ""
+"El destino privado cambió durante la migración. Se conservó la copia antigua."
+
+#: src/Backup/BackupMigrator.php:242
+msgid ""
+"The private backup destination failed verification. The legacy backup was "
+"preserved."
+msgstr ""
+"El destino privado no superó la verificación. Se conservó la copia antigua."
+
+#: src/Backup/BackupMigrator.php:256
+msgid ""
+"The private backup was verified but its registry update did not complete. "
+"Both copies were preserved for recovery."
+msgstr ""
+"Se verificó la copia privada, pero no se completó la actualización de su "
+"registro. Se conservaron ambas copias para su recuperación."
+
+#: src/Core/Installer.php:151
+msgid "Vacuum Image Optimizer requires PHP 8.1 or higher."
+msgstr "Vacuum Image Optimizer requiere PHP 8.1 o superior."
+
+#: src/Core/Installer.php:152
+msgid "Plugin Activation Error"
+msgstr "Error de activación del plugin"
+
+#: src/Engine/AVIFGenerator.php:109 src/Engine/AVIFGenerator.php:220
+#: src/Media/AttachmentActions.php:157
+msgid "AVIF generation failed with the available image engines."
+msgstr "La generación de AVIF falló con los motores de imagen disponibles."
+
+#: src/Engine/AVIFGenerator.php:131 src/Engine/RestoreEngine.php:30
+#: src/Engine/RestoreEngine.php:54 src/Engine/WebPGenerator.php:120
+msgid "Invalid attachment ID."
+msgstr "ID de adjunto no válido."
+
+#: src/Engine/AVIFGenerator.php:136 src/Engine/RestoreEngine.php:59
+#: src/Engine/WebPGenerator.php:129
+msgid "Attachment could not be found."
+msgstr "No se pudo encontrar el adjunto."
+
+#: src/Engine/AVIFGenerator.php:145
+msgid "AVIF generation is not available on this server."
+msgstr "La generación de AVIF no está disponible en este servidor."
+
+#: src/Engine/AVIFGenerator.php:150 src/Engine/WebPGenerator.php:139
+msgid "The original image path could not be resolved."
+msgstr "No se pudo resolver la ruta de la imagen original."
+
+#: src/Engine/AVIFGenerator.php:157 src/Engine/WebPGenerator.php:146
+msgid "The original image file is missing or unreadable."
+msgstr "El archivo de la imagen original falta o no se puede leer."
+
+#: src/Engine/AVIFGenerator.php:162 src/Engine/WebPGenerator.php:151
+msgid "The original image file size could not be read."
+msgstr "No se pudo leer el tamaño del archivo de la imagen original."
+
+#: src/Engine/AVIFGenerator.php:169
+msgid "The AVIF output path could not be created."
+msgstr "No se pudo crear la ruta de salida del AVIF."
+
+#: src/Engine/AVIFGenerator.php:184
+msgid "Existing AVIF file found. Metadata was refreshed."
+msgstr "Se encontró un archivo AVIF existente. Se actualizaron los metadatos."
+
+#: src/Engine/AVIFGenerator.php:219
+msgid "No available image engine can generate AVIF on this server."
+msgstr "Ningún motor de imagen disponible puede generar AVIF en este servidor."
+
+#: src/Engine/AVIFGenerator.php:228
+msgid "The generated AVIF file size could not be read."
+msgstr "No se pudo leer el tamaño del archivo AVIF generado."
+
+#: src/Engine/AVIFGenerator.php:234
+msgid "The AVIF encoder is not available or returned an invalid file."
+msgstr "El encoder AVIF no está disponible o devuelto un archivo inválido."
+
+#: src/Engine/AVIFGenerator.php:237 src/Media/AttachmentActions.php:309
+msgid "AVIF image generated successfully."
+msgstr "Imagen AVIF generada correctamente."
+
+#: src/Engine/RestoreEngine.php:34 src/Engine/RestoreEngine.php:152
+#: src/Media/AttachmentActions.php:154
+msgid "The original image could not be restored safely from backup."
+msgstr ""
+"No se pudo restaurar de forma segura la imagen original a partir de la copia "
+"de seguridad."
+
+#: src/Engine/RestoreEngine.php:72
+msgid ""
+"The original backup file is missing, unreadable, or outside the backup "
+"directory."
+msgstr ""
+"El archivo de copia de seguridad original no existe, no se puede leer o está "
+"fuera del directorio de copias de seguridad."
+
+#: src/Engine/RestoreEngine.php:79
+msgid "The attachment original path could not be resolved."
+msgstr "No se pudo resolver la ruta original del adjunto."
+
+#: src/Engine/RestoreEngine.php:88
+msgid ""
+"The backup or attachment path failed image and uploads-directory validation."
+msgstr ""
+"La ruta de la copia de seguridad o del archivo adjunto no superó la "
+"validación de la imagen ni del directorio de subidas."
+
+#: src/Engine/RestoreEngine.php:93
+msgid "The original image directory could not be created."
+msgstr "No se pudo crear el directorio de la imagen original."
+
+#: src/Engine/RestoreEngine.php:99
+msgid ""
+"The backup checksum does not match its record. The original image was left "
+"unchanged."
+msgstr ""
+"La suma de comprobación no coincide con el registro. La imagen original no "
+"se modificó."
+
+#: src/Engine/RestoreEngine.php:106
+msgid ""
+"Private backup storage and the original must be on the same filesystem mount "
+"for a safe restore. Ask your host to configure private storage on that mount."
+msgstr ""
+"Para restaurar de forma segura, el almacenamiento privado de copias y el "
+"archivo original deben estar en el mismo punto de montaje del sistema de "
+"archivos. Pida a su proveedor de alojamiento que configure el almacenamiento "
+"privado en ese punto de montaje."
+
+#: src/Engine/RestoreEngine.php:116
+msgid ""
+"Private backup storage and the original must share a filesystem mount for a "
+"safe restore. Ask your host to configure private storage on the same mount."
+msgstr ""
+"Para restaurar de forma segura, el almacenamiento privado de copias y el "
+"original deben estar en el mismo punto de montaje del sistema de archivos. "
+"Pida a su proveedor de alojamiento que configure el almacenamiento privado "
+"en ese mismo punto de montaje."
+
+#: src/Engine/RestoreEngine.php:123
+msgid "The original image could not be staged from backup."
+msgstr ""
+"No se pudo preparar la imagen original a partir de la copia de seguridad "
+"para restaurarla."
+
+#: src/Engine/RestoreEngine.php:131
+msgid ""
+"The staged backup failed verification. The original image was left unchanged."
+msgstr ""
+"La copia preparada no superó la verificación. La imagen original no se "
+"modificó."
+
+#: src/Engine/RestoreEngine.php:137
+msgid ""
+"The original image directory changed during restore. The original image was "
+"left unchanged."
+msgstr "El directorio original de imagen cambió durante la restauración."
+
+#: src/Engine/RestoreEngine.php:144
+msgid ""
+"The filesystem mount changed during restore. The original image was left "
+"unchanged."
+msgstr ""
+"El punto de montaje del sistema de archivos cambió durante la restauración. "
+"La imagen original no se modificó."
+
+#: src/Engine/RestoreEngine.php:159
+msgid ""
+"The original image was restored, but pending optimization could not be "
+"cancelled. Keep the backup and retry after database access is restored."
+msgstr ""
+"La imagen original se restauró, pero no se pudo cancelar la optimización "
+"pendiente. Conserve la copia de seguridad y vuelva a intentarlo cuando se "
+"restablezca el acceso a la base de datos."
+
+#: src/Engine/RestoreEngine.php:168
+msgid ""
+"The original image was restored, but generated derivatives could not be "
+"removed safely. Keep the backup and retry after resolving the derivative "
+"file obstruction."
+msgstr ""
+"La imagen original se restauró, pero no se pudieron eliminar de forma segura "
+"los archivos derivados generados. Conserve la copia de seguridad y vuelva a "
+"intentarlo después de resolver el problema que impide eliminarlos."
+
+#: src/Engine/RestoreEngine.php:171
+msgid ""
+"The original image was restored, but optimization metadata could not be "
+"reset safely. Keep the backup and retry the restore after database access is "
+"restored."
+msgstr ""
+"La imagen original se restauró, pero no se pudieron restablecer de forma "
+"segura los metadatos de optimización. Conserve la copia de seguridad y "
+"vuelva a intentar la restauración cuando se restablezca el acceso a la base "
+"de datos."
+
+#: src/Engine/RestoreEngine.php:174 src/Media/AttachmentActions.php:312
+msgid "Original image restored successfully."
+msgstr "Imagen original restaurada correctamente."
+
+#: src/Engine/WebPGenerator.php:105 src/Media/AttachmentActions.php:160
+#: src/Queue/QueueProcessor.php:129
+msgid "WebP generation failed."
+msgstr "La generación de WebP falló."
+
+#: src/Engine/WebPGenerator.php:124
+msgid "WebP generation is disabled in settings."
+msgstr "La generación WebP está deshabilitada en la configuración."
+
+#: src/Engine/WebPGenerator.php:163
+msgid "The WebP output path could not be created."
+msgstr "No se pudo crear la ruta de salida del WebP."
+
+#: src/Engine/WebPGenerator.php:188
+msgid "Existing WebP file found. Metadata was refreshed."
+msgstr "Se encontró un archivo WebP existente. Se actualizaron los metadatos."
+
+#: src/Engine/WebPGenerator.php:198
+msgid "The WebP output path is occupied by a directory."
+msgstr "La ruta de salida WebP está ocupada por un directorio."
+
+#: src/Engine/WebPGenerator.php:203
+msgid "The incomplete WebP output could not be removed safely."
+msgstr "No se pudo eliminar de forma segura el archivo WebP incompleto."
+
+#: src/Engine/WebPGenerator.php:235
+msgid "No available image engine can generate WebP on this server."
+msgstr "Ningún motor de imagen disponible puede generar WebP en este servidor."
+
+#: src/Engine/WebPGenerator.php:236
+msgid "WebP generation failed with the available image engines."
+msgstr "La generación de WebP falló con los motores de imagen disponibles."
+
+#: src/Engine/WebPGenerator.php:243
+msgid "The generated WebP file size could not be read."
+msgstr "No se pudo leer el tamaño del archivo WebP generado."
+
+#: src/Engine/WebPGenerator.php:246 src/Media/AttachmentActions.php:307
+msgid "WebP image generated successfully."
+msgstr "Imagen WebP generada correctamente."
+
+#: src/Engine/WebPGenerator.php:386
+msgid "A temporary WebP optimization path could not be created."
+msgstr "No se podría crear un camino de optimización WebP temporal."
+
+#: src/Engine/WebPGenerator.php:418
+msgid ""
+"No available image engine can optimize WebP source files on this server."
+msgstr ""
+"Ningún motor de imagen disponible puede optimizar los archivos fuente WebP "
+"en este servidor."
+
+#: src/Engine/WebPGenerator.php:419
+msgid "WebP source optimization failed with the available image engines."
+msgstr ""
+"La optimización de fuentes WebP falló con los motores de imagen disponibles."
+
+#: src/Engine/WebPGenerator.php:427
+msgid "The optimized WebP file size could not be read."
+msgstr "El tamaño de archivo WebP optimizado no se puede leer."
+
+#: src/Engine/WebPGenerator.php:435
+msgid ""
+"WebP source already appears optimized; the original file was left unchanged."
+msgstr ""
+"WebP fuente ya aparece optimizada; el archivo original fue dejado sin "
+"cambios."
+
+#: src/Engine/WebPGenerator.php:443
+msgid "The optimized WebP file failed MIME validation."
+msgstr "El archivo WebP optimizado falló la validación MIME."
+
+#: src/Engine/WebPGenerator.php:449
+msgid "The optimized WebP file could not replace the source image safely."
+msgstr ""
+"El archivo WebP optimizado no puede reemplazar la imagen fuente de forma "
+"segura."
+
+#: src/Engine/WebPGenerator.php:453
+msgid "WebP source image optimized successfully."
+msgstr "Imagen fuente WebP optimizada con éxito."
+
+#: src/Frontend/ModernFormatMigration.php:117
+msgid "The attachment is outside the local uploads directory."
+msgstr "El archivo adjunto está fuera del directorio local de subidas."
+
+#: src/Media/AttachmentActions.php:113 src/Media/AttachmentActions.php:124
+msgid "Sorry, you are not allowed to manage this attachment."
+msgstr "Lo sentimos, no tienes permiso para gestionar este adjunto."
+
+#: src/Media/AttachmentActions.php:137
+msgid ""
+"Backups are disabled, so no backup is available to restore this image. "
+"Enable backups before optimizing to allow restores."
+msgstr ""
+"Las copias de seguridad están desactivadas, por lo que no hay ninguna copia "
+"disponible para restaurar esta imagen. Activa las copias antes de optimizar "
+"para permitir las restauraciones."
+
+#: src/Media/AttachmentActions.php:182
+msgid "Existing WebP file could not be deleted before regeneration."
+msgstr ""
+"No se pudo eliminar el archivo WebP existente antes de la regeneración."
+
+#: src/Media/AttachmentActions.php:241 src/Media/LibraryIntegration.php:341
+msgid "Optimize"
+msgstr "Optimizar"
+
+#: src/Media/AttachmentActions.php:244
+msgid "Regenerate"
+msgstr "Regenerado"
+
+#: src/Media/AttachmentActions.php:245 src/Media/LibraryIntegration.php:351
+msgid "Restore"
+msgstr "Restauración"
+
+#: src/Media/AttachmentActions.php:308
+msgid "WebP generation could not be completed."
+msgstr "No se pudo completar la generación de WebP."
+
+#: src/Media/AttachmentActions.php:310
+msgid "AVIF generation could not be completed."
+msgstr "No se pudo completar la generación de AVIF."
+
+#: src/Media/AttachmentActions.php:311
+msgid "WebP regeneration could not be completed."
+msgstr "No se pudo completar la regeneración de WebP."
+
+#: src/Media/AttachmentActions.php:313
+msgid "Original image restore could not be completed."
+msgstr "No se pudo completar la restauración de la imagen original."
+
+#: src/Media/AttachmentActions.php:314
+msgid "The requested attachment action is invalid."
+msgstr "La acción solicitada sobre el adjunto no es válida."
+
+#: src/Media/AttachmentActions.php:315
+msgid ""
+"Vacuum Image Optimizer actions are available for image attachments only."
+msgstr ""
+"Las acciones de Vacuum Image Optimizer solo están disponibles para adjuntos "
+"de imagen."
+
+#. translators: 1: original media title, 2: derivative format label (WebP/AVIF).
+#: src/Media/DerivativeLibrary.php:123
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: src/Media/LibraryIntegration.php:53
+msgid "Vacuum"
+msgstr "Vacuum"
+
+#: src/Media/LibraryIntegration.php:101
+msgid "Saved %"
+msgstr "Ahorro %"
+
+#: src/Media/LibraryIntegration.php:102
+msgid "Saved KB"
+msgstr "Ahorro KB"
+
+#: src/Media/LibraryIntegration.php:145
+msgid "Generated by"
+msgstr "Generado por"
+
+#: src/Media/LibraryIntegration.php:184
+msgid "Not optimized"
+msgstr "Sin optimizar"
+
+#: src/Media/LibraryIntegration.php:195
+msgid "Optimized automatically"
+msgstr "Optimizado automáticamente"
+
+#: src/Media/LibraryIntegration.php:207
+msgid "Skipped by exclusion"
+msgstr "Salto por exclusión"
+
+#: src/Media/LibraryIntegration.php:208
+msgid "Excluded"
+msgstr "Excluido"
+
+#: src/Media/LibraryIntegration.php:223
+msgid "Failed, retry available"
+msgstr "Falló; se puede volver a intentar."
+
+#: src/Media/LibraryIntegration.php:231
+msgid "Pending automatic optimization"
+msgstr "Pendiente de optimización automática"
+
+#: src/Media/LibraryIntegration.php:342
+msgid "Generate WebP"
+msgstr "Generar WebP"
+
+#. translators: %d: number of queued images.
+#: src/Queue/AjaxController.php:71
+#, php-format
+msgid "%d image added to queue."
+msgid_plural "%d images added to queue."
+msgstr[0] "Se añadió %d imagen a la cola."
+msgstr[1] "Se añadieron %d imágenes a la cola."
+
+#. translators: %d: maximum number of retry attempts.
+#: src/Queue/AjaxController.php:164
+#, php-format
+msgid "This job reached the maximum of %d attempts and will stay failed."
+msgstr ""
+"Este trabajo alcanzó el máximo de los intentos de %d y se mantendrá "
+"fracasado."
+
+#: src/Queue/AjaxController.php:167
+msgid "The failed queue job could not be retried."
+msgstr "No se pudo reintentar la tarea fallida de la cola."
+
+#. translators: %d is the number of failed queue jobs requeued.
+#: src/Queue/AjaxController.php:187
+#, php-format
+msgid "%d failed queue job requeued."
+msgid_plural "%d failed queue jobs requeued."
+msgstr[0] "Se volvió a poner en cola %d tarea fallida."
+msgstr[1] "Se volvieron a poner en cola %d tareas fallidas."
+
+#. translators: %d is the number of terminal queue failures cleared.
+#: src/Queue/AjaxController.php:202
+#, php-format
+msgid "%d failed queue job cleared."
+msgid_plural "%d failed queue jobs cleared."
+msgstr[0] "Se eliminó %d tarea fallida de la cola."
+msgstr[1] "Se eliminaron %d tareas fallidas de la cola."
+
+#. translators: %d is the number of pending queue jobs cancelled.
+#: src/Queue/AjaxController.php:217
+#, php-format
+msgid "%d pending queue job cancelled."
+msgid_plural "%d pending queue jobs cancelled."
+msgstr[0] "Se canceló %d tarea pendiente de la cola."
+msgstr[1] "Se cancelaron %d tareas pendientes de la cola."
+
+#: src/Queue/AjaxController.php:242
+msgid "You are not allowed to manage the optimization queue."
+msgstr "No tienes permiso para gestionar la cola de optimización."
+
+#: src/Queue/QueueProcessor.php:121
+msgid ""
+"Optimization finished, but the queue could not save its completion state."
+msgstr ""
+"La optimización terminó, pero la cola no pudo salvar su estado de "
+"terminación."
+
+#: src/Settings/CompressionSettings.php:504
+msgid "WordPress Default"
+msgstr "Predeterminado de WordPress"
+
+#: src/Settings/CompressionSettings.php:584
+msgid "Lossless"
+msgstr "Sin pérdida"
+
+#: src/Settings/CompressionSettings.php:585
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#: src/Settings/CompressionSettings.php:586
+msgid "Aggressive"
+msgstr "Agresivo"
+
+#: src/Settings/CompressionSettings.php:587
+msgid "Ultra"
+msgstr "Ultra"
+
+#: src/Upload/UploadAutomation.php:326 src/Upload/UploadAutomation.php:354
+msgid "Automatic WebP generation failed."
+msgstr "La generación automática de WebP falló."
+
+#: src/Utils/ImageFormat.php:371
+msgid "SVG files are skipped for safety."
+msgstr "Los archivos SVG son saltados para seguridad."
+
+#: src/Utils/ImageFormat.php:377
+msgid "Animated GIF files are skipped."
+msgstr "Los archivos Animated GIF se saltan."
+
+#: src/Utils/ImageFormat.php:380
+msgid "Malformed or truncated GIF files are skipped for safety."
+msgstr "Los archivos GIF malformados o truncados se saltan por seguridad."
+
+#: src/Utils/ImageFormat.php:381
+msgid "GIF files are skipped unless safe support is available."
+msgstr ""
+"Los archivos GIF se saltan a menos que esté disponible un soporte seguro."
+
+#: src/Utils/ImageFormat.php:385
+msgid "This MIME type is excluded by settings."
+msgstr "Este tipo MIME está excluido por los ajustes."
+
+#: src/Utils/ImageFormat.php:389
+msgid "This image format is not supported."
+msgstr "Este formato de imagen no es compatible."
+
+#: src/Utils/ImageFormat.php:393
+msgid "The source file is missing or unreadable."
+msgstr "El archivo fuente falta o no está legible."
+
+#: src/Utils/ImageFormat.php:399
+msgid "Animated WebP files are skipped."
+msgstr "Los archivos Animated WebP se saltan."
+
+#: src/Utils/ImageFormat.php:402
+msgid "Malformed or truncated WebP files are skipped for safety."
+msgstr "Los archivos WebP malformados o truncados se saltan por seguridad."
+
+#: src/Utils/ImageFormat.php:407
+msgid "This file is outside the configured size limits."
+msgstr "Este archivo está fuera de los límites de tamaño configurados."
+
+#: src/Utils/ImageFormat.php:411
+msgid "This file matches an exclusion pattern."
+msgstr "Este archivo coincide con un patrón de exclusión."
+
+#: src/Utils/ImageFormat.php:414
+msgid "This image is pending optimization."
+msgstr "Esta imagen está pendiente de optimización."
+
+#: src/Utils/UploadQuota.php:103
+msgid ""
+"The current site does not have enough WordPress network upload quota for "
+"this image file. The original was preserved."
+msgstr ""
+"El sitio actual no tiene suficiente cuota de subida de la red de WordPress "
+"para este archivo de imagen. Se conservó el original."
+
+#~ msgid "Scan Library"
+#~ msgstr "Analizar biblioteca"
+
+#~ msgid "WebP & AVIF Settings"
+#~ msgstr "Ajustes de WebP & AVIF"
+
+#~ msgid "Configure next-generation image format generation."
+#~ msgstr "Configura la generación de formatos de imagen de nueva generación."
+
+#~ msgid "Fallback Chain"
+#~ msgstr "Cadena de reserva"
+
+#~ msgid "Browsers will use the first supported format."
+#~ msgstr "Los navegadores usarán el primer formato compatible."
+
+#~ msgid ""
+#~ "Optimization history and statistics will appear here once you start "
+#~ "optimizing images."
+#~ msgstr ""
+#~ "El historial de optimización y las estadísticas aparecerán aquí cuando "
+#~ "empieces a optimizar imágenes."
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "Copiar al portapapeles"
+
+#~ msgid "This attachment format is not supported for WebP generation."
+#~ msgstr "Este formato de adjunto no es compatible con la generación de WebP."
+
+#~ msgid "The original image backup could not be created."
+#~ msgstr "No se pudo crear la copia de seguridad de la imagen original."
+
+#~ msgid "The original WebP backup could not be created."
+#~ msgstr "No se pudo crear la copia de seguridad del WebP original."

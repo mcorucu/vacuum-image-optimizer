@@ -1,859 +1,2320 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Vacuum Image Optimizer 1.2.1\n"
+"Project-Id-Version: Vacuum Image Optimizer 1.2.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vacuum-image-"
+"optimizer\n"
+"POT-Creation-Date: 2026-12-21T13:09:57+00:00\n"
+"PO-Revision-Date: 2026-12-21 12:33+0000\n"
+"Last-Translator: Automated local translation (Argos Translate); no human "
+"review claimed\n"
+"Language-Team: Russian (automated draft)\n"
+"Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ru_RU\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
 "X-Domain: vacuum-image-optimizer\n"
+"X-Translation-Method: Argos Translate 1.11.0 local CPU model; automated "
+"draft\n"
 
-msgid "Scanning library…"
-msgstr "Сканирование библиотеки…"
-
-msgid "Processing queue…"
-msgstr "Обработка очереди…"
-
-msgid "The queue request could not be completed."
-msgstr "Не удалось выполнить запрос очереди."
-
+#. Plugin Name of the plugin
+#: vacuum-image-optimizer.php:3 src/Admin/Menu.php:46
+#: src/Admin/Views/Dashboard.php:56 src/Media/LibraryIntegration.php:146
 msgid "Vacuum Image Optimizer"
 msgstr "Vacuum Image Optimizer"
 
+#. Plugin URI of the plugin
+#: vacuum-image-optimizer.php:4
+msgid "https://mcorucu.com/en/projects/vacuum-image-optimizer"
+msgstr "https://mcorucu.com/en/projects/vacuum-image-optimizer"
+
+#. Description of the plugin
+#: vacuum-image-optimizer.php:5
+msgid ""
+"Modern image optimization toolkit for WordPress. Generate WebP and AVIF "
+"variants, automate optimization workflows, optimize media libraries in bulk, "
+"improve frontend delivery, and reduce image footprint with a streamlined "
+"optimization pipeline."
+msgstr ""
+"Современный инструментарий оптимизации изображений для WordPress. "
+"Генерируйте варианты WebP и AVIF, автоматизируйте рабочие процессы "
+"оптимизации, оптимизируйте медиа-библиотеки оптом, улучшайте доставку "
+"интерфейса и уменьшайте площадь изображения с помощью оптимизированного "
+"конвейера оптимизации."
+
+#. Author of the plugin
+#: vacuum-image-optimizer.php:7
+msgid "Mehmet Can Orucu"
+msgstr "Мехмет Кан Оруку"
+
+#. Author URI of the plugin
+#: vacuum-image-optimizer.php:8
+msgid "https://mcorucu.com"
+msgstr "https://mcorucu.com"
+
+#: src/Admin/Assets.php:115
+msgid "Scanning library…"
+msgstr "Сканирование библиотеки…"
+
+#: src/Admin/Assets.php:116
+msgid "Processing queue…"
+msgstr "Обработка очереди…"
+
+#: src/Admin/Assets.php:117
+msgid "The queue request could not be completed."
+msgstr "Не удалось выполнить запрос очереди."
+
+#: src/Admin/Assets.php:118
+msgid "The migration request could not be completed."
+msgstr "Не удалось выполнить запрос на миграцию."
+
+#: src/Admin/DeliveryMigrationAjax.php:28
+msgid "Select a valid attachment."
+msgstr "Выберите действительное приложение."
+
+#: src/Admin/DeliveryMigrationAjax.php:31
+msgid "You are not allowed to manage delivery preparation."
+msgstr "Вам не разрешается управлять подготовкой доставки."
+
+#: src/Admin/Menu.php:47
 msgid "Vacuum Optimizer"
 msgstr "Vacuum Optimizer"
 
+#: src/Admin/Menu.php:61 src/Admin/Router.php:50
 msgid "Sorry, you are not allowed to access this page."
 msgstr "Извините, у вас нет прав для доступа к этой странице."
 
-msgid "Modern image optimization for WordPress — WebP &amp; AVIF generation, bulk tools, and clean delivery."
-msgstr "Современная оптимизация изображений для WordPress — создание WebP &amp; AVIF, массовые инструменты и аккуратная доставка."
+#: src/Admin/Onboarding.php:74
+msgid "Setup Wizard"
+msgstr "Настройка Wizard"
 
+#: src/Admin/Onboarding.php:75
+msgid "Skip setup"
+msgstr "Настройка Skip"
+
+#: src/Admin/Onboarding.php:84
+msgid "1. Welcome"
+msgstr "1 Добро пожаловать."
+
+#: src/Admin/Onboarding.php:85
+msgid ""
+"Choose safe defaults for local image optimization. You can change everything "
+"later."
+msgstr "Выберите безопасные дефолты для локальной оптимизации изображения."
+
+#: src/Admin/Onboarding.php:89
+msgid "2. Optimization Mode"
+msgstr "2.Режим оптимизации"
+
+#: src/Admin/Onboarding.php:90
+msgid "Safe mode: preserve originals and prefer generated alternatives"
+msgstr ""
+"Безопасный режим: сохранять оригиналы и отдавать предпочтение созданным "
+"альтернативам."
+
+#: src/Admin/Onboarding.php:91
+msgid "Standard mode: optimize with backups enabled"
+msgstr "Стандартный режим: оптимизировать с включённым резервным копированием."
+
+#: src/Admin/Onboarding.php:95
+msgid "3. Format Options"
+msgstr "3. Варианты формата"
+
+#: src/Admin/Onboarding.php:96 src/Admin/Views/Compression.php:117
+msgid "Enable WebP generation and WebP source optimization"
+msgstr "Оптимизация источников WebP и WebP"
+
+#: src/Admin/Onboarding.php:97
+msgid "Enable AVIF generation when supported"
+msgstr "Включить генерацию AVIF при поддержке"
+
+#: src/Admin/Onboarding.php:101
+msgid "4. Quality Settings"
+msgstr "4. Настройки качества"
+
+#: src/Admin/Onboarding.php:102
+msgid "JPEG/WebP quality"
+msgstr "JPEG/WebP качество"
+
+#: src/Admin/Onboarding.php:103 src/Admin/Views/Formats.php:98
+msgid "AVIF quality"
+msgstr "Качество AVIF"
+
+#: src/Admin/Onboarding.php:107
+msgid "5. Resize Options"
+msgstr "5. Варианты изменения размера"
+
+#: src/Admin/Onboarding.php:108
+msgid "Optional max width"
+msgstr "Факультативная максимальная ширина"
+
+#: src/Admin/Onboarding.php:109
+msgid "Optional max height"
+msgstr "Факультативная максимальная высота"
+
+#: src/Admin/Onboarding.php:113
+msgid "6. Backup Preference"
+msgstr "6. Настройка резервного копирования"
+
+#: src/Admin/Onboarding.php:114
+msgid "Keep original backups enabled"
+msgstr "Оставляйте резервное копирование оригиналов включённым."
+
+#: src/Admin/Onboarding.php:118
+msgid "7. Lazy Loading"
+msgstr "7. Ленивая погрузка"
+
+#: src/Admin/Onboarding.php:119
+msgid "Enable native browser lazy loading"
+msgstr "Включить нативный браузер Lazy loading"
+
+#: src/Admin/Onboarding.php:123
+msgid "8. Finish"
+msgstr "8. Закончил."
+
+#: src/Admin/Onboarding.php:125
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+#: src/Admin/Onboarding.php:126
+msgid "Go to Bulk Optimize"
+msgstr "Для оптимизации Bulk Optimize"
+
+#: src/Admin/Onboarding.php:127
+msgid "Go to Dashboard"
+msgstr "Перейти в Dashboard"
+
+#: src/Admin/Onboarding.php:143 src/Admin/Onboarding.php:181
+msgid "Sorry, you are not allowed to manage setup."
+msgstr "Извините, вам не разрешено управлять настройками."
+
+#: src/Admin/ReportExporter.php:78
+msgid "Sorry, you are not allowed to export reports."
+msgstr "К сожалению, вы не можете экспортировать отчеты."
+
+#: src/Admin/Router.php:117
+msgid ""
+"Modern image optimization for WordPress — WebP &amp; AVIF generation, bulk "
+"tools, and clean delivery."
+msgstr ""
+"Современная оптимизация изображений для WordPress — создание WebP &amp; "
+"AVIF, массовые инструменты и аккуратная доставка."
+
+#: src/Admin/Router.php:133
 msgid "Vacuum Optimizer Sections"
 msgstr "Разделы Vacuum Optimizer"
 
+#: src/Admin/Router.php:156
 msgid "Dashboard"
 msgstr "Панель"
 
+#: src/Admin/Router.php:157 src/Admin/Views/Dashboard.php:66
+#: src/Admin/Views/Dashboard.php:288 src/Admin/Views/Formats.php:146
 msgid "Bulk Optimize"
 msgstr "Массовая оптимизация"
 
+#: src/Admin/Router.php:158 src/Admin/Views/Dashboard.php:290
 msgid "WebP & AVIF"
 msgstr "WebP и AVIF"
 
+#: src/Admin/Router.php:159 src/Admin/Views/Dashboard.php:289
 msgid "Compression"
 msgstr "Сжатие"
 
+#: src/Admin/Router.php:160
 msgid "Lazy Load"
 msgstr "Отложенная загрузка"
 
+#: src/Admin/Router.php:161 src/Admin/Views/BackupRestore.php:45
 msgid "Backup & Restore"
 msgstr "Резервная копия и восстановление"
 
+#: src/Admin/Router.php:162
 msgid "Exclusions"
 msgstr "Исключения"
 
+#: src/Admin/Router.php:163 src/Admin/Views/Dashboard.php:267
+#: src/Admin/Views/Formats.php:147 src/Admin/Views/Reports.php:47
 msgid "Reports"
 msgstr "Отчёты"
 
+#: src/Admin/Router.php:164 src/Admin/Views/Dashboard.php:68
+#: src/Admin/Views/Dashboard.php:291 src/Admin/Views/Formats.php:148
 msgid "System Status"
 msgstr "Состояние системы"
 
+#: src/Admin/Router.php:180
 msgid "This feature is coming soon."
 msgstr "Эта функция появится в ближайшее время."
 
+#: src/Admin/Views/BackupRestore.php:31 src/Admin/Views/Exclusions.php:28
+#: src/Admin/Views/LazyLoad.php:28
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr "Извините, у вас нет прав для управления этими настройками."
 
-msgid "Backups are disabled. New optimizations will not create restore points, and restore actions for images without an existing backup will be unavailable. Existing backups remain untouched."
-msgstr "Резервные копии отключены. Новые оптимизации не будут создавать точки восстановления, а восстановление изображений без существующей копии будет недоступно. Существующие копии остаются нетронутыми."
-
-msgid "Enable Backups"
-msgstr "Включить резервные копии"
-
-msgid "Keep a copy of each original image before generating optimized formats so it can be restored later."
-msgstr "Сохраняйте копию каждого оригинального изображения перед созданием оптимизированных форматов, чтобы его можно было восстановить позже."
-
-msgid "Backup Location"
-msgstr "Расположение резервной копии"
-
-msgid "Uploads directory unavailable"
-msgstr "Каталог загрузок недоступен"
-
-msgid "Save Settings"
-msgstr "Сохранить настройки"
-
-msgid "Bulk Optimization"
-msgstr "Массовая оптимизация"
-
-msgid "Scan eligible JPEG and PNG images, then process the queue in safe WordPress AJAX batches."
-msgstr "Просканируйте подходящие изображения JPEG и PNG, затем обработайте очередь безопасными AJAX-пакетами WordPress."
-
-msgid "Scan Library"
-msgstr "Сканировать библиотеку"
-
-msgid "Start Queue"
-msgstr "Запустить очередь"
-
-msgid "Pause Queue"
-msgstr "Приостановить очередь"
-
-msgid "Resume Queue"
-msgstr "Возобновить очередь"
-
-msgid "Queue Progress"
-msgstr "Ход выполнения очереди"
-
-msgid "Total"
-msgstr "Всего"
-
-msgid "Pending"
-msgstr "В очереди"
-
-msgid "Processing"
-msgstr "Обработка"
-
-msgid "Completed"
-msgstr "Завершено"
-
-msgid "Failed"
-msgstr "Ошибка"
-
-msgid "Failed Jobs"
-msgstr "Неудавшиеся задачи"
-
-msgid "Attachment"
-msgstr "Вложение"
-
-msgid "Error"
-msgstr "Ошибка"
-
-msgid "Attempts"
-msgstr "Попытки"
-
-msgid "Retry"
-msgstr "Повторить"
-
-msgid "No failed jobs."
-msgstr "Нет неудавшихся задач."
-
-msgid "Unknown attachment"
-msgstr "Неизвестное вложение"
-
-msgid "Sorry, you are not allowed to manage compression settings."
-msgstr "Извините, у вас нет прав для управления настройками сжатия."
-
-msgid "Compression Settings"
-msgstr "Настройки сжатия"
-
-msgid "Choose the compression profile and WebP quality used for manual WebP generation and regeneration."
-msgstr "Выберите профиль сжатия и качество WebP, используемые при ручном создании и пересоздании WebP."
-
-msgid "Compression Profile"
-msgstr "Профиль сжатия"
-
-msgid "Quality"
-msgstr "Качество"
-
-msgid "Higher values preserve more visual detail. Lower values usually reduce file size more aggressively."
-msgstr "Более высокие значения сохраняют больше визуальных деталей. Более низкие значения обычно сильнее уменьшают размер файла."
-
-msgid "Upload Automation"
-msgstr "Автоматизация загрузок"
-
-msgid "Enable auto optimization for new uploads"
-msgstr "Включить автоматическую оптимизацию новых загрузок"
-
-msgid "Automatically optimize new JPEG and PNG uploads."
-msgstr "Автоматически оптимизировать новые загрузки JPEG и PNG."
-
-msgid "Auto optimization mode"
-msgstr "Режим автоматической оптимизации"
-
-msgid "Queue new uploads"
-msgstr "Добавлять новые загрузки в очередь"
-
-msgid "New uploads are added to the optimization queue. You can process them from Bulk Optimize."
-msgstr "Новые загрузки добавляются в очередь оптимизации. Вы можете обработать их в разделе «Массовая оптимизация»."
-
-msgid "Optimize immediately"
-msgstr "Оптимизировать сразу"
-
-msgid "New uploads are optimized immediately after upload. Large uploads may take longer."
-msgstr "Новые загрузки оптимизируются сразу после загрузки. Большие файлы могут обрабатываться дольше."
-
-msgid "AVIF Generation"
-msgstr "Создание AVIF"
-
-msgid "Enable AVIF Generation"
-msgstr "Включить создание AVIF"
-
-msgid "AVIF typically provides smaller file sizes than WebP but may require more processing time."
-msgstr "AVIF обычно даёт меньший размер файлов, чем WebP, но может требовать больше времени на обработку."
-
-msgid "AVIF Quality"
-msgstr "Качество AVIF"
-
-msgid "Lower AVIF quality values usually reduce file size further. Range: 0–100."
-msgstr "Более низкие значения качества AVIF обычно ещё больше уменьшают размер файла. Диапазон: 0–100."
-
-msgid "Frontend Delivery"
-msgstr "Доставка на сайте"
-
-msgid "Enable Frontend Delivery"
-msgstr "Включить доставку на сайте"
-
-msgid "Serve generated WebP/AVIF images on the frontend. Original media files are never modified and the browser always falls back to the original when a derivative is unavailable."
-msgstr "Показывайте созданные изображения WebP/AVIF на сайте. Оригинальные медиафайлы никогда не изменяются, и браузер всегда возвращается к оригиналу, когда производный файл недоступен."
-
-msgid "Preferred Format"
-msgstr "Предпочтительный формат"
-
-msgid "Auto"
-msgstr "Авто"
-
-msgid "AVIF"
-msgstr "AVIF"
-
-msgid "WebP"
-msgstr "WebP"
-
-msgid "Auto: Serve AVIF when available, otherwise WebP, otherwise the original image."
-msgstr "Авто: показывает AVIF при наличии, иначе WebP, иначе оригинальное изображение."
-
-msgid "AVIF: Prefer AVIF and fall back to the original image."
-msgstr "AVIF: отдаёт предпочтение AVIF и возвращается к оригинальному изображению."
-
-msgid "WebP: Prefer WebP and fall back to the original image."
-msgstr "WebP: отдаёт предпочтение WebP и возвращается к оригинальному изображению."
-
-msgid "Interface Language"
-msgstr "Язык интерфейса"
-
-msgid "Use WordPress Language (default)"
-msgstr "Использовать язык WordPress (по умолчанию)"
-
-msgid "English"
-msgstr "Английский"
-
-msgid "Turkish"
-msgstr "Турецкий"
-
-msgid "German"
-msgstr "Немецкий"
-
-msgid "French"
-msgstr "Французский"
-
-msgid "Spanish"
-msgstr "Испанский"
-
-msgid "Italian"
-msgstr "Итальянский"
-
-msgid "Portuguese"
-msgstr "Португальский"
-
-msgid "Russian"
-msgstr "Русский"
-
-msgid "Dutch"
-msgstr "Нидерландский"
-
-msgid "Polish"
-msgstr "Польский"
-
-msgid "Choose the admin interface language for Vacuum Image Optimizer. Missing translations fall back to English."
-msgstr "Выберите язык интерфейса администрирования Vacuum Image Optimizer. Недостающие переводы заменяются английским."
-
-msgid "Maximum quality, minimal compression."
-msgstr "Максимальное качество, минимальное сжатие."
-
-msgid "Best speed to size ratio."
-msgstr "Оптимальное соотношение скорости и размера."
-
-msgid "Stronger size reduction for most images."
-msgstr "Более сильное уменьшение размера для большинства изображений."
-
-msgid "Smallest files with the most compression."
-msgstr "Наименьшие файлы с максимальным сжатием."
-
-msgid "%1$s Default: %2$d%% quality."
-msgstr "%1$s По умолчанию: качество %2$d%%."
-
-msgid "Vacuum Image Optimizer logo"
-msgstr "Логотип Vacuum Image Optimizer"
-
-msgid "Optimize smarter. Deliver faster. Keep your WordPress media library clean, lightweight, and future-ready."
-msgstr "Оптимизируйте умнее. Доставляйте быстрее. Держите медиабиблиотеку WordPress чистой, лёгкой и готовой к будущему."
-
-msgid "Profile"
-msgstr "Профиль"
-
-msgid "Language"
-msgstr "Язык"
-
-msgid "Overview"
-msgstr "Обзор"
-
-msgid "A quick snapshot of your media library and savings."
-msgstr "Краткий обзор вашей медиабиблиотеки и экономии."
-
-msgid "Total Images"
-msgstr "Всего изображений"
-
-msgid "Optimized Images"
-msgstr "Оптимизированные изображения"
-
-msgid "Pending Images"
-msgstr "Изображения в очереди"
-
-msgid "Space Saved"
-msgstr "Сэкономлено места"
-
-msgid "Optimization & Queue"
-msgstr "Оптимизация и очередь"
-
-msgid "Optimization Impact"
-msgstr "Эффект оптимизации"
-
-msgid "Total Original Size"
-msgstr "Общий исходный размер"
-
-msgid "Total WebP Size"
-msgstr "Общий размер WebP"
-
-msgid "Total Saved Space"
-msgstr "Всего сэкономлено места"
-
-msgid "Average Savings %"
-msgstr "Средняя экономия %"
-
-msgid "Queue Overview"
-msgstr "Обзор очереди"
-
-msgid "State"
-msgstr "Состояние"
-
-msgid "Queue completion"
-msgstr "Завершение очереди"
-
-msgid "%1$d%% complete (%2$s of %3$s)"
-msgstr "%1$d%% завершено (%2$s из %3$s)"
-
-msgid "No queue activity yet."
-msgstr "Пока нет активности в очереди."
-
-msgid "Format Generation"
-msgstr "Создание форматов"
-
-msgid "WebP Generated"
-msgstr "Создано WebP"
-
-msgid "AVIF Generated"
-msgstr "Создано AVIF"
-
-msgid "AVIF Files Generated"
-msgstr "Создано файлов AVIF"
-
-msgid "Generated WebP Attachments"
-msgstr "Созданные вложения WebP"
-
-msgid "Generated AVIF Attachments"
-msgstr "Созданные вложения AVIF"
-
-msgid "Total AVIF Savings"
-msgstr "Общая экономия AVIF"
-
-msgid "Automation & Delivery"
-msgstr "Автоматизация и доставка"
-
-msgid "Auto Optimization"
-msgstr "Автооптимизация"
-
-msgid "Status"
-msgstr "Статус"
-
-msgid "Enabled"
-msgstr "Включено"
-
-msgid "Disabled"
-msgstr "Отключено"
-
-msgid "Upload Mode"
-msgstr "Режим загрузки"
-
-msgid "Immediate"
-msgstr "Немедленно"
-
-msgid "Queue"
-msgstr "Очередь"
-
-msgid "Processed Today"
-msgstr "Обработано сегодня"
-
-msgid "Last Auto Processed"
-msgstr "Последняя автообработка"
-
-msgid "Serving generated WebP/AVIF images with safe fallback to originals."
-msgstr "Показ созданных изображений WebP/AVIF с безопасным возвратом к оригиналам."
-
-msgid "Frontend delivery is currently disabled."
-msgstr "Доставка на сайте сейчас отключена."
-
-msgid "Estimated Optimized Images Available"
-msgstr "Доступно оптимизированных изображений (оценка)"
-
-msgid "Feature Status"
-msgstr "Состояние функций"
-
-msgid "Backups"
-msgstr "Резервные копии"
-
-msgid "Lazy Loading"
-msgstr "Отложенная загрузка"
-
-msgid "GIF Exclusion"
-msgstr "Исключение GIF"
-
-msgid "SVG Exclusion"
-msgstr "Исключение SVG"
-
-msgid "Recent Activity"
-msgstr "Недавняя активность"
-
-msgid "Activity Log"
-msgstr "Журнал активности"
-
-msgid "Last Optimized Images"
-msgstr "Последние оптимизированные изображения"
-
-msgid "Recent Queue Activity"
-msgstr "Недавняя активность очереди"
-
-msgid "System Health"
-msgstr "Работоспособность системы"
-
-msgid "GD Available"
-msgstr "GD доступен"
-
-msgid "Imagick Available"
-msgstr "Imagick доступен"
-
-msgid "WebP via Imagick"
-msgstr "WebP через Imagick"
-
-msgid "WebP via GD"
-msgstr "WebP через GD"
-
-msgid "WebP Generation Available"
-msgstr "Создание WebP доступно"
-
-msgid "AVIF Supported"
-msgstr "AVIF поддерживается"
-
-msgid "Uploads Writable"
-msgstr "Загрузки доступны для записи"
-
-msgid "Quick Actions"
-msgstr "Быстрые действия"
-
-msgid "Quote of the Day"
-msgstr "Цитата дня"
-
-msgid "No optimized images yet. Run a bulk optimization to get started."
-msgstr "Пока нет оптимизированных изображений. Запустите массовую оптимизацию, чтобы начать."
-
-msgid "Exclusion Rules"
-msgstr "Правила исключения"
-
-msgid "Exclude GIF Animations"
-msgstr "Исключить анимации GIF"
-
-msgid "When enabled, GIF images are ignored by eligibility detection."
-msgstr "Если включено, изображения GIF игнорируются при определении пригодности."
-
-msgid "Exclude SVG Files"
-msgstr "Исключить файлы SVG"
-
-msgid "When enabled, SVG files are ignored by eligibility detection."
-msgstr "Если включено, файлы SVG игнорируются при определении пригодности."
-
-msgid "WebP & AVIF Settings"
-msgstr "Настройки WebP и AVIF"
-
-msgid "Configure next-generation image format generation."
-msgstr "Настройте создание изображений в форматах нового поколения."
-
-msgid "Generate WebP"
-msgstr "Создавать WebP"
-
-msgid "Enable WebP generation for all optimized images."
-msgstr "Включить создание WebP для всех оптимизированных изображений."
-
-msgid "Generate AVIF"
-msgstr "Создавать AVIF"
-
-msgid "Enable AVIF generation. Requires server support."
-msgstr "Включить создание AVIF. Требуется поддержка сервера."
-
-msgid "Fallback Chain"
-msgstr "Цепочка возврата"
-
-msgid "Browsers will use the first supported format."
-msgstr "Браузеры будут использовать первый поддерживаемый формат."
-
-msgid "Enable Lazy Loading"
-msgstr "Включить отложенную загрузку"
-
-msgid "Add native browser loading=\"lazy\" to frontend images. No JavaScript is used."
-msgstr "Добавляет встроенный атрибут браузера loading=\"lazy\" к изображениям на сайте. JavaScript не используется."
-
-msgid "Optimization history and statistics will appear here once you start optimizing images."
-msgstr "История оптимизации и статистика появятся здесь, как только вы начнёте оптимизировать изображения."
-
-msgid "Server Environment"
-msgstr "Серверное окружение"
-
-msgid "PHP Version"
-msgstr "Версия PHP"
-
-msgid "WordPress Version"
-msgstr "Версия WordPress"
-
-msgid "Memory Limit"
-msgstr "Ограничение памяти"
-
-msgid "Upload Max Filesize"
-msgstr "Макс. размер загружаемого файла"
-
-msgid "Post Max Size"
-msgstr "Макс. размер POST"
-
-msgid "Image Engines"
-msgstr "Графические движки"
-
-msgid "GD Extension"
-msgstr "Расширение GD"
-
-msgid "Imagick Extension"
-msgstr "Расширение Imagick"
-
-msgid "WebP Support"
-msgstr "Поддержка WebP"
-
-msgid "AVIF via Imagick"
-msgstr "AVIF через Imagick"
-
-msgid "AVIF via GD"
-msgstr "AVIF через GD"
-
-msgid "AVIF Support"
-msgstr "Поддержка AVIF"
-
-msgid "Production Readiness"
-msgstr "Готовность к эксплуатации"
-
-msgid "Queue Table"
-msgstr "Таблица очереди"
-
-msgid "Backups Writable"
-msgstr "Резервные копии доступны для записи"
-
-msgid "WebP Available"
-msgstr "WebP доступен"
-
-msgid "AVIF Available"
-msgstr "AVIF доступен"
-
-msgid "Auto (AVIF → WebP → Original)"
-msgstr "Авто (AVIF → WebP → Оригинал)"
-
-msgid "Configuration"
-msgstr "Конфигурация"
-
-msgid "Localization Status"
-msgstr "Состояние локализации"
-
-msgid "Override"
-msgstr "Переопределение"
-
-msgid "WordPress"
-msgstr "WordPress"
-
-msgid "Text Domain Loaded"
-msgstr "Текстовый домен загружен"
-
-msgid "Current Locale"
-msgstr "Текущая локаль"
-
-msgid "Language Source"
-msgstr "Источник языка"
-
-msgid "Debug Info"
-msgstr "Отладочная информация"
-
-msgid "Copy to Clipboard"
-msgstr "Копировать в буфер обмена"
-
-msgid "Available"
-msgstr "Доступно"
-
-msgid "Not Available"
-msgstr "Недоступно"
-
-msgid "Vacuum Image Optimizer requires PHP 8.1 or higher."
-msgstr "Для Vacuum Image Optimizer требуется PHP 8.1 или выше."
-
-msgid "Plugin Activation Error"
-msgstr "Ошибка активации плагина"
-
-msgid "Invalid attachment ID."
-msgstr "Неверный идентификатор вложения."
-
-msgid "Attachment could not be found."
-msgstr "Не удалось найти вложение."
-
-msgid "This attachment format is not supported for AVIF generation."
-msgstr "Этот формат вложения не поддерживается для создания AVIF."
-
-msgid "AVIF generation is not available on this server."
-msgstr "Создание AVIF недоступно на этом сервере."
-
-msgid "The original image path could not be resolved."
-msgstr "Не удалось определить путь к оригинальному изображению."
-
-msgid "The original image file is missing or unreadable."
-msgstr "Файл оригинального изображения отсутствует или нечитаем."
-
-msgid "The original image file size could not be read."
-msgstr "Не удалось прочитать размер файла оригинального изображения."
-
-msgid "The AVIF output path could not be created."
-msgstr "Не удалось создать путь вывода AVIF."
-
-msgid "Existing AVIF file found. Metadata was refreshed."
-msgstr "Найден существующий файл AVIF. Метаданные обновлены."
-
-msgid "No available image engine can generate AVIF on this server."
-msgstr "Ни один доступный графический движок не может создать AVIF на этом сервере."
-
-msgid "AVIF generation failed with the available image engines."
-msgstr "Не удалось создать AVIF с помощью доступных графических движков."
-
-msgid "The generated AVIF file size could not be read."
-msgstr "Не удалось прочитать размер созданного файла AVIF."
-
-msgid "AVIF image generated successfully."
-msgstr "Изображение AVIF успешно создано."
-
-msgid "The original backup file is missing or unreadable."
-msgstr "Файл оригинальной резервной копии отсутствует или нечитаем."
-
-msgid "The attachment original path could not be resolved."
-msgstr "Не удалось определить исходный путь вложения."
-
-msgid "The original image directory could not be created."
-msgstr "Не удалось создать каталог оригинального изображения."
-
-msgid "The original image could not be restored from backup."
-msgstr "Не удалось восстановить оригинальное изображение из резервной копии."
-
-msgid "Original image restored successfully."
-msgstr "Оригинальное изображение успешно восстановлено."
-
-msgid "This attachment format is not supported for WebP generation."
-msgstr "Этот формат вложения не поддерживается для создания WebP."
-
-msgid "The WebP output path could not be created."
-msgstr "Не удалось создать путь вывода WebP."
-
-msgid "The original image backup could not be created."
-msgstr "Не удалось создать резервную копию оригинального изображения."
-
-msgid "Existing WebP file found. Metadata was refreshed."
-msgstr "Найден существующий файл WebP. Метаданные обновлены."
-
-msgid "No available image engine can generate WebP on this server."
-msgstr "Ни один доступный графический движок не может создать WebP на этом сервере."
-
-msgid "WebP generation failed with the available image engines."
-msgstr "Не удалось создать WebP с помощью доступных графических движков."
-
-msgid "The generated WebP file size could not be read."
-msgstr "Не удалось прочитать размер созданного файла WebP."
-
-msgid "WebP image generated successfully."
-msgstr "Изображение WebP успешно создано."
-
-msgid "Sorry, you are not allowed to manage this attachment."
-msgstr "Извините, у вас нет прав для управления этим вложением."
-
-msgid "Backups are disabled, so no backup is available to restore this image. Enable backups before optimizing to allow restores."
-msgstr "Резервные копии отключены, поэтому нет копии для восстановления этого изображения. Включите резервные копии перед оптимизацией, чтобы разрешить восстановление."
-
-msgid "Existing WebP file could not be deleted before regeneration."
-msgstr "Не удалось удалить существующий файл WebP перед пересозданием."
-
-msgid "WebP generation could not be completed."
-msgstr "Не удалось завершить создание WebP."
-
-msgid "AVIF generation could not be completed."
-msgstr "Не удалось завершить создание AVIF."
-
-msgid "WebP regeneration could not be completed."
-msgstr "Не удалось завершить пересоздание WebP."
-
-msgid "Original image restore could not be completed."
-msgstr "Не удалось завершить восстановление оригинального изображения."
-
-msgid "The requested attachment action is invalid."
-msgstr "Запрошенное действие с вложением недопустимо."
-
-msgid "Vacuum Image Optimizer actions are available for image attachments only."
-msgstr "Действия Vacuum Image Optimizer доступны только для вложений-изображений."
-
-msgid "%1$s (%2$s)"
-msgstr "%1$s (%2$s)"
-
-msgid "Vacuum"
-msgstr "Vacuum"
-
-msgid "Original"
-msgstr "Оригинал"
-
-msgid "Saved %"
-msgstr "Экономия %"
-
-msgid "Saved KB"
-msgstr "Экономия КБ"
-
-msgid "Generated by"
-msgstr "Создано"
-
-msgid "Format"
-msgstr "Формат"
-
-msgid "Source"
-msgstr "Источник"
-
-msgid "Not optimized"
-msgstr "Не оптимизировано"
-
-msgid "Optimized"
-msgstr "Оптимизировано"
-
-msgid "Excluded"
-msgstr "Исключено"
-
-msgid "Unsupported"
-msgstr "Не поддерживается"
-
-msgid "%d image added to queue."
-msgid_plural "%d images added to queue."
-msgstr[0] "%d изображение добавлено в очередь."
-msgstr[1] "%d изображения добавлено в очередь."
-msgstr[2] "%d изображений добавлено в очередь."
-
-msgid "The failed queue job could not be retried."
-msgstr "Не удалось повторить неудавшуюся задачу очереди."
-
-msgid "You are not allowed to manage the optimization queue."
-msgstr "У вас нет прав для управления очередью оптимизации."
-
-msgid "WebP generation failed."
-msgstr "Не удалось создать WebP."
-
-msgid "WordPress Default"
-msgstr "По умолчанию (WordPress)"
-
-msgid "Lossless"
-msgstr "Без потерь"
-
-msgid "Balanced"
-msgstr "Сбалансированный"
-
-msgid "Aggressive"
-msgstr "Агрессивный"
-
-msgid "Ultra"
-msgstr "Ультра"
-
-msgid "Automatic WebP generation failed."
-msgstr "Не удалось выполнить автоматическое создание WebP."
-
-msgid "The private backup belongs to a different attachment. The original image was not changed."
-msgstr "Частная резервная копия принадлежит другому вложению. Исходное изображение не изменено."
-
-msgid "The recorded backup path is unsafe. The original image was not changed."
-msgstr "Записанный путь резервной копии небезопасен. Исходное изображение не изменено."
-
-msgid "The backup is not attached to a valid media item. The original image was not changed."
-msgstr "Копия не связана с действительным медиафайлом. Исходное изображение не изменено."
-
-msgid "The legacy backup filename does not match this attachment. The backup was preserved."
-msgstr "Имя старой копии не соответствует этому вложению. Копия сохранена."
-
-msgid "The legacy backup directory does not match this attachment. The backup was preserved."
-msgstr "Каталог старой копии не соответствует этому вложению. Копия сохранена."
-
-msgid "The legacy backup could not be verified and was preserved. The original image was not changed."
-msgstr "Не удалось проверить старую копию. Она сохранена, исходное изображение не изменено."
-
-msgid "The legacy backup checksum does not match its record. The backup was preserved and the original image was not changed."
-msgstr "Контрольная сумма старой копии не совпадает с записью. Копия сохранена, оригинал не изменён."
-
-msgid "The legacy backup does not match the attachment image type. It was preserved and the original image was not changed."
-msgstr "Старая копия не соответствует типу изображения вложения. Она сохранена, оригинал не изменён."
-
-msgid "A safe private backup destination could not be established. The legacy backup was preserved."
-msgstr "Не удалось создать безопасное частное место хранения. Старая копия сохранена."
-
-msgid "The legacy backup could not be copied safely and was preserved."
-msgstr "Не удалось безопасно скопировать старую копию. Она сохранена."
-
-msgid "The private backup copy failed verification. The legacy backup was preserved."
-msgstr "Частная копия не прошла проверку. Старая копия сохранена."
-
-msgid "The private backup destination changed during migration. The legacy backup was preserved."
-msgstr "Частное место назначения изменилось при переносе. Старая копия сохранена."
-
-msgid "The private backup destination failed verification. The legacy backup was preserved."
-msgstr "Частное место назначения не прошло проверку. Старая копия сохранена."
-
-msgid "The private backup was verified but its registry update did not complete. Both copies were preserved for recovery."
-msgstr "Частная копия проверена, но обновление реестра не завершено. Обе копии сохранены для восстановления."
-
-msgid "Private backup storage is unavailable. Visit the plugin Backup & Restore tab once so WordPress can detect the web root, make the directory outside the web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute writable directory outside every web root. The original image was left unchanged."
-msgstr "Частное хранилище копий недоступно. Один раз откройте вкладку резервного копирования и восстановления, чтобы WordPress определил корень веб-сайта. Разрешите PHP запись вне него или задайте VACIMG_BACKUP_DIR как абсолютный доступный для записи путь вне всех веб-корней. Исходное изображение не изменено."
-
+#. translators: %1$d: Number of legacy backup files.
+#: src/Admin/Views/BackupRestore.php:59
 #, php-format
-msgid "%1$d legacy backup(s) remain in the uploads directory. These files may be publicly accessible. Migrate them to private storage in batches and continue until the count reaches zero."
-msgstr "В каталоге загрузок осталось старых копий: %1$d. Они могут быть доступны публично. Переносите их в частное хранилище пакетами, пока счётчик не станет равен нулю."
+msgid ""
+"%1$d legacy backup(s) remain in the uploads directory. These files may be "
+"publicly accessible. Migrate them to private storage in batches and continue "
+"until the count reaches zero."
+msgstr ""
+"В каталоге загрузок осталось старых копий: %1$d. Они могут быть доступны "
+"публично. Переносите их в частное хранилище партиями, пока счётчик не станет "
+"равен нулю."
 
+#: src/Admin/Views/BackupRestore.php:60
 msgid "Migrate next batch"
 msgstr "Перенести следующую группу"
 
-msgid "Legacy backup URLs may remain cached after migration. Removing the origin file does not invalidate every cache. Ask your host to block legacy backup URLs and invalidate the affected proxy or CDN entries, then verify anonymous requests cannot retrieve them."
-msgstr "URL старых копий могут оставаться в кэше после переноса. Удаление файла на исходном сервере не очищает все кэши. Попросите хостинг заблокировать эти URL и сбросить соответствующие записи прокси или CDN. Затем проверьте, что анонимные запросы не могут их получить."
+#: src/Admin/Views/BackupRestore.php:67
+msgid ""
+"Legacy backup URLs may remain cached after migration. Removing the origin "
+"file does not invalidate every cache. Ask your host to block legacy backup "
+"URLs and invalidate the affected proxy or CDN entries, then verify anonymous "
+"requests cannot retrieve them."
+msgstr ""
+"URL старых копий могут оставаться в кэше после переноса. Удаление файла на "
+"исходном сервере не очищает все кэши. Попросите хостинг заблокировать эти "
+"URL и сбросить соответствующие записи прокси или CDN. Затем проверьте, что "
+"анонимные запросы не могут их получить."
 
-msgid "Origin protection has not been verified by this plugin. External cache status is unknown, even when migration is complete."
-msgstr "Плагин не проверял защиту на исходном сервере. Состояние внешних кэшей неизвестно даже после переноса."
+#: src/Admin/Views/BackupRestore.php:68
+msgid ""
+"Origin protection has not been verified by this plugin. External cache "
+"status is unknown, even when migration is complete."
+msgstr ""
+"Плагин не проверял защиту на исходном сервере. Состояние внешних кэшей "
+"неизвестно даже после переноса."
 
-msgid "Some backups could not be migrated and were preserved. Check private storage permissions and the backup records before retrying. Ask your host to block public access to the legacy uploads backup directory while these files remain there."
-msgstr "Некоторые копии не удалось перенести, они сохранены. Перед повтором проверьте права частного хранилища и записи. Попросите хостинг закрыть публичный доступ к старому каталогу копий, пока в нём есть файлы."
+#: src/Admin/Views/BackupRestore.php:73
+msgid ""
+"Some backups could not be migrated and were preserved. Check private storage "
+"permissions and the backup records before retrying. Ask your host to block "
+"public access to the legacy uploads backup directory while these files "
+"remain there."
+msgstr ""
+"Некоторые копии не удалось перенести, они сохранены. Перед повтором "
+"проверьте права частного хранилища и записи. Попросите хостинг закрыть "
+"публичный доступ к старому каталогу копий, пока в нём есть файлы."
 
+#: src/Admin/Views/BackupRestore.php:79
+msgid ""
+"Backups are disabled. New optimizations will not create restore points, and "
+"restore actions for images without an existing backup will be unavailable. "
+"Existing backups remain untouched."
+msgstr ""
+"Резервные копии отключены. Новые оптимизации не будут создавать точки "
+"восстановления, а восстановление изображений без существующей копии будет "
+"недоступно. Существующие копии остаются нетронутыми."
+
+#: src/Admin/Views/BackupRestore.php:88 src/Admin/Views/BackupRestore.php:92
+msgid "Enable Backups"
+msgstr "Включить резервные копии"
+
+#: src/Admin/Views/BackupRestore.php:95
+msgid ""
+"Keep a copy of each original image before generating optimized formats so it "
+"can be restored later."
+msgstr ""
+"Сохраняйте копию каждого оригинального изображения перед созданием "
+"оптимизированных форматов, чтобы его можно было восстановить позже."
+
+#: src/Admin/Views/BackupRestore.php:99
+msgid "Backup Retention"
+msgstr "Сохранение резервного копирования"
+
+#: src/Admin/Views/BackupRestore.php:106
+msgid "days"
+msgstr "дни"
+
+#: src/Admin/Views/BackupRestore.php:107
+msgid ""
+"Automatically delete original backups older than this many days during the "
+"daily cleanup. Set to 0 to keep all backups indefinitely."
+msgstr ""
+"Автоматически удалять при ежедневной очистке резервные копии оригиналов "
+"старше указанного числа дней. Укажите 0, чтобы хранить все копии бессрочно."
+
+#: src/Admin/Views/BackupRestore.php:111
+msgid "Backup Location"
+msgstr "Расположение резервной копии"
+
+#: src/Admin/Views/BackupRestore.php:113
 msgid "Private backup storage unavailable"
 msgstr "Частное хранилище копий недоступно"
 
-msgid "The backup checksum does not match its record. The original image was left unchanged."
-msgstr "Контрольная сумма не совпадает с записью. Исходное изображение не изменено."
+#: src/Admin/Views/BackupRestore.php:118 src/Admin/Views/Compression.php:276
+#: src/Admin/Views/Exclusions.php:104 src/Admin/Views/LazyLoad.php:56
+msgid "Save Settings"
+msgstr "Сохранить настройки"
 
-msgid "Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem."
-msgstr "Частное хранилище и оригинал должны находиться в одной файловой системе для безопасного восстановления. Попросите хостинг настроить частное хранилище там же."
+#: src/Admin/Views/BulkOptimize.php:36
+msgid "Bulk Optimization"
+msgstr "Массовая оптимизация"
 
-msgid "The staged backup failed verification. The original image was left unchanged."
-msgstr "Подготовленная копия не прошла проверку. Исходное изображение не изменено."
+#: src/Admin/Views/BulkOptimize.php:37
+msgid ""
+"Scan eligible JPEG, PNG, and WebP images, then process the queue in safe "
+"WordPress AJAX batches."
+msgstr ""
+"Сканируйте соответствующие изображения JPEG, PNG и WebP, а затем обработайте "
+"очередь в безопасных партиях WordPress AJAX."
 
-msgid "The original WebP backup could not be created."
-msgstr "Не удалось создать резервную копию исходного WebP."
+#: src/Admin/Views/BulkOptimize.php:39
+msgid "Optimize all unoptimized images"
+msgstr "Оптимизируйте все неоптимизированные изображения"
+
+#: src/Admin/Views/BulkOptimize.php:40
+msgid "Scan all images"
+msgstr "Сканировать все изображения"
+
+#: src/Admin/Views/BulkOptimize.php:41
+msgid "Start Queue"
+msgstr "Запустить очередь"
+
+#: src/Admin/Views/BulkOptimize.php:42
+msgid "Pause Queue"
+msgstr "Приостановить очередь"
+
+#: src/Admin/Views/BulkOptimize.php:43
+msgid "Resume Queue"
+msgstr "Возобновить очередь"
+
+#: src/Admin/Views/BulkOptimize.php:44
+msgid "Cancel Pending Work"
+msgstr "Отменить ожидающие задания"
+
+#: src/Admin/Views/BulkOptimize.php:50 src/Admin/Views/BulkOptimize.php:66
+msgid "Queue Progress"
+msgstr "Ход выполнения очереди"
+
+#: src/Admin/Views/BulkOptimize.php:54
+msgid "Total"
+msgstr "Всего"
+
+#: src/Admin/Views/BulkOptimize.php:55 src/Admin/Views/Dashboard.php:128
+msgid "Pending"
+msgstr "В очереди"
+
+#: src/Admin/Views/BulkOptimize.php:56
+msgid "Processing"
+msgstr "Обработка"
+
+#: src/Admin/Views/BulkOptimize.php:57 src/Admin/Views/Reports.php:161
+#: src/Media/LibraryIntegration.php:196
+msgid "Optimized"
+msgstr "Оптимизировано"
+
+#: src/Admin/Views/BulkOptimize.php:58 src/Admin/Views/Dashboard.php:130
+msgid "Failed"
+msgstr "Ошибка"
+
+#: src/Admin/Views/BulkOptimize.php:59
+msgid "Remaining"
+msgstr "оставаться"
+
+#: src/Admin/Views/BulkOptimize.php:60
+msgid "Scanned"
+msgstr "сканированный"
+
+#: src/Admin/Views/BulkOptimize.php:61
+msgid "Batch Size"
+msgstr "Размер партии"
+
+#: src/Admin/Views/BulkOptimize.php:62
+msgid "Elapsed"
+msgstr "истек"
+
+#: src/Admin/Views/BulkOptimize.php:63 src/Media/LibraryIntegration.php:215
+msgid "Skipped"
+msgstr "пропущенный"
+
+#: src/Admin/Views/BulkOptimize.php:64
+msgid "Total Saved"
+msgstr "Всего спасено"
+
+#: src/Admin/Views/BulkOptimize.php:74
+msgid "Failed Jobs"
+msgstr "Неудавшиеся задачи"
+
+#: src/Admin/Views/BulkOptimize.php:76 src/Admin/Views/BulkOptimize.php:107
+msgid "Retry Failed"
+msgstr "Повторить неудачные задания"
+
+#: src/Admin/Views/BulkOptimize.php:77
+msgid "Clear Failed Jobs"
+msgstr "Очистить неудачные задания"
+
+#: src/Admin/Views/BulkOptimize.php:84
+msgid "Attachment"
+msgstr "Вложение"
+
+#: src/Admin/Views/BulkOptimize.php:85 src/Media/LibraryIntegration.php:224
+msgid "Error"
+msgstr "Ошибка"
+
+#: src/Admin/Views/BulkOptimize.php:86
+msgid "Attempts"
+msgstr "Попытки"
+
+#: src/Admin/Views/BulkOptimize.php:87 src/Admin/Views/BulkOptimize.php:189
+msgid "Retry"
+msgstr "Повторить"
+
+#: src/Admin/Views/BulkOptimize.php:99
+msgid "Generate Missing Modern Formats"
+msgstr "Создайте недостающие современные форматы"
+
+#: src/Admin/Views/BulkOptimize.php:100
+msgid ""
+"Prepare existing local image attachments for automatic AVIF/WebP delivery. "
+"The scan is read-only and repeated runs preserve valid derivatives."
+msgstr ""
+"Подготовьте существующие локальные вложения изображений для автоматической "
+"доставки AVIF/WebP. Сканирование выполняется только для чтения, а повторные "
+"запуски сохраняют действительные производные."
+
+#: src/Admin/Views/BulkOptimize.php:102
+msgid "Run Readiness Scan"
+msgstr "Скачать Readiness Scan"
+
+#: src/Admin/Views/BulkOptimize.php:103
+msgid "Start Migration"
+msgstr "Начать миграцию"
+
+#: src/Admin/Views/BulkOptimize.php:104
+msgid "Pause"
+msgstr "Пауза"
+
+#: src/Admin/Views/BulkOptimize.php:105
+msgid "Resume"
+msgstr "Резюме"
+
+#: src/Admin/Views/BulkOptimize.php:106
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Attachments scanned"
+msgstr "Сканированные прикрепления"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Delivery-ready"
+msgstr "Готовый к доставке"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Partially ready"
+msgstr "частично готов"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "No modern derivatives"
+msgstr "Нет современных производных"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Stale records"
+msgstr "Устаревшие рекорды"
+
+#: src/Admin/Views/BulkOptimize.php:111
+msgid "Estimated operations"
+msgstr "Предполагаемые операции"
+
+#: src/Admin/Views/BulkOptimize.php:115
+msgid ""
+"Migration never converts during anonymous frontend requests and never "
+"overwrites the original image."
+msgstr ""
+"Миграция никогда не конвертируется во время анонимных запросов и никогда не "
+"перезаписывает исходное изображение."
+
+#: src/Admin/Views/BulkOptimize.php:119
+msgid "Delivery Diagnostics"
+msgstr "Диагностика доставки"
+
+#: src/Admin/Views/BulkOptimize.php:120
+msgid ""
+"Inspect the exact derivative registry used by frontend delivery for one "
+"Media Library attachment."
+msgstr ""
+"Проверьте точный реестр производных, используемый фронтенд-доставкой для "
+"одного приложения Media Library."
+
+#: src/Admin/Views/BulkOptimize.php:121
+msgid "Attachment ID"
+msgstr "Идентификатор привязанности"
+
+#: src/Admin/Views/BulkOptimize.php:121
+msgid "View delivery diagnostics"
+msgstr "Вид диагностики доставки"
+
+#: src/Admin/Views/BulkOptimize.php:169
+msgid "No failed jobs."
+msgstr "Нет неудавшихся задач."
+
+#: src/Admin/Views/BulkOptimize.php:176 src/Admin/Views/Dashboard.php:365
+#: src/Admin/Views/Dashboard.php:392 src/Admin/Views/Reports.php:221
+#: src/Queue/AjaxController.php:261
+msgid "Unknown attachment"
+msgstr "Неизвестное вложение"
+
+#: src/Admin/Views/Compression.php:30
+msgid "Sorry, you are not allowed to manage compression settings."
+msgstr "Извините, у вас нет прав для управления настройками сжатия."
+
+#: src/Admin/Views/Compression.php:39 src/Admin/Views/Dashboard.php:67
+#: src/Admin/Views/Formats.php:145
+msgid "Compression Settings"
+msgstr "Настройки сжатия"
+
+#: src/Admin/Views/Compression.php:40
+msgid ""
+"Choose the compression profile and WebP quality used for manual WebP "
+"generation and regeneration."
+msgstr ""
+"Выберите профиль сжатия и качество WebP, используемые при ручном создании и "
+"пересоздании WebP."
+
+#: src/Admin/Views/Compression.php:41
+msgid "Launch setup wizard"
+msgstr "Запуск Setup Wizard"
+
+#: src/Admin/Views/Compression.php:50
+msgid "Compression Profile"
+msgstr "Профиль сжатия"
+
+#: src/Admin/Views/Compression.php:70 src/Admin/Views/Dashboard.php:219
+#: src/Admin/Views/SystemStatus.php:187
+msgid "Safe Mode"
+msgstr "Безопасный режим"
+
+#: src/Admin/Views/Compression.php:80
+msgid "Enable Safe Mode"
+msgstr "Включить безопасный режим"
+
+#: src/Admin/Views/Compression.php:82
+msgid ""
+"Safe Mode preserves originals, keeps backups enabled, skips risky formats, "
+"and prefers generated alternatives over destructive replacement."
+msgstr ""
+"Безопасный режим сохраняет оригиналы, оставляет резервное копирование "
+"включённым, пропускает рискованные форматы и предпочитает созданные "
+"альтернативы разрушительной замене."
+
+#: src/Admin/Views/Compression.php:87 src/Admin/Views/Dashboard.php:61
+msgid "Quality"
+msgstr "Качество"
+
+#: src/Admin/Views/Compression.php:103
+msgid ""
+"Higher values preserve more visual detail. Lower values usually reduce file "
+"size more aggressively."
+msgstr ""
+"Более высокие значения сохраняют больше визуальных деталей. Более низкие "
+"значения обычно сильнее уменьшают размер файла."
+
+#: src/Admin/Views/Compression.php:107
+msgid "WebP Optimization"
+msgstr "WebP Оптимизация"
+
+#: src/Admin/Views/Compression.php:119
+msgid ""
+"JPEG and PNG images generate WebP alternatives. Existing WebP uploads are "
+"recompressed in place only when the optimized result is smaller and a backup "
+"is available."
+msgstr ""
+"Изображения JPEG и PNG генерируют альтернативы WebP. Существующие загрузки "
+"WebP сжимаются на месте только тогда, когда оптимизированный результат "
+"меньше и доступно резервное копирование."
+
+#: src/Admin/Views/Compression.php:123
+msgid "Upload Automation"
+msgstr "Автоматизация загрузок"
+
+#: src/Admin/Views/Compression.php:133
+msgid "Enable auto optimization for new uploads"
+msgstr "Включить автоматическую оптимизацию новых загрузок"
+
+#: src/Admin/Views/Compression.php:135 src/Admin/Views/Dashboard.php:179
+msgid "Automatically optimize new JPEG, PNG, and WebP uploads."
+msgstr "Автоматическая оптимизация новых загрузок JPEG, PNG и WebP."
+
+#: src/Admin/Views/Compression.php:138
+msgid "Auto optimization mode"
+msgstr "Режим автоматической оптимизации"
+
+#: src/Admin/Views/Compression.php:141
+msgid "Queue new uploads"
+msgstr "Добавлять новые загрузки в очередь"
+
+#: src/Admin/Views/Compression.php:143
+msgid ""
+"New uploads are added to the optimization queue. You can process them from "
+"Bulk Optimize."
+msgstr ""
+"Новые загрузки добавляются в очередь оптимизации. Вы можете обработать их в "
+"разделе «Массовая оптимизация»."
+
+#: src/Admin/Views/Compression.php:146
+msgid "Optimize immediately"
+msgstr "Оптимизировать сразу"
+
+#: src/Admin/Views/Compression.php:148
+msgid ""
+"New uploads are optimized immediately after upload. Large uploads may take "
+"longer."
+msgstr ""
+"Новые загрузки оптимизируются сразу после загрузки. Большие файлы могут "
+"обрабатываться дольше."
+
+#: src/Admin/Views/Compression.php:153
+msgid "AVIF Generation"
+msgstr "Создание AVIF"
+
+#: src/Admin/Views/Compression.php:164
+msgid "Enable AVIF Generation"
+msgstr "Включить создание AVIF"
+
+#: src/Admin/Views/Compression.php:166
+msgid ""
+"AVIF typically provides smaller file sizes than WebP but may require more "
+"processing time."
+msgstr ""
+"AVIF обычно даёт меньший размер файлов, чем WebP, но может требовать больше "
+"времени на обработку."
+
+#: src/Admin/Views/Compression.php:169
+msgid "AVIF Quality"
+msgstr "Качество AVIF"
+
+#: src/Admin/Views/Compression.php:184
+msgid ""
+"Lower AVIF quality values usually reduce file size further. Range: 0–100."
+msgstr ""
+"Более низкие значения качества AVIF обычно ещё больше уменьшают размер "
+"файла. Диапазон: 0–100."
+
+#: src/Admin/Views/Compression.php:188
+msgid "Resize Limits"
+msgstr "Предельные размеры"
+
+#: src/Admin/Views/Compression.php:190
+msgid "Max width"
+msgstr "Максимальная ширина"
+
+#: src/Admin/Views/Compression.php:192
+msgid "Max height"
+msgstr "Макс высота"
+
+#: src/Admin/Views/Compression.php:194
+msgid ""
+"Use 0 to preserve original dimensions. Resize limits are stored for safe "
+"workflows and future optimization passes."
+msgstr ""
+"Укажите 0, чтобы сохранить исходные размеры. Ограничения изменения размера "
+"сохраняются для безопасной работы и будущих циклов оптимизации."
+
+#: src/Admin/Views/Compression.php:198 src/Admin/Views/Dashboard.php:189
+#: src/Admin/Views/Formats.php:106 src/Admin/Views/SystemStatus.php:159
+msgid "Frontend Delivery"
+msgstr "Доставка на сайте"
+
+#: src/Admin/Views/Compression.php:208
+msgid "Enable Frontend Delivery"
+msgstr "Включить доставку на сайте"
+
+#: src/Admin/Views/Compression.php:210
+msgid ""
+"Serve generated WebP/AVIF images on the frontend. Original media files are "
+"never modified and the browser always falls back to the original when a "
+"derivative is unavailable."
+msgstr ""
+"Показывайте созданные изображения WebP/AVIF на сайте. Оригинальные "
+"медиафайлы никогда не изменяются, и браузер всегда возвращается к оригиналу, "
+"когда производный файл недоступен."
+
+#: src/Admin/Views/Compression.php:213 src/Admin/Views/Dashboard.php:201
+#: src/Admin/Views/SystemStatus.php:175
+msgid "Preferred Format"
+msgstr "Предпочтительный формат"
+
+#: src/Admin/Views/Compression.php:216 src/Admin/Views/Dashboard.php:39
+msgid "Auto"
+msgstr "Авто"
+
+#: src/Admin/Views/Compression.php:217 src/Admin/Views/Dashboard.php:40
+#: src/Admin/Views/Formats.php:135 src/Admin/Views/Formats.php:218
+#: src/Admin/Views/SystemStatus.php:165 src/Media/AttachmentActions.php:243
+#: src/Media/LibraryIntegration.php:100 src/Media/LibraryIntegration.php:137
+#: src/Media/LibraryIntegration.php:346
+msgid "AVIF"
+msgstr "AVIF"
+
+#: src/Admin/Views/Compression.php:218 src/Admin/Views/Dashboard.php:41
+#: src/Admin/Views/Dashboard.php:220 src/Admin/Views/Formats.php:134
+#: src/Admin/Views/Formats.php:219 src/Admin/Views/SystemStatus.php:166
+#: src/Admin/Views/SystemStatus.php:188 src/Media/AttachmentActions.php:242
+#: src/Media/LibraryIntegration.php:99 src/Media/LibraryIntegration.php:136
+msgid "WebP"
+msgstr "WebP"
+
+#: src/Admin/Views/Compression.php:220
+msgid ""
+"Auto: Serve AVIF when available, otherwise WebP, otherwise the original "
+"image."
+msgstr ""
+"Авто: показывает AVIF при наличии, иначе WebP, иначе оригинальное "
+"изображение."
+
+#: src/Admin/Views/Compression.php:221
+msgid "AVIF: Prefer AVIF and fall back to the original image."
+msgstr ""
+"AVIF: отдаёт предпочтение AVIF и возвращается к оригинальному изображению."
+
+#: src/Admin/Views/Compression.php:222
+msgid "WebP: Prefer WebP and fall back to the original image."
+msgstr ""
+"WebP: отдаёт предпочтение WebP и возвращается к оригинальному изображению."
+
+#: src/Admin/Views/Compression.php:227
+msgid "Generate formats for registered image sizes"
+msgstr "Создание форматов для зарегистрированных размеров изображений"
+
+#: src/Admin/Views/Compression.php:229
+msgid ""
+"Create size-specific derivatives so responsive srcset candidates map to the "
+"matching image size."
+msgstr ""
+"Создавайте производные, специфичные для размера, так что реагирующие "
+"кандидаты на srcset отображают соответствующий размер изображения."
+
+#: src/Admin/Views/Compression.php:234
+msgid "Queue missing derivatives for safe regeneration"
+msgstr "Отсутствующие производные для безопасной регенерации"
+
+#: src/Admin/Views/Compression.php:236
+msgid ""
+"Missing files fall back immediately and can be regenerated through the "
+"existing queue."
+msgstr ""
+"Пропавшие файлы сразу же возвращаются и могут быть восстановлены через "
+"существующую очередь."
+
+#: src/Admin/Views/Compression.php:241
+msgid "Enable delivery diagnostics"
+msgstr "Позволяет проводить диагностику"
+
+#: src/Admin/Views/Compression.php:247
+msgid "Interface Language"
+msgstr "Язык интерфейса"
+
+#: src/Admin/Views/Compression.php:252
+msgid "Use WordPress Language (default)"
+msgstr "Использовать язык WordPress (по умолчанию)"
+
+#: src/Admin/Views/Compression.php:253 src/Settings/CompressionSettings.php:505
+msgid "English"
+msgstr "Английский"
+
+#: src/Admin/Views/Compression.php:254
+msgid "Turkish"
+msgstr "Турецкий"
+
+#: src/Admin/Views/Compression.php:255
+msgid "German"
+msgstr "Немецкий"
+
+#: src/Admin/Views/Compression.php:256
+msgid "French"
+msgstr "Французский"
+
+#: src/Admin/Views/Compression.php:257
+msgid "Spanish"
+msgstr "Испанский"
+
+#: src/Admin/Views/Compression.php:258
+msgid "Italian"
+msgstr "Итальянский"
+
+#: src/Admin/Views/Compression.php:259
+msgid "Portuguese"
+msgstr "Португальский"
+
+#: src/Admin/Views/Compression.php:260
+msgid "Russian"
+msgstr "Русский"
+
+#: src/Admin/Views/Compression.php:261
+msgid "Dutch"
+msgstr "Нидерландский"
+
+#: src/Admin/Views/Compression.php:262
+msgid "Polish"
+msgstr "Польский"
+
+#: src/Admin/Views/Compression.php:271
+msgid ""
+"Choose the admin interface language for Vacuum Image Optimizer. Missing "
+"translations fall back to English."
+msgstr ""
+"Выберите язык интерфейса администрирования Vacuum Image Optimizer. "
+"Недостающие переводы заменяются английским."
+
+#: src/Admin/Views/Compression.php:292
+msgid "Maximum quality, minimal compression."
+msgstr "Максимальное качество, минимальное сжатие."
+
+#: src/Admin/Views/Compression.php:293
+msgid "Best speed to size ratio."
+msgstr "Оптимальное соотношение скорости и размера."
+
+#: src/Admin/Views/Compression.php:294
+msgid "Stronger size reduction for most images."
+msgstr "Более сильное уменьшение размера для большинства изображений."
+
+#: src/Admin/Views/Compression.php:295
+msgid "Smallest files with the most compression."
+msgstr "Наименьшие файлы с максимальным сжатием."
+
+#. translators: 1: profile description, 2: default quality percentage.
+#: src/Admin/Views/Compression.php:302
+#, php-format
+msgid "%1$s Default: %2$d%% quality."
+msgstr "%1$s По умолчанию: качество %2$d%%."
+
+#: src/Admin/Views/Dashboard.php:55
+msgid "Vacuum Image Optimizer logo"
+msgstr "Логотип Vacuum Image Optimizer"
+
+#: src/Admin/Views/Dashboard.php:58
+msgid ""
+"Optimize smarter. Deliver faster. Keep your WordPress media library clean, "
+"lightweight, and future-ready."
+msgstr ""
+"Оптимизируйте умнее. Доставляйте быстрее. Держите медиабиблиотеку WordPress "
+"чистой, лёгкой и готовой к будущему."
+
+#: src/Admin/Views/Dashboard.php:60
+msgid "Profile"
+msgstr "Профиль"
+
+#: src/Admin/Views/Dashboard.php:62
+msgid "Language"
+msgstr "Язык"
+
+#: src/Admin/Views/Dashboard.php:77
+msgid "Overview"
+msgstr "Обзор"
+
+#: src/Admin/Views/Dashboard.php:78
+msgid "A quick snapshot of your media library and savings."
+msgstr "Краткий обзор вашей медиабиблиотеки и экономии."
+
+#: src/Admin/Views/Dashboard.php:83
+msgid "Total Images Scanned"
+msgstr "Сканированные изображения"
+
+#: src/Admin/Views/Dashboard.php:87 src/Admin/Views/Dashboard.php:272
+#: src/Admin/Views/Reports.php:62
+msgid "Optimized Images"
+msgstr "Оптимизированные изображения"
+
+#: src/Admin/Views/Dashboard.php:91
+msgid "Pending Images"
+msgstr "Изображения в очереди"
+
+#: src/Admin/Views/Dashboard.php:95
+msgid "Skipped Images"
+msgstr "Пропущенные изображения"
+
+#: src/Admin/Views/Dashboard.php:99
+msgid "Space Saved"
+msgstr "Сэкономлено места"
+
+#: src/Admin/Views/Dashboard.php:103
+msgid "Last Optimization"
+msgstr "Последняя оптимизация"
+
+#: src/Admin/Views/Dashboard.php:111
+msgid "Optimization & Queue"
+msgstr "Оптимизация и очередь"
+
+#: src/Admin/Views/Dashboard.php:115
+msgid "Optimization Impact"
+msgstr "Эффект оптимизации"
+
+#: src/Admin/Views/Dashboard.php:117 src/Admin/Views/Reports.php:91
+msgid "Total Original Size"
+msgstr "Общий исходный размер"
+
+#: src/Admin/Views/Dashboard.php:118 src/Admin/Views/Reports.php:92
+msgid "Total WebP Size"
+msgstr "Общий размер WebP"
+
+#: src/Admin/Views/Dashboard.php:119 src/Admin/Views/Dashboard.php:271
+#: src/Admin/Views/Reports.php:94
+msgid "Total Saved Space"
+msgstr "Всего сэкономлено места"
+
+#: src/Admin/Views/Dashboard.php:120 src/Admin/Views/Reports.php:95
+msgid "Average Savings %"
+msgstr "Средняя экономия %"
+
+#: src/Admin/Views/Dashboard.php:125
+msgid "Queue Overview"
+msgstr "Обзор очереди"
+
+#: src/Admin/Views/Dashboard.php:127
+msgid "State"
+msgstr "Состояние"
+
+#: src/Admin/Views/Dashboard.php:129
+msgid "Completed"
+msgstr "Завершено"
+
+#: src/Admin/Views/Dashboard.php:133
+msgid "Queue completion"
+msgstr "Завершение очереди"
+
+#. translators: 1: percent complete, 2: completed count, 3: total count.
+#: src/Admin/Views/Dashboard.php:140
+#, php-format
+msgid "%1$d%% complete (%2$s of %3$s)"
+msgstr "%1$d%% завершено (%2$s из %3$s)"
+
+#: src/Admin/Views/Dashboard.php:148 src/Admin/Views/Dashboard.php:385
+msgid "No queue activity yet."
+msgstr "Пока нет активности в очереди."
+
+#: src/Admin/Views/Dashboard.php:157 src/Admin/Views/Formats.php:46
+msgid "Format Generation"
+msgstr "Создание форматов"
+
+#: src/Admin/Views/Dashboard.php:161 src/Admin/Views/Reports.php:120
+msgid "WebP Generated"
+msgstr "Создано WebP"
+
+#: src/Admin/Views/Dashboard.php:162 src/Admin/Views/Reports.php:121
+msgid "AVIF Generated"
+msgstr "Создано AVIF"
+
+#: src/Admin/Views/Dashboard.php:163
+msgid "AVIF Files Generated"
+msgstr "Создано файлов AVIF"
+
+#: src/Admin/Views/Dashboard.php:164
+msgid "Generated WebP Attachments"
+msgstr "Созданные вложения WebP"
+
+#: src/Admin/Views/Dashboard.php:165
+msgid "Generated AVIF Attachments"
+msgstr "Созданные вложения AVIF"
+
+#: src/Admin/Views/Dashboard.php:166
+msgid "Total AVIF Savings"
+msgstr "Общая экономия AVIF"
+
+#: src/Admin/Views/Dashboard.php:174
+msgid "Automation & Delivery"
+msgstr "Автоматизация и доставка"
+
+#: src/Admin/Views/Dashboard.php:178
+msgid "Auto Optimization"
+msgstr "Автооптимизация"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/SystemStatus.php:171 src/Media/LibraryIntegration.php:97
+msgid "Status"
+msgstr "Статус"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/Dashboard.php:228 src/Admin/Views/Formats.php:83
+#: src/Admin/Views/Formats.php:111 src/Admin/Views/SystemStatus.php:172
+#: src/Admin/Views/SystemStatus.php:197
+msgid "Enabled"
+msgstr "Включено"
+
+#: src/Admin/Views/Dashboard.php:181 src/Admin/Views/Dashboard.php:200
+#: src/Admin/Views/Dashboard.php:228 src/Admin/Views/Formats.php:83
+#: src/Admin/Views/Formats.php:111 src/Admin/Views/SystemStatus.php:172
+#: src/Admin/Views/SystemStatus.php:197
+msgid "Disabled"
+msgstr "Отключено"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Upload Mode"
+msgstr "Режим загрузки"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Immediate"
+msgstr "Немедленно"
+
+#: src/Admin/Views/Dashboard.php:182
+msgid "Queue"
+msgstr "Очередь"
+
+#: src/Admin/Views/Dashboard.php:183
+msgid "Processed Today"
+msgstr "Обработано сегодня"
+
+#: src/Admin/Views/Dashboard.php:184
+msgid "Last Auto Processed"
+msgstr "Последняя автообработка"
+
+#: src/Admin/Views/Dashboard.php:194
+msgid "Serving generated WebP/AVIF images with safe fallback to originals."
+msgstr ""
+"Показ созданных изображений WebP/AVIF с безопасным возвратом к оригиналам."
+
+#: src/Admin/Views/Dashboard.php:195
+msgid "Frontend delivery is currently disabled."
+msgstr "Доставка на сайте сейчас отключена."
+
+#: src/Admin/Views/Dashboard.php:202
+msgid "Estimated Optimized Images Available"
+msgstr "Доступно оптимизированных изображений (оценка)"
+
+#: src/Admin/Views/Dashboard.php:211
+msgid "Feature Status"
+msgstr "Состояние функций"
+
+#: src/Admin/Views/Dashboard.php:217 src/Admin/Views/SystemStatus.php:185
+msgid "Backups"
+msgstr "Резервные копии"
+
+#: src/Admin/Views/Dashboard.php:218 src/Admin/Views/LazyLoad.php:35
+#: src/Admin/Views/SystemStatus.php:186
+msgid "Lazy Loading"
+msgstr "Отложенная загрузка"
+
+#: src/Admin/Views/Dashboard.php:221 src/Admin/Views/SystemStatus.php:189
+msgid "GIF Exclusion"
+msgstr "Исключение GIF"
+
+#: src/Admin/Views/Dashboard.php:222 src/Admin/Views/SystemStatus.php:190
+msgid "SVG Exclusion"
+msgstr "Исключение SVG"
+
+#: src/Admin/Views/Dashboard.php:238 src/Admin/Views/Reports.php:129
+msgid "Recent Activity"
+msgstr "Недавняя активность"
+
+#: src/Admin/Views/Dashboard.php:242
+msgid "Activity Log"
+msgstr "Журнал активности"
+
+#: src/Admin/Views/Dashboard.php:243
+msgid "Last Optimized Images"
+msgstr "Последние оптимизированные изображения"
+
+#: src/Admin/Views/Dashboard.php:245
+msgid "Recent Queue Activity"
+msgstr "Недавняя активность очереди"
+
+#: src/Admin/Views/Dashboard.php:250
+msgid "System Health"
+msgstr "Работоспособность системы"
+
+#: src/Admin/Views/Dashboard.php:252
+msgid "GD Available"
+msgstr "GD доступен"
+
+#: src/Admin/Views/Dashboard.php:253
+msgid "Imagick Available"
+msgstr "Imagick доступен"
+
+#: src/Admin/Views/Dashboard.php:254 src/Admin/Views/SystemStatus.php:98
+msgid "WebP via Imagick"
+msgstr "WebP через Imagick"
+
+#: src/Admin/Views/Dashboard.php:255 src/Admin/Views/SystemStatus.php:102
+msgid "WebP via GD"
+msgstr "WebP через GD"
+
+#: src/Admin/Views/Dashboard.php:256
+msgid "WebP Generation Available"
+msgstr "Создание WebP доступно"
+
+#: src/Admin/Views/Dashboard.php:257
+msgid "AVIF Supported"
+msgstr "AVIF поддерживается"
+
+#: src/Admin/Views/Dashboard.php:258 src/Admin/Views/SystemStatus.php:137
+msgid "Uploads Writable"
+msgstr "Загрузки доступны для записи"
+
+#: src/Admin/Views/Dashboard.php:273
+msgid "Last Optimization Date"
+msgstr "Дата последней оптимизации"
+
+#: src/Admin/Views/Dashboard.php:276
+msgid "View Full Reports"
+msgstr "Смотреть полные отчеты"
+
+#: src/Admin/Views/Dashboard.php:284 src/Admin/Views/Formats.php:143
+msgid "Quick Actions"
+msgstr "Быстрые действия"
+
+#: src/Admin/Views/Dashboard.php:325
+msgid "Quote of the Day"
+msgstr "Цитата дня"
+
+#: src/Admin/Views/Dashboard.php:358 src/Admin/Views/Reports.php:208
+msgid "No optimized images yet. Run a bulk optimization to get started."
+msgstr ""
+"Пока нет оптимизированных изображений. Запустите массовую оптимизацию, чтобы "
+"начать."
+
+#: src/Admin/Views/Exclusions.php:35
+msgid "Exclusion Rules"
+msgstr "Правила исключения"
+
+#: src/Admin/Views/Exclusions.php:45
+msgid "Specific MIME Types"
+msgstr "Конкретные типы MIME"
+
+#: src/Admin/Views/Exclusions.php:49
+msgid "One MIME type per line, for example image/tiff."
+msgstr "Один тип MIME на строку, например, изображение/тифф."
+
+#: src/Admin/Views/Exclusions.php:53
+msgid "File Size Limits"
+msgstr "Ограничения размера файла"
+
+#: src/Admin/Views/Exclusions.php:55
+msgid "Minimum bytes"
+msgstr "Минимальные байты"
+
+#: src/Admin/Views/Exclusions.php:57
+msgid "Maximum bytes"
+msgstr "Максимальный байт"
+
+#: src/Admin/Views/Exclusions.php:59
+msgid "Use 0 for no limit."
+msgstr "Используйте 0 без ограничений."
+
+#: src/Admin/Views/Exclusions.php:64
+msgid "Filename Patterns"
+msgstr "Файловое имя Patterns"
+
+#: src/Admin/Views/Exclusions.php:68
+msgid "One plain-text pattern per line. Matching filenames are skipped."
+msgstr ""
+"Один шаблон с простым текстом на строку. Соответствующие имена файлов "
+"пропущены."
+
+#: src/Admin/Views/Exclusions.php:73
+msgid "Folder / Path Patterns"
+msgstr "Паттерны пути / Path Patterns"
+
+#: src/Admin/Views/Exclusions.php:77
+msgid "One plain-text pattern per line. Matching upload paths are skipped."
+msgstr ""
+"Один шаблон с простым текстом на строку. Соответствующие пути загрузки "
+"пропущены."
+
+#: src/Admin/Views/Exclusions.php:81 src/Admin/Views/Exclusions.php:85
+msgid "Exclude GIF Animations"
+msgstr "Исключить анимации GIF"
+
+#: src/Admin/Views/Exclusions.php:88
+msgid "When enabled, GIF images are ignored by eligibility detection."
+msgstr ""
+"Если включено, изображения GIF игнорируются при определении пригодности."
+
+#: src/Admin/Views/Exclusions.php:92 src/Admin/Views/Exclusions.php:96
+msgid "Exclude SVG Files"
+msgstr "Исключить файлы SVG"
+
+#: src/Admin/Views/Exclusions.php:99
+msgid "When enabled, SVG files are ignored by eligibility detection."
+msgstr "Если включено, файлы SVG игнорируются при определении пригодности."
+
+#: src/Admin/Views/Formats.php:47
+msgid ""
+"Monitor WebP and AVIF generation, check delivery readiness, and jump to the "
+"tools that control optimization behavior."
+msgstr ""
+"Мониторинг генерации WebP и AVIF, проверка готовности доставки и переход к "
+"инструментам, которые контролируют поведение оптимизации."
+
+#: src/Admin/Views/Formats.php:54
+msgid "WebP Status"
+msgstr "WebP статус"
+
+#: src/Admin/Views/Formats.php:55
+msgid ""
+"WebP is generated automatically by manual actions, bulk processing, and "
+"upload automation."
+msgstr ""
+"WebP генерируется автоматически с помощью ручных действий, объемной "
+"обработки и автоматизации загрузки."
+
+#: src/Admin/Views/Formats.php:58 src/Admin/Views/Formats.php:86
+msgid "Engine support"
+msgstr "Поддержка двигателя"
+
+#: src/Admin/Views/Formats.php:62
+msgid "Generated WebP files"
+msgstr "Файлы WebP"
+
+#: src/Admin/Views/Formats.php:66
+msgid "WebP Media Library items"
+msgstr "WebP Медиа Библиотека"
+
+#: src/Admin/Views/Formats.php:70
+msgid "WebP quality"
+msgstr "Качество WebP"
+
+#: src/Admin/Views/Formats.php:78
+msgid "AVIF Status"
+msgstr "AVIF статус"
+
+#: src/Admin/Views/Formats.php:79
+msgid ""
+"AVIF is optional and depends on server support. Enable it from Compression "
+"Settings."
+msgstr ""
+"AVIF опционален и зависит от поддержки сервера.Включить его из Настройки "
+"сжатия."
+
+#: src/Admin/Views/Formats.php:82
+msgid "Generation"
+msgstr "поколение"
+
+#: src/Admin/Views/Formats.php:90
+msgid "Generated AVIF files"
+msgstr "Файлы AVIF"
+
+#: src/Admin/Views/Formats.php:94
+msgid "AVIF Media Library items"
+msgstr "AVIF Медиа Библиотека"
+
+#: src/Admin/Views/Formats.php:107
+msgid ""
+"Frontend Delivery serves optimized formats when derivatives exist and the "
+"browser supports them."
+msgstr ""
+"Frontend Delivery обслуживает оптимизированные форматы, когда существуют "
+"производные, и браузер поддерживает их."
+
+#: src/Admin/Views/Formats.php:110
+msgid "Delivery"
+msgstr "Доставка"
+
+#: src/Admin/Views/Formats.php:114
+msgid "Preferred format"
+msgstr "Предпочтительный формат"
+
+#: src/Admin/Views/Formats.php:118
+msgid "Deliverable images"
+msgstr "Доставляемые изображения"
+
+#: src/Admin/Views/Formats.php:128
+msgid "Format Workflow"
+msgstr "Формат рабочего процесса"
+
+#: src/Admin/Views/Formats.php:129
+msgid "How a source image flows through Vacuum Image Optimizer."
+msgstr "Как исходное изображение течет через Vacuum Image Optimizer"
+
+#: src/Admin/Views/Formats.php:132
+msgid "Original image"
+msgstr "Оригинал изображения"
+
+#: src/Admin/Views/Formats.php:132 src/Media/LibraryIntegration.php:157
+msgid "Source"
+msgstr "Источник"
+
+#: src/Admin/Views/Formats.php:133
+msgid "Backup"
+msgstr "Резервная копия"
+
+#: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:136
+msgid "On"
+msgstr "На"
+
+#: src/Admin/Views/Formats.php:133 src/Admin/Views/Formats.php:135
+#: src/Admin/Views/Formats.php:136
+msgid "Off"
+msgstr "Оставить"
+
+#: src/Admin/Views/Formats.php:134 src/Admin/Views/Formats.php:135
+msgid "Ready"
+msgstr "Готовы"
+
+#: src/Admin/Views/Formats.php:134
+msgid "Unavailable"
+msgstr "Недоступный"
+
+#: src/Admin/Views/Formats.php:136
+msgid "Frontend delivery"
+msgstr "Frontend доставка"
+
+#: src/Admin/Views/Formats.php:164 src/Admin/Views/SystemStatus.php:248
+msgid "Available"
+msgstr "Доступно"
+
+#: src/Admin/Views/Formats.php:165 src/Admin/Views/SystemStatus.php:63
+#: src/Admin/Views/SystemStatus.php:248
+msgid "Not available"
+msgstr "Недоступно"
+
+#: src/Admin/Views/Formats.php:217
+msgid "Auto (AVIF, then WebP)"
+msgstr "Авто (AVIF, затем WebP)"
+
+#: src/Admin/Views/LazyLoad.php:44 src/Admin/Views/LazyLoad.php:48
+msgid "Enable Lazy Loading"
+msgstr "Включить отложенную загрузку"
+
+#: src/Admin/Views/LazyLoad.php:51
+msgid ""
+"Add native browser loading=\"lazy\" to frontend images. No JavaScript is "
+"used."
+msgstr ""
+"Добавляет встроенный атрибут браузера loading=\"lazy\" к изображениям на "
+"сайте. JavaScript не используется."
+
+#: src/Admin/Views/Reports.php:30
+msgid "Sorry, you are not allowed to view reports."
+msgstr "Извините, вам не разрешается просматривать отчеты."
+
+#: src/Admin/Views/Reports.php:48
+msgid "Optimization history, savings, and media insights."
+msgstr "Оптимизация истории, экономия и понимание средств массовой информации."
+
+#: src/Admin/Views/Reports.php:51
+msgid "Export CSV"
+msgstr "Экспорт CSV"
+
+#: src/Admin/Views/Reports.php:58
+msgid "Total Images"
+msgstr "Всего изображений"
+
+#: src/Admin/Views/Reports.php:66
+msgid "Generated WebP Files"
+msgstr "Файлы WebP"
+
+#: src/Admin/Views/Reports.php:70
+msgid "Generated AVIF Files"
+msgstr "Файлы AVIF"
+
+#: src/Admin/Views/Reports.php:74
+msgid "Queue Jobs Completed"
+msgstr "Очередь рабочих мест завершена"
+
+#: src/Admin/Views/Reports.php:78
+msgid "Queue Jobs Failed"
+msgstr "Очередь рабочих мест провалилась"
+
+#: src/Admin/Views/Reports.php:86
+msgid "Storage Savings"
+msgstr "Экономия на хранении"
+
+#: src/Admin/Views/Reports.php:93
+msgid "Total AVIF Size"
+msgstr "Размер AVIF"
+
+#: src/Admin/Views/Reports.php:100
+msgid "Automation"
+msgstr "автоматизация"
+
+#: src/Admin/Views/Reports.php:102
+msgid "Auto Optimized Uploads"
+msgstr "Авто оптимизированные загрузки"
+
+#: src/Admin/Views/Reports.php:103
+msgid "Queue Processed Uploads"
+msgstr "Queue Обработанные загрузки"
+
+#: src/Admin/Views/Reports.php:104
+msgid "Immediate Mode Uploads"
+msgstr "Немедленная загрузка режима"
+
+#: src/Admin/Views/Reports.php:105
+msgid "Last Automated Optimization"
+msgstr "Последняя автоматическая оптимизация"
+
+#: src/Admin/Views/Reports.php:114
+msgid "Format Distribution"
+msgstr "Формат распределения"
+
+#: src/Admin/Views/Reports.php:119
+msgid "Original Images"
+msgstr "Оригинальные изображения"
+
+#: src/Admin/Views/Reports.php:136 src/Admin/Views/Reports.php:159
+msgid "Image"
+msgstr "Изображение"
+
+#: src/Admin/Views/Reports.php:137 src/Media/LibraryIntegration.php:150
+msgid "Format"
+msgstr "Формат"
+
+#: src/Admin/Views/Reports.php:138
+msgid "Original Size"
+msgstr "Оригинальный размер"
+
+#: src/Admin/Views/Reports.php:139
+msgid "Optimized Size"
+msgstr "Оптимизированный размер"
+
+#: src/Admin/Views/Reports.php:140
+msgid "Savings"
+msgstr "Экономия"
+
+#: src/Admin/Views/Reports.php:141
+msgid "Date"
+msgstr "Дата"
+
+#: src/Admin/Views/Reports.php:152
+msgid "Top Savings"
+msgstr "Лучшие сбережения"
+
+#: src/Admin/Views/Reports.php:160 src/Media/LibraryIntegration.php:98
+msgid "Original"
+msgstr "Оригинал"
+
+#: src/Admin/Views/Reports.php:162
+msgid "Saved"
+msgstr "Спасенный"
+
+#: src/Admin/Views/Reports.php:163
+msgid "Percentage"
+msgstr "Доля"
+
+#: src/Admin/Views/SystemStatus.php:30
+msgid "WordPress Compatibility"
+msgstr "Совместимость WordPress"
+
+#: src/Admin/Views/SystemStatus.php:32
+msgid "Current WordPress"
+msgstr "Текущая версия WordPress"
+
+#: src/Admin/Views/SystemStatus.php:33
+msgid "Tested up to"
+msgstr "Проверено до"
+
+#: src/Admin/Views/SystemStatus.php:34 src/Admin/Views/SystemStatus.php:44
+msgid "PHP Version"
+msgstr "Версия PHP"
+
+#: src/Admin/Views/SystemStatus.php:35
+msgid "Filesystem Permissions"
+msgstr "Разрешения файловой системы"
+
+#: src/Admin/Views/SystemStatus.php:36
+msgid "Debug Mode"
+msgstr "Режим отладки"
+
+#: src/Admin/Views/SystemStatus.php:41
+msgid "Server Environment"
+msgstr "Серверное окружение"
+
+#: src/Admin/Views/SystemStatus.php:49
+msgid "WordPress Version"
+msgstr "Версия WordPress"
+
+#: src/Admin/Views/SystemStatus.php:54
+msgid "Memory Limit"
+msgstr "Ограничение памяти"
+
+#: src/Admin/Views/SystemStatus.php:58
+msgid "Max Execution Time"
+msgstr "Время казни Макса"
+
+#: src/Admin/Views/SystemStatus.php:62
+msgid "Disk Free Space"
+msgstr "Свободное пространство Disk"
+
+#: src/Admin/Views/SystemStatus.php:66
+msgid "Upload Max Filesize"
+msgstr "Макс. размер загружаемого файла"
+
+#: src/Admin/Views/SystemStatus.php:70
+msgid "Post Max Size"
+msgstr "Макс. размер POST"
+
+#: src/Admin/Views/SystemStatus.php:77
+msgid "Image Engines"
+msgstr "Графические движки"
+
+#: src/Admin/Views/SystemStatus.php:80
+msgid "GD Extension"
+msgstr "Расширение GD"
+
+#: src/Admin/Views/SystemStatus.php:85
+msgid "Imagick Extension"
+msgstr "Расширение Imagick"
+
+#: src/Admin/Views/SystemStatus.php:90
+msgid "WebP Read Support"
+msgstr "WebP Читать далее"
+
+#: src/Admin/Views/SystemStatus.php:94
+msgid "WebP Write Support"
+msgstr "WebP Написать отзыв"
+
+#: src/Admin/Views/SystemStatus.php:106
+msgid "AVIF via Imagick"
+msgstr "AVIF через Imagick"
+
+#: src/Admin/Views/SystemStatus.php:110
+msgid "AVIF via GD"
+msgstr "AVIF через GD"
+
+#: src/Admin/Views/SystemStatus.php:114
+msgid "AVIF Read Support"
+msgstr "AVIF Читать далее"
+
+#: src/Admin/Views/SystemStatus.php:118
+msgid "AVIF Write Support"
+msgstr "AVIF Написать отзыв"
+
+#: src/Admin/Views/SystemStatus.php:122
+msgid "AVIF Support"
+msgstr "Поддержка AVIF"
+
+#: src/Admin/Views/SystemStatus.php:130
+msgid "Production Readiness"
+msgstr "Готовность к эксплуатации"
+
+#: src/Admin/Views/SystemStatus.php:133
+msgid "Queue Table"
+msgstr "Таблица очереди"
+
+#: src/Admin/Views/SystemStatus.php:141
+msgid "Backups Writable"
+msgstr "Резервные копии доступны для записи"
+
+#: src/Admin/Views/SystemStatus.php:145
+msgid "WebP Available"
+msgstr "WebP доступен"
+
+#: src/Admin/Views/SystemStatus.php:149
+msgid "AVIF Available"
+msgstr "AVIF доступен"
+
+#: src/Admin/Views/SystemStatus.php:152
+msgid "WordPress Cron"
+msgstr "Планировщик заданий WordPress"
+
+#: src/Admin/Views/SystemStatus.php:153
+msgid "REST API"
+msgstr "REST API"
+
+#: src/Admin/Views/SystemStatus.php:154
+msgid "Admin AJAX"
+msgstr "Администратор AJAX"
+
+#: src/Admin/Views/SystemStatus.php:164
+msgid "Auto (AVIF → WebP → Original)"
+msgstr "Авто (AVIF → WebP → Оригинал)"
+
+#: src/Admin/Views/SystemStatus.php:182
+msgid "Configuration"
+msgstr "Конфигурация"
+
+#: src/Admin/Views/SystemStatus.php:204
+msgid "Localization Status"
+msgstr "Состояние локализации"
+
+#: src/Admin/Views/SystemStatus.php:208
+msgid "Override"
+msgstr "Переопределение"
+
+#: src/Admin/Views/SystemStatus.php:209
+msgid "WordPress"
+msgstr "WordPress"
+
+#: src/Admin/Views/SystemStatus.php:213
+msgid "Text Domain Loaded"
+msgstr "Текстовый домен загружен"
+
+#: src/Admin/Views/SystemStatus.php:217
+msgid "Current Locale"
+msgstr "Текущая локаль"
+
+#: src/Admin/Views/SystemStatus.php:221
+msgid "Language Source"
+msgstr "Источник языка"
+
+#: src/Admin/Views/SystemStatus.php:228
+msgid "Debug Info"
+msgstr "Отладочная информация"
+
+#: src/Admin/Views/SystemStatus.php:232
+msgid "Copy Diagnostics"
+msgstr "Копирование диагностики"
+
+#: src/Admin/Views/SystemStatus.php:262
+msgid "Supported"
+msgstr "Поддерживаемый"
+
+#: src/Admin/Views/SystemStatus.php:262
+msgid "Not supported"
+msgstr "Не поддерживается"
+
+#: src/Admin/Views/SystemStatus.php:271 src/Admin/Views/SystemStatus.php:279
+msgid "OK"
+msgstr "Хорошо."
+
+#: src/Admin/Views/SystemStatus.php:271
+msgid "Recommended upgrade"
+msgstr "Рекомендуемое обновление"
+
+#: src/Admin/Views/SystemStatus.php:279
+msgid "Warning"
+msgstr "Предупреждение"
+
+#: src/Backup/BackupManager.php:57
+msgid ""
+"Private backup storage is unavailable. Visit the plugin Backup & Restore tab "
+"once so WordPress can detect the web root, make the directory outside the "
+"web root writable by PHP, or define VACIMG_BACKUP_DIR as an absolute "
+"writable directory outside every web root. The original image was left "
+"unchanged."
+msgstr ""
+"Частное хранилище копий недоступно. Один раз откройте вкладку резервного "
+"копирования и восстановления, чтобы WordPress определил корень веб-сайта. "
+"Разрешите PHP запись вне него или задайте VACIMG_BACKUP_DIR как абсолютный "
+"доступный для записи путь вне всех веб-корней. Исходное изображение не "
+"изменено."
+
+#: src/Backup/BackupMigrator.php:76
+msgid ""
+"The private backup belongs to a different attachment. The original image was "
+"not changed."
+msgstr ""
+"Частная резервная копия принадлежит другому вложению. Исходное изображение "
+"не изменено."
+
+#: src/Backup/BackupMigrator.php:91
+msgid "The recorded backup path is unsafe. The original image was not changed."
+msgstr ""
+"Записанный путь резервной копии небезопасен. Исходное изображение не "
+"изменено."
+
+#: src/Backup/BackupMigrator.php:108
+msgid ""
+"The backup is not attached to a valid media item. The original image was not "
+"changed."
+msgstr ""
+"Копия не связана с действительным медиафайлом. Исходное изображение не "
+"изменено."
+
+#: src/Backup/BackupMigrator.php:122
+msgid ""
+"The legacy backup filename does not match this attachment. The backup was "
+"preserved."
+msgstr "Имя старой копии не соответствует этому вложению. Копия сохранена."
+
+#: src/Backup/BackupMigrator.php:146
+msgid ""
+"The legacy backup directory does not match this attachment. The backup was "
+"preserved."
+msgstr "Каталог старой копии не соответствует этому вложению. Копия сохранена."
+
+#: src/Backup/BackupMigrator.php:155
+msgid ""
+"The legacy backup could not be verified and was preserved. The original "
+"image was not changed."
+msgstr ""
+"Не удалось проверить старую копию. Она сохранена, исходное изображение не "
+"изменено."
+
+#: src/Backup/BackupMigrator.php:164
+msgid ""
+"The legacy backup checksum does not match its record. The backup was "
+"preserved and the original image was not changed."
+msgstr ""
+"Контрольная сумма старой копии не совпадает с записью. Копия сохранена, "
+"оригинал не изменён."
+
+#: src/Backup/BackupMigrator.php:174
+msgid ""
+"The legacy backup does not match the attachment image type. It was preserved "
+"and the original image was not changed."
+msgstr ""
+"Старая копия не соответствует типу изображения вложения. Она сохранена, "
+"оригинал не изменён."
+
+#: src/Backup/BackupMigrator.php:192
+msgid ""
+"A safe private backup destination could not be established. The legacy "
+"backup was preserved."
+msgstr ""
+"Не удалось создать безопасное частное место хранения. Старая копия сохранена."
+
+#: src/Backup/BackupMigrator.php:203 src/Backup/BackupMigrator.php:212
+msgid "The legacy backup could not be copied safely and was preserved."
+msgstr "Не удалось безопасно скопировать старую копию. Она сохранена."
+
+#: src/Backup/BackupMigrator.php:222
+msgid ""
+"The private backup copy failed verification. The legacy backup was preserved."
+msgstr "Частная копия не прошла проверку. Старая копия сохранена."
+
+#: src/Backup/BackupMigrator.php:231
+msgid ""
+"The private backup destination changed during migration. The legacy backup "
+"was preserved."
+msgstr ""
+"Частное место назначения изменилось при переносе. Старая копия сохранена."
+
+#: src/Backup/BackupMigrator.php:242
+msgid ""
+"The private backup destination failed verification. The legacy backup was "
+"preserved."
+msgstr "Частное место назначения не прошло проверку. Старая копия сохранена."
+
+#: src/Backup/BackupMigrator.php:256
+msgid ""
+"The private backup was verified but its registry update did not complete. "
+"Both copies were preserved for recovery."
+msgstr ""
+"Частная копия проверена, но обновление реестра не завершено. Обе копии "
+"сохранены для восстановления."
+
+#: src/Core/Installer.php:151
+msgid "Vacuum Image Optimizer requires PHP 8.1 or higher."
+msgstr "Для Vacuum Image Optimizer требуется PHP 8.1 или выше."
+
+#: src/Core/Installer.php:152
+msgid "Plugin Activation Error"
+msgstr "Ошибка активации плагина"
+
+#: src/Engine/AVIFGenerator.php:109 src/Engine/AVIFGenerator.php:220
+#: src/Media/AttachmentActions.php:157
+msgid "AVIF generation failed with the available image engines."
+msgstr "Не удалось создать AVIF с помощью доступных графических движков."
+
+#: src/Engine/AVIFGenerator.php:131 src/Engine/RestoreEngine.php:30
+#: src/Engine/RestoreEngine.php:54 src/Engine/WebPGenerator.php:120
+msgid "Invalid attachment ID."
+msgstr "Неверный идентификатор вложения."
+
+#: src/Engine/AVIFGenerator.php:136 src/Engine/RestoreEngine.php:59
+#: src/Engine/WebPGenerator.php:129
+msgid "Attachment could not be found."
+msgstr "Не удалось найти вложение."
+
+#: src/Engine/AVIFGenerator.php:145
+msgid "AVIF generation is not available on this server."
+msgstr "Создание AVIF недоступно на этом сервере."
+
+#: src/Engine/AVIFGenerator.php:150 src/Engine/WebPGenerator.php:139
+msgid "The original image path could not be resolved."
+msgstr "Не удалось определить путь к оригинальному изображению."
+
+#: src/Engine/AVIFGenerator.php:157 src/Engine/WebPGenerator.php:146
+msgid "The original image file is missing or unreadable."
+msgstr "Файл оригинального изображения отсутствует или нечитаем."
+
+#: src/Engine/AVIFGenerator.php:162 src/Engine/WebPGenerator.php:151
+msgid "The original image file size could not be read."
+msgstr "Не удалось прочитать размер файла оригинального изображения."
+
+#: src/Engine/AVIFGenerator.php:169
+msgid "The AVIF output path could not be created."
+msgstr "Не удалось создать путь вывода AVIF."
+
+#: src/Engine/AVIFGenerator.php:184
+msgid "Existing AVIF file found. Metadata was refreshed."
+msgstr "Найден существующий файл AVIF. Метаданные обновлены."
+
+#: src/Engine/AVIFGenerator.php:219
+msgid "No available image engine can generate AVIF on this server."
+msgstr ""
+"Ни один доступный графический движок не может создать AVIF на этом сервере."
+
+#: src/Engine/AVIFGenerator.php:228
+msgid "The generated AVIF file size could not be read."
+msgstr "Не удалось прочитать размер созданного файла AVIF."
+
+#: src/Engine/AVIFGenerator.php:234
+msgid "The AVIF encoder is not available or returned an invalid file."
+msgstr "Кодер AVIF недоступен или возвращен недействительный файл."
+
+#: src/Engine/AVIFGenerator.php:237 src/Media/AttachmentActions.php:309
+msgid "AVIF image generated successfully."
+msgstr "Изображение AVIF успешно создано."
+
+#: src/Engine/RestoreEngine.php:34 src/Engine/RestoreEngine.php:152
+#: src/Media/AttachmentActions.php:154
+msgid "The original image could not be restored safely from backup."
+msgstr ""
+"Не удалось безопасно восстановить исходное изображение из резервной копии."
+
+#: src/Engine/RestoreEngine.php:72
+msgid ""
+"The original backup file is missing, unreadable, or outside the backup "
+"directory."
+msgstr ""
+"Оригинальный файл резервного копирования отсутствует, нечитаем или находится "
+"вне каталога резервного копирования."
+
+#: src/Engine/RestoreEngine.php:79
+msgid "The attachment original path could not be resolved."
+msgstr "Не удалось определить исходный путь вложения."
+
+#: src/Engine/RestoreEngine.php:88
+msgid ""
+"The backup or attachment path failed image and uploads-directory validation."
+msgstr ""
+"Путь резервной копии или вложения не прошёл проверку файла изображения и "
+"каталога загрузок."
+
+#: src/Engine/RestoreEngine.php:93
+msgid "The original image directory could not be created."
+msgstr "Не удалось создать каталог оригинального изображения."
+
+#: src/Engine/RestoreEngine.php:99
+msgid ""
+"The backup checksum does not match its record. The original image was left "
+"unchanged."
+msgstr ""
+"Контрольная сумма не совпадает с записью. Исходное изображение не изменено."
+
+#: src/Engine/RestoreEngine.php:106
+msgid ""
+"Private backup storage and the original must be on the same filesystem mount "
+"for a safe restore. Ask your host to configure private storage on that mount."
+msgstr ""
+"Для безопасного восстановления частное хранилище резервных копий и исходный "
+"файл должны находиться в одной точке монтирования файловой системы. "
+"Попросите хостинг настроить частное хранилище в этой точке монтирования."
+
+#: src/Engine/RestoreEngine.php:116
+msgid ""
+"Private backup storage and the original must share a filesystem mount for a "
+"safe restore. Ask your host to configure private storage on the same mount."
+msgstr ""
+"Для безопасного восстановления частное хранилище резервных копий и исходный "
+"файл должны находиться в одной и той же точке монтирования файловой системы. "
+"Попросите хостинг настроить частное хранилище в этой же точке монтирования."
+
+#: src/Engine/RestoreEngine.php:123
+msgid "The original image could not be staged from backup."
+msgstr ""
+"Не удалось подготовить исходное изображение из резервной копии для "
+"восстановления."
+
+#: src/Engine/RestoreEngine.php:131
+msgid ""
+"The staged backup failed verification. The original image was left unchanged."
+msgstr ""
+"Подготовленная копия не прошла проверку. Исходное изображение не изменено."
+
+#: src/Engine/RestoreEngine.php:137
+msgid ""
+"The original image directory changed during restore. The original image was "
+"left unchanged."
+msgstr ""
+"Оригинальный каталог изображений изменился при восстановлении.Оригинальный "
+"образ остался без изменений."
+
+#: src/Engine/RestoreEngine.php:144
+msgid ""
+"The filesystem mount changed during restore. The original image was left "
+"unchanged."
+msgstr ""
+"Точка монтирования файловой системы изменилась во время восстановления. "
+"Исходное изображение не изменено."
+
+#: src/Engine/RestoreEngine.php:159
+msgid ""
+"The original image was restored, but pending optimization could not be "
+"cancelled. Keep the backup and retry after database access is restored."
+msgstr ""
+"Исходное изображение восстановлено, но ожидающую оптимизацию не удалось "
+"отменить. Сохраните резервную копию и повторите попытку после восстановления "
+"доступа к базе данных."
+
+#: src/Engine/RestoreEngine.php:168
+msgid ""
+"The original image was restored, but generated derivatives could not be "
+"removed safely. Keep the backup and retry after resolving the derivative "
+"file obstruction."
+msgstr ""
+"Исходное изображение восстановлено, но созданные производные файлы не "
+"удалось безопасно удалить. Сохраните резервную копию и повторите попытку "
+"после устранения препятствия, мешающего удалению производных файлов."
+
+#: src/Engine/RestoreEngine.php:171
+msgid ""
+"The original image was restored, but optimization metadata could not be "
+"reset safely. Keep the backup and retry the restore after database access is "
+"restored."
+msgstr ""
+"Исходное изображение восстановлено, но метаданные оптимизации не удалось "
+"безопасно сбросить. Сохраните резервную копию и повторите восстановление "
+"после восстановления доступа к базе данных."
+
+#: src/Engine/RestoreEngine.php:174 src/Media/AttachmentActions.php:312
+msgid "Original image restored successfully."
+msgstr "Оригинальное изображение успешно восстановлено."
+
+#: src/Engine/WebPGenerator.php:105 src/Media/AttachmentActions.php:160
+#: src/Queue/QueueProcessor.php:129
+msgid "WebP generation failed."
+msgstr "Не удалось создать WebP."
+
+#: src/Engine/WebPGenerator.php:124
+msgid "WebP generation is disabled in settings."
+msgstr "Генерация WebP отключена в настройках."
+
+#: src/Engine/WebPGenerator.php:163
+msgid "The WebP output path could not be created."
+msgstr "Не удалось создать путь вывода WebP."
+
+#: src/Engine/WebPGenerator.php:188
+msgid "Existing WebP file found. Metadata was refreshed."
+msgstr "Найден существующий файл WebP. Метаданные обновлены."
+
+#: src/Engine/WebPGenerator.php:198
+msgid "The WebP output path is occupied by a directory."
+msgstr "Выходной путь WebP занят каталогом."
+
+#: src/Engine/WebPGenerator.php:203
+msgid "The incomplete WebP output could not be removed safely."
+msgstr "Не удалось безопасно удалить неполный файл WebP."
+
+#: src/Engine/WebPGenerator.php:235
+msgid "No available image engine can generate WebP on this server."
+msgstr ""
+"Ни один доступный графический движок не может создать WebP на этом сервере."
+
+#: src/Engine/WebPGenerator.php:236
+msgid "WebP generation failed with the available image engines."
+msgstr "Не удалось создать WebP с помощью доступных графических движков."
+
+#: src/Engine/WebPGenerator.php:243
+msgid "The generated WebP file size could not be read."
+msgstr "Не удалось прочитать размер созданного файла WebP."
+
+#: src/Engine/WebPGenerator.php:246 src/Media/AttachmentActions.php:307
+msgid "WebP image generated successfully."
+msgstr "Изображение WebP успешно создано."
+
+#: src/Engine/WebPGenerator.php:386
+msgid "A temporary WebP optimization path could not be created."
+msgstr "Временный путь оптимизации WebP создать не удалось."
+
+#: src/Engine/WebPGenerator.php:418
+msgid ""
+"No available image engine can optimize WebP source files on this server."
+msgstr ""
+"Ни один доступный движок изображения не может оптимизировать исходные файлы "
+"WebP на этом сервере."
+
+#: src/Engine/WebPGenerator.php:419
+msgid "WebP source optimization failed with the available image engines."
+msgstr ""
+"Оптимизация источника WebP не удалась с доступными графическими движками."
+
+#: src/Engine/WebPGenerator.php:427
+msgid "The optimized WebP file size could not be read."
+msgstr "Оптимизированный размер файла WebP не может быть прочитан."
+
+#: src/Engine/WebPGenerator.php:435
+msgid ""
+"WebP source already appears optimized; the original file was left unchanged."
+msgstr ""
+"Источник WebP уже выглядит оптимизированным; исходный файл остался без "
+"изменений."
+
+#: src/Engine/WebPGenerator.php:443
+msgid "The optimized WebP file failed MIME validation."
+msgstr "Оптимизированный файл WebP не прошел проверку MIME."
+
+#: src/Engine/WebPGenerator.php:449
+msgid "The optimized WebP file could not replace the source image safely."
+msgstr ""
+"Оптимизированный файл WebP не смог безопасно заменить исходное изображение."
+
+#: src/Engine/WebPGenerator.php:453
+msgid "WebP source image optimized successfully."
+msgstr "Источник изображения WebP успешно оптимизирован."
+
+#: src/Frontend/ModernFormatMigration.php:117
+msgid "The attachment is outside the local uploads directory."
+msgstr "Вложение находится за пределами локального каталога загрузок."
+
+#: src/Media/AttachmentActions.php:113 src/Media/AttachmentActions.php:124
+msgid "Sorry, you are not allowed to manage this attachment."
+msgstr "Извините, у вас нет прав для управления этим вложением."
+
+#: src/Media/AttachmentActions.php:137
+msgid ""
+"Backups are disabled, so no backup is available to restore this image. "
+"Enable backups before optimizing to allow restores."
+msgstr ""
+"Резервные копии отключены, поэтому нет копии для восстановления этого "
+"изображения. Включите резервные копии перед оптимизацией, чтобы разрешить "
+"восстановление."
+
+#: src/Media/AttachmentActions.php:182
+msgid "Existing WebP file could not be deleted before regeneration."
+msgstr "Не удалось удалить существующий файл WebP перед пересозданием."
+
+#: src/Media/AttachmentActions.php:241 src/Media/LibraryIntegration.php:341
+msgid "Optimize"
+msgstr "Оптимизировать"
+
+#: src/Media/AttachmentActions.php:244
+msgid "Regenerate"
+msgstr "восстанавливать"
+
+#: src/Media/AttachmentActions.php:245 src/Media/LibraryIntegration.php:351
+msgid "Restore"
+msgstr "Восстановить"
+
+#: src/Media/AttachmentActions.php:308
+msgid "WebP generation could not be completed."
+msgstr "Не удалось завершить создание WebP."
+
+#: src/Media/AttachmentActions.php:310
+msgid "AVIF generation could not be completed."
+msgstr "Не удалось завершить создание AVIF."
+
+#: src/Media/AttachmentActions.php:311
+msgid "WebP regeneration could not be completed."
+msgstr "Не удалось завершить пересоздание WebP."
+
+#: src/Media/AttachmentActions.php:313
+msgid "Original image restore could not be completed."
+msgstr "Не удалось завершить восстановление оригинального изображения."
+
+#: src/Media/AttachmentActions.php:314
+msgid "The requested attachment action is invalid."
+msgstr "Запрошенное действие с вложением недопустимо."
+
+#: src/Media/AttachmentActions.php:315
+msgid ""
+"Vacuum Image Optimizer actions are available for image attachments only."
+msgstr ""
+"Действия Vacuum Image Optimizer доступны только для вложений-изображений."
+
+#. translators: 1: original media title, 2: derivative format label (WebP/AVIF).
+#: src/Media/DerivativeLibrary.php:123
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: src/Media/LibraryIntegration.php:53
+msgid "Vacuum"
+msgstr "Vacuum"
+
+#: src/Media/LibraryIntegration.php:101
+msgid "Saved %"
+msgstr "Экономия %"
+
+#: src/Media/LibraryIntegration.php:102
+msgid "Saved KB"
+msgstr "Экономия КБ"
+
+#: src/Media/LibraryIntegration.php:145
+msgid "Generated by"
+msgstr "Создано"
+
+#: src/Media/LibraryIntegration.php:184
+msgid "Not optimized"
+msgstr "Не оптимизировано"
+
+#: src/Media/LibraryIntegration.php:195
+msgid "Optimized automatically"
+msgstr "Оптимизация автоматически"
+
+#: src/Media/LibraryIntegration.php:207
+msgid "Skipped by exclusion"
+msgstr "Пропущенное исключение"
+
+#: src/Media/LibraryIntegration.php:208
+msgid "Excluded"
+msgstr "Исключено"
+
+#: src/Media/LibraryIntegration.php:223
+msgid "Failed, retry available"
+msgstr "Ошибка; повторная попытка доступна."
+
+#: src/Media/LibraryIntegration.php:231
+msgid "Pending automatic optimization"
+msgstr "Ожидание автоматической оптимизации"
+
+#: src/Media/LibraryIntegration.php:342
+msgid "Generate WebP"
+msgstr "Создавать WebP"
+
+#. translators: %d: number of queued images.
+#: src/Queue/AjaxController.php:71
+#, php-format
+msgid "%d image added to queue."
+msgid_plural "%d images added to queue."
+msgstr[0] "В очередь добавлено %d изображение."
+msgstr[1] "В очередь добавлено %d изображения."
+msgstr[2] "В очередь добавлено %d изображений."
+
+#. translators: %d: maximum number of retry attempts.
+#: src/Queue/AjaxController.php:164
+#, php-format
+msgid "This job reached the maximum of %d attempts and will stay failed."
+msgstr "Эта работа достигла максимума попыток %d и останется неудачной."
+
+#: src/Queue/AjaxController.php:167
+msgid "The failed queue job could not be retried."
+msgstr "Не удалось повторить неудавшуюся задачу очереди."
+
+#. translators: %d is the number of failed queue jobs requeued.
+#: src/Queue/AjaxController.php:187
+#, php-format
+msgid "%d failed queue job requeued."
+msgid_plural "%d failed queue jobs requeued."
+msgstr[0] "%d неудачную задачу повторно добавили в очередь."
+msgstr[1] "%d неудачные задачи повторно добавили в очередь."
+msgstr[2] "%d неудачных задач повторно добавили в очередь."
+
+#. translators: %d is the number of terminal queue failures cleared.
+#: src/Queue/AjaxController.php:202
+#, php-format
+msgid "%d failed queue job cleared."
+msgid_plural "%d failed queue jobs cleared."
+msgstr[0] "%d неудачную задачу удалили из очереди."
+msgstr[1] "%d неудачные задачи удалили из очереди."
+msgstr[2] "%d неудачных задач удалили из очереди."
+
+#. translators: %d is the number of pending queue jobs cancelled.
+#: src/Queue/AjaxController.php:217
+#, php-format
+msgid "%d pending queue job cancelled."
+msgid_plural "%d pending queue jobs cancelled."
+msgstr[0] "%d ожидающую задачу отменили."
+msgstr[1] "%d ожидающие задачи отменили."
+msgstr[2] "%d ожидающих задач отменили."
+
+#: src/Queue/AjaxController.php:242
+msgid "You are not allowed to manage the optimization queue."
+msgstr "У вас нет прав для управления очередью оптимизации."
+
+#: src/Queue/QueueProcessor.php:121
+msgid ""
+"Optimization finished, but the queue could not save its completion state."
+msgstr ""
+"Оптимизация завершилась, но очередь не смогла сохранить состояние завершения."
+
+#: src/Settings/CompressionSettings.php:504
+msgid "WordPress Default"
+msgstr "По умолчанию (WordPress)"
+
+#: src/Settings/CompressionSettings.php:584
+msgid "Lossless"
+msgstr "Без потерь"
+
+#: src/Settings/CompressionSettings.php:585
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+#: src/Settings/CompressionSettings.php:586
+msgid "Aggressive"
+msgstr "Агрессивный"
+
+#: src/Settings/CompressionSettings.php:587
+msgid "Ultra"
+msgstr "Ультра"
+
+#: src/Upload/UploadAutomation.php:326 src/Upload/UploadAutomation.php:354
+msgid "Automatic WebP generation failed."
+msgstr "Не удалось выполнить автоматическое создание WebP."
+
+#: src/Utils/ImageFormat.php:371
+msgid "SVG files are skipped for safety."
+msgstr "Файлы SVG пропускаются для безопасности."
+
+#: src/Utils/ImageFormat.php:377
+msgid "Animated GIF files are skipped."
+msgstr "Анимированные файлы GIF пропускаются."
+
+#: src/Utils/ImageFormat.php:380
+msgid "Malformed or truncated GIF files are skipped for safety."
+msgstr "Неправильные или усеченные файлы GIF пропускаются для безопасности."
+
+#: src/Utils/ImageFormat.php:381
+msgid "GIF files are skipped unless safe support is available."
+msgstr "Файлы GIF пропускаются без безопасной поддержки."
+
+#: src/Utils/ImageFormat.php:385
+msgid "This MIME type is excluded by settings."
+msgstr "Этот тип MIME исключается настройками."
+
+#: src/Utils/ImageFormat.php:389
+msgid "This image format is not supported."
+msgstr "Этот формат изображения не поддерживается."
+
+#: src/Utils/ImageFormat.php:393
+msgid "The source file is missing or unreadable."
+msgstr "Исходный файл отсутствует или нечитаем."
+
+#: src/Utils/ImageFormat.php:399
+msgid "Animated WebP files are skipped."
+msgstr "Анимированные файлы WebP пропускаются."
+
+#: src/Utils/ImageFormat.php:402
+msgid "Malformed or truncated WebP files are skipped for safety."
+msgstr "Неправильные или усеченные файлы WebP пропускаются для безопасности."
+
+#: src/Utils/ImageFormat.php:407
+msgid "This file is outside the configured size limits."
+msgstr "Этот файл выходит за пределы настроенного размера."
+
+#: src/Utils/ImageFormat.php:411
+msgid "This file matches an exclusion pattern."
+msgstr "Этот файл соответствует шаблону исключения."
+
+#: src/Utils/ImageFormat.php:414
+msgid "This image is pending optimization."
+msgstr "Это изображение находится на стадии оптимизации."
+
+#: src/Utils/UploadQuota.php:103
+msgid ""
+"The current site does not have enough WordPress network upload quota for "
+"this image file. The original was preserved."
+msgstr ""
+"На текущем сайте недостаточно сетевой квоты WordPress на загрузку этого "
+"файла изображения. Оригинал сохранён."
+
+#~ msgid "Scan Library"
+#~ msgstr "Сканировать библиотеку"
+
+#~ msgid "WebP & AVIF Settings"
+#~ msgstr "Настройки WebP и AVIF"
+
+#~ msgid "Configure next-generation image format generation."
+#~ msgstr "Настройте создание изображений в форматах нового поколения."
+
+#~ msgid "Fallback Chain"
+#~ msgstr "Цепочка возврата"
+
+#~ msgid "Browsers will use the first supported format."
+#~ msgstr "Браузеры будут использовать первый поддерживаемый формат."
+
+#~ msgid ""
+#~ "Optimization history and statistics will appear here once you start "
+#~ "optimizing images."
+#~ msgstr ""
+#~ "История оптимизации и статистика появятся здесь, как только вы начнёте "
+#~ "оптимизировать изображения."
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "Копировать в буфер обмена"
+
+#~ msgid "This attachment format is not supported for WebP generation."
+#~ msgstr "Этот формат вложения не поддерживается для создания WebP."
+
+#~ msgid "The original image backup could not be created."
+#~ msgstr "Не удалось создать резервную копию оригинального изображения."
+
+#~ msgid "The original WebP backup could not be created."
+#~ msgstr "Не удалось создать резервную копию исходного WebP."

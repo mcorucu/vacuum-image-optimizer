@@ -133,6 +133,13 @@ class Plugin {
 	private ?BackupCleanup $backup_cleanup = null;
 
 	/**
+	 * Whether a plugin-specific MO object is currently installed.
+	 *
+	 * @var bool
+	 */
+	private bool $interface_textdomain_overridden = false;
+
+	/**
 	 * Create the plugin instance.
 	 */
 	private function __construct() {
@@ -187,8 +194,118 @@ class Plugin {
 	 * @return void
 	 */
 	private function load_textdomain(): void {
-		// WordPress loads plugin translations on demand; this keeps the interface-language override available before that happens.
-		add_filter( 'plugin_locale', [ $this, 'filter_plugin_locale' ], 10, 2 );
+		// Keep the plugin locale available for WordPress versions that use plugin_locale.
+		add_filter( 'plugin_locale', array( $this, 'filter_plugin_locale' ), 10, 2 );
+
+		// Let modern WordPress use just-in-time loading; register the bundled path on older core.
+		add_action( 'init', array( $this, 'load_interface_textdomain' ), 0 );
+		add_action( 'change_locale', array( $this, 'load_interface_textdomain' ), 20, 0 );
+	}
+
+	/**
+	 * Load the bundled catalog for an explicit plugin interface language.
+	 *
+	 * @return void
+	 */
+	public function load_interface_textdomain(): void {
+		$domain         = 'vacuum-image-optimizer';
+		$core_locale    = determine_locale();
+		$plugin_locale  = apply_filters( 'plugin_locale', $core_locale, $domain );
+		$is_modern_core = version_compare( $GLOBALS['wp_version'], '6.7', '>=' );
+
+		// Before WordPress 6.7, loading a domain twice leaves the first MO active.
+		// Unload it so a changed plugin language or locale switch can load the selection.
+		if ( ! $is_modern_core ) {
+			unload_textdomain( $domain, true );
+			load_plugin_textdomain(
+				$domain,
+				false,
+				dirname( VACIMG_PLUGIN_BASENAME ) . '/languages/'
+			);
+		}
+
+		if ( $plugin_locale === $core_locale ) {
+			if ( $is_modern_core && $this->interface_textdomain_overridden ) {
+				unload_textdomain( $domain, true );
+				$this->interface_textdomain_overridden = false;
+			}
+			return;
+		}
+
+		if ( ! $is_modern_core && 'en_US' === $plugin_locale ) {
+			// Keep WordPress from just-in-time loading the translated site locale.
+			$this->set_interface_catalog( $domain, new \MO() );
+			return;
+		}
+
+		if ( ! $is_modern_core ) {
+			return;
+		}
+
+		// Core 6.7+ selects translations with one request-wide locale, so use a MO object for a plugin-only override.
+		unload_textdomain( $domain, true );
+		if ( 'en_US' === $plugin_locale ) {
+			$this->set_interface_catalog( $domain, new \MO() );
+			$this->interface_textdomain_overridden = true;
+			return;
+		}
+
+		$mofile = trailingslashit( plugin_dir_path( VACIMG_PLUGIN_FILE ) . 'languages' ) . $domain . '-' . $plugin_locale . '.mo';
+		if ( ! is_readable( $mofile ) ) {
+			$this->set_interface_catalog( $domain, new \MO() );
+			$this->interface_textdomain_overridden = true;
+			return;
+		}
+
+		add_filter( 'override_load_textdomain', array( $this, 'load_selected_catalog' ), 10, 4 );
+		$loaded = load_textdomain( $domain, $mofile, $plugin_locale );
+		remove_filter( 'override_load_textdomain', array( $this, 'load_selected_catalog' ), 10 );
+
+		$this->interface_textdomain_overridden = $loaded
+			&& isset( $GLOBALS['l10n'][ $domain ] )
+			&& $GLOBALS['l10n'][ $domain ] instanceof \MO;
+	}
+
+	/**
+	 * Load this plugin's selected MO file without changing Core's global locale.
+	 *
+	 * @param bool        $override Whether another loader already short-circuited loading.
+	 * @param string      $domain Text domain.
+	 * @param string      $mofile MO file path.
+	 * @param string|null $locale Locale passed to load_textdomain().
+	 * @return bool
+	 */
+	public function load_selected_catalog( $override, $domain, $mofile, $locale ) {
+		if ( $override || 'vacuum-image-optimizer' !== $domain ) {
+			return $override;
+		}
+
+		$selected_locale = CompressionSettings::get_interface_language();
+		$expected_mofile = trailingslashit( plugin_dir_path( VACIMG_PLUGIN_FILE ) . 'languages' ) . $domain . '-' . $selected_locale . '.mo';
+		if ( $locale !== $selected_locale || wp_normalize_path( $expected_mofile ) !== wp_normalize_path( $mofile ) ) {
+			return $override;
+		}
+
+		$translations = new \MO();
+		if ( ! $translations->import_from_file( $mofile ) ) {
+			return $override;
+		}
+
+		$this->set_interface_catalog( $domain, $translations );
+		return true;
+	}
+
+	/**
+	 * Set this plugin's WordPress text domain translation object.
+	 *
+	 * @param string $domain Text domain.
+	 * @param \MO    $translations Loaded translation object.
+	 * @return void
+	 */
+	private function set_interface_catalog( string $domain, \MO $translations ): void {
+		// Core exposes its domain map through $l10n and has no public domain-scoped setter.
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Replace only this plugin's catalog object.
+		$GLOBALS['l10n'][ $domain ] = $translations;
 	}
 
 	/**
