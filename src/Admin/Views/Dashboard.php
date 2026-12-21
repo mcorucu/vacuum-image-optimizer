@@ -33,6 +33,7 @@ class Dashboard {
 		$impact        = $stats->get_optimization_impact();
 		$auto_status   = $stats->get_auto_optimization_status();
 		$auto_mode     = $stats->get_auto_optimization_mode();
+		$space_saved   = $stats->get_space_saved();
 		$delivery_on   = CompressionSettings::is_frontend_delivery_enabled();
 		$preferred     = CompressionSettings::get_preferred_format();
 		$format_labels = [
@@ -95,7 +96,7 @@ class Dashboard {
 						<span class="vacimg-stat-label"><?php esc_html_e( 'Skipped Images', 'vacuum-image-optimizer' ); ?></span>
 					</div>
 					<div class="vacimg-stat-card vacimg-kpi-card">
-						<span class="vacimg-stat-number"><?php echo esc_html( size_format( $stats->get_space_saved(), 2 ) ); ?></span>
+						<span class="vacimg-stat-number"><?php echo esc_html( size_format( $space_saved, 2 ) ); ?></span>
 						<span class="vacimg-stat-label"><?php esc_html_e( 'Space Saved', 'vacuum-image-optimizer' ); ?></span>
 					</div>
 					<div class="vacimg-stat-card vacimg-kpi-card">
@@ -268,7 +269,7 @@ class Dashboard {
 				</div>
 				<div class="vacimg-card">
 					<ul class="vacimg-status-list">
-						<li><span class="vacimg-status-label"><?php esc_html_e( 'Total Saved Space', 'vacuum-image-optimizer' ); ?></span><span class="vacimg-status-value"><?php echo esc_html( size_format( $stats->get_space_saved(), 2 ) ); ?></span></li>
+						<li><span class="vacimg-status-label"><?php esc_html_e( 'Total Saved Space', 'vacuum-image-optimizer' ); ?></span><span class="vacimg-status-value"><?php echo esc_html( size_format( $space_saved, 2 ) ); ?></span></li>
 						<li><span class="vacimg-status-label"><?php esc_html_e( 'Optimized Images', 'vacuum-image-optimizer' ); ?></span><span class="vacimg-status-value"><?php echo esc_html( number_format_i18n( $stats->get_optimized_images() ) ); ?></span></li>
 						<li><span class="vacimg-status-label"><?php esc_html_e( 'Last Optimization Date', 'vacuum-image-optimizer' ); ?></span><span class="vacimg-status-value"><?php echo esc_html( $stats->get_last_optimization_date() ?: '—' ); ?></span></li>
 					</ul>
