@@ -135,7 +135,9 @@ class Router {
 				<a
 					href="<?php echo esc_url( self::get_tab_url( $slug ) ); ?>"
 					class="vacimg-tab<?php echo ( $slug === $active_tab ) ? ' is-active' : ''; ?>"
-					<?php if ( $slug === $active_tab ) : ?>aria-current="page"<?php endif; ?>
+					<?php if ( $slug === $active_tab ) : ?>
+						aria-current="page"
+					<?php endif; ?>
 				>
 					<?php echo esc_html( self::get_tab_label( $slug ) ); ?>
 				</a>
