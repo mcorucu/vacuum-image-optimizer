@@ -104,37 +104,35 @@ try {
 		vio_noenc_assert( hash_file( 'sha256', $source_path ) === $source_hash, 'Original JPEG bytes changed.' );
 	} );
 
-	vio_noenc_test( 'WebP source remains unchanged without encoders and receives no backup', static function () {
-		$uploads    = wp_upload_dir();
-		$source_path = trailingslashit( $uploads['path'] ) . 'vio-no-encoder-source-' . wp_generate_password( 8, false, false ) . '.webp';
-		$fixture     = __DIR__ . '/fixtures/static-source.webp';
-		vio_noenc_assert( is_readable( $fixture ) && copy( $fixture, $source_path ), 'Could not stage the no-encoder WebP fixture.' );
+	vio_noenc_test(
+		'WebP source remains unchanged without encoders and receives no backup',
+		static function () {
+			$uploads     = wp_upload_dir();
+			$source_path = trailingslashit( $uploads['path'] ) . 'vio-no-encoder-source-' . wp_generate_password( 8, false, false ) . '.webp';
+			$fixture     = __DIR__ . '/fixtures/static-source.webp';
+			vio_noenc_assert( is_readable( $fixture ) && copy( $fixture, $source_path ), 'Could not stage the no-encoder WebP fixture.' );
 
-		$attachment_id = wp_insert_attachment(
-			[
+			$attachment    = array(
 				'post_mime_type' => 'image/webp',
 				'post_title'     => 'VIO no-encoder WebP QA fixture',
 				'post_status'    => 'inherit',
-			],
-			$source_path,
-			0,
-			true
-		);
-		vio_noenc_assert( ! is_wp_error( $attachment_id ), 'Could not insert the no-encoder WebP fixture.' );
-		$attachment_id = (int) $attachment_id;
-		$source_hash   = hash_file( 'sha256', $source_path );
+			);
+			$attachment_id = wp_insert_attachment( $attachment, $source_path, 0, true );
+			vio_noenc_assert( ! is_wp_error( $attachment_id ), 'Could not insert the no-encoder WebP fixture.' );
+			$attachment_id = (int) $attachment_id;
+			$source_hash   = hash_file( 'sha256', $source_path );
 
-		try {
-			$result = ( new WebPGenerator() )->generate( $attachment_id );
-			vio_noenc_assert( empty( $result['success'] ), 'WebP source optimization reported success without an encoder.' );
-			vio_noenc_assert( '' === (string) get_post_meta( $attachment_id, '_vacimg_backup_path', true ), 'A WebP source backup was recorded without an available encoder.' );
-			vio_noenc_assert( hash_equals( $source_hash, hash_file( 'sha256', $source_path ) ), 'WebP source bytes changed without an encoder.' );
-			vio_noenc_assert( ! file_exists( $source_path . '.vacimg-tmp.webp' ), 'A WebP temporary output remained without an encoder.' );
-		} finally {
-			wp_delete_attachment( $attachment_id, true );
+			try {
+				$result = ( new WebPGenerator() )->generate( $attachment_id );
+				vio_noenc_assert( empty( $result['success'] ), 'WebP source optimization reported success without an encoder.' );
+				vio_noenc_assert( '' === (string) get_post_meta( $attachment_id, '_vacimg_backup_path', true ), 'A WebP source backup was recorded without an available encoder.' );
+				vio_noenc_assert( hash_equals( $source_hash, hash_file( 'sha256', $source_path ) ), 'WebP source bytes changed without an encoder.' );
+				vio_noenc_assert( ! file_exists( $source_path . '.vacimg-tmp.webp' ), 'A WebP temporary output remained without an encoder.' );
+			} finally {
+				wp_delete_attachment( $attachment_id, true );
+			}
 		}
-	} );
-
+	);
 	vio_noenc_test( 'responsive generation skips unavailable editors without marking failures', static function () use ( $attachment_id, $source_path ) {
 		$counts = ( new ResponsiveDerivativeGenerator() )->generate( $attachment_id, (array) wp_get_attachment_metadata( $attachment_id ) );
 		vio_noenc_assert( 0 === $counts['webp'] && 0 === $counts['avif'], 'A responsive derivative was counted as generated.' );
