@@ -9,6 +9,7 @@
 - Removes deprecated image-resource cleanup calls for current PHP runtimes.
 - Recovers abandoned queue jobs after a stale timeout while respecting active attachment locks.
 - Rejects restore publication across distinct Linux mount points to avoid non-atomic rename fallback through source symlinks.
+- Avoids creating a backup when WebP recompression cannot run because no encoder is available.
 
 ## 1.2.3
 

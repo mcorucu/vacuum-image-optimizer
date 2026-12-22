@@ -124,7 +124,10 @@ Legacy backup URLs may remain in proxy or CDN caches after migration. Ask your h
 * Hardens animated GIF and WebP handling so unsafe sources keep their original fallback.
 * Aligns responsive derivatives with editor MIME support and removes only safe, same-directory temporary fallbacks.
 * Makes REST upload metadata processing idempotent and waits for persisted metadata before optimization.
-* Handles multisite upload quotas and unavailable image editors without unsafe writes or false failures.
+* Improves multisite initialization, site-scoped queue operations, upload quota handling, and site deletion cleanup.
+* Handles unavailable image editors safely and avoids creating a backup when WebP recompression cannot run because no encoder is available.
+* Recovers abandoned queue jobs and fails closed when a restore cannot publish safely across filesystem mounts.
+* Completes the nine bundled locale catalogs and improves dashboard query behavior and accessible admin control names.
 * Removes deprecated image-resource cleanup calls for current PHP runtimes.
 
 = 1.2.3 =
@@ -187,6 +190,9 @@ Legacy backup URLs may remain in proxy or CDN caches after migration. Ask your h
 * Full internationalization with 9 bundled languages and an interface-language selector.
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+Improves safe image processing, restore and queue recovery, WordPress 7.2 media handling, multisite behavior, localization, and admin controls. The 1.2.3 release introduced private backup storage; affected older backup URLs still require the hosting access-denial and cache-invalidation steps documented above.
 
 = 1.2.2 =
 Hardens derivative validation and regeneration, backup/restore behavior, Accept negotiation, CSV exports, queue insertion, and per-attachment authorization.
