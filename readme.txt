@@ -192,7 +192,7 @@ Legacy backup URLs may remain in proxy or CDN caches after migration. Ask your h
 == Upgrade Notice ==
 
 = 1.2.4 =
-Improves safe image processing, restore and queue recovery, WordPress 7.2 media handling, multisite behavior, localization, and admin controls. The 1.2.3 release introduced private backup storage; affected older backup URLs still require the hosting access-denial and cache-invalidation steps documented above.
+Improves safe image processing, restore and queue recovery, WordPress 7.2 media handling, multisite, localization, and admin controls. The 1.2.3 release added private backups; older backup URLs still need the host access-denial and cache-invalidation steps documented above.
 
 = 1.2.2 =
 Hardens derivative validation and regeneration, backup/restore behavior, Accept negotiation, CSV exports, queue insertion, and per-attachment authorization.
