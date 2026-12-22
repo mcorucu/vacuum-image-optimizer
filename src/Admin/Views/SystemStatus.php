@@ -225,8 +225,8 @@ class SystemStatus {
 			</div>
 
 			<div class="vacimg-card">
-				<h2><?php esc_html_e( 'Debug Info', 'vacuum-image-optimizer' ); ?></h2>
-				<textarea class="vacimg-debug-info" rows="10" readonly><?php echo esc_textarea( $this->format_debug_info( $status ) ); ?></textarea>
+				<h2 id="vacimg-debug-info-heading"><?php esc_html_e( 'Debug Info', 'vacuum-image-optimizer' ); ?></h2>
+				<textarea class="vacimg-debug-info" aria-labelledby="vacimg-debug-info-heading" rows="10" readonly><?php echo esc_textarea( $this->format_debug_info( $status ) ); ?></textarea>
 				<p>
 					<button type="button" class="vacimg-button vacimg-button--secondary" id="vacimg-copy-debug">
 						<?php esc_html_e( 'Copy Diagnostics', 'vacuum-image-optimizer' ); ?>

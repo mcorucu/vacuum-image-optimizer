@@ -33,10 +33,86 @@ class Installer {
 	/**
 	 * Activate the plugin.
 	 *
+	 * @param bool $network_wide Whether the plugin is activated network-wide.
 	 * @return void
 	 */
-	public static function activate(): void {
+	public static function activate( bool $network_wide = false ): void {
 		self::check_requirements();
+
+		if ( is_multisite() && $network_wide ) {
+			self::initialize_network_sites();
+			return;
+		}
+
+		self::initialize_current_site();
+	}
+
+	/**
+	 * Initialize a newly created site when the plugin is network active.
+	 *
+	 * @param \WP_Site $new_site New site.
+	 * @return void
+	 */
+	public static function initialize_new_site( \WP_Site $new_site ): void {
+		if ( ! is_multisite() || empty( $new_site->blog_id ) ) {
+			return;
+		}
+
+		$network_plugins = (array) get_site_option( 'active_sitewide_plugins', array() );
+		$plugin_basename = plugin_basename( VACIMG_PLUGIN_FILE );
+		if ( ! isset( $network_plugins[ $plugin_basename ] ) ) {
+			return;
+		}
+
+		$blog_id  = absint( $new_site->blog_id );
+		$switched = get_current_blog_id() !== $blog_id;
+		if ( $switched ) {
+			switch_to_blog( $blog_id );
+		}
+
+		try {
+			self::initialize_current_site();
+		} finally {
+			if ( $switched ) {
+				restore_current_blog();
+			}
+		}
+	}
+
+	/** Initialize plugin state for every site in the current network. */
+	private static function initialize_network_sites(): void {
+		$site_ids = get_sites(
+			array(
+				'network_id' => get_current_network_id(),
+				'fields'     => 'ids',
+				'number'     => 0,
+				'deleted'    => 0,
+			)
+		);
+
+		foreach ( $site_ids as $site_id ) {
+			$blog_id = absint( $site_id );
+			if ( 0 === $blog_id ) {
+				continue;
+			}
+
+			$switched = get_current_blog_id() !== $blog_id;
+			if ( $switched ) {
+				switch_to_blog( $blog_id );
+			}
+
+			try {
+				self::initialize_current_site();
+			} finally {
+				if ( $switched ) {
+					restore_current_blog();
+				}
+			}
+		}
+	}
+
+	/** Initialize the current site without changing its existing state. */
+	private static function initialize_current_site(): void {
 		self::migrate_short_prefix_options();
 		self::create_tables();
 		self::set_default_options();
@@ -53,12 +129,14 @@ class Installer {
 		$queue_ready    = (bool) get_option( self::OPTION_QUEUE_READY, false );
 
 		if ( VACIMG_VERSION === $stored_version && $queue_ready ) {
+			self::schedule_cron();
 			return;
 		}
 
 		self::migrate_short_prefix_options();
 		self::create_tables();
 		self::set_default_options();
+		self::schedule_cron();
 	}
 
 	/**

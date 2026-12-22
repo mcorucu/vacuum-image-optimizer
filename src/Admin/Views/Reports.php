@@ -126,7 +126,7 @@ class Reports {
 			<?php /* Recent activity. */ ?>
 			<section class="vacimg-dashboard-section">
 				<div class="vacimg-dashboard-section-header">
-					<h2><?php esc_html_e( 'Recent Activity', 'vacuum-image-optimizer' ); ?></h2>
+					<h2 id="vacimg-recent-activity-heading"><?php esc_html_e( 'Recent Activity', 'vacuum-image-optimizer' ); ?></h2>
 				</div>
 				<div class="vacimg-card">
 					<?php
@@ -149,7 +149,7 @@ class Reports {
 			<?php /* Top savings. */ ?>
 			<section class="vacimg-dashboard-section">
 				<div class="vacimg-dashboard-section-header">
-					<h2><?php esc_html_e( 'Top Savings', 'vacuum-image-optimizer' ); ?></h2>
+					<h2 id="vacimg-top-savings-heading"><?php esc_html_e( 'Top Savings', 'vacuum-image-optimizer' ); ?></h2>
 				</div>
 				<div class="vacimg-card">
 					<?php
@@ -209,7 +209,8 @@ class Reports {
 			return;
 		}
 
-		echo '<div class="vacimg-table-wrap"><table class="wp-list-table widefat striped vacimg-report-table"><thead><tr>';
+		$heading_id = 'savings' === $type ? 'vacimg-top-savings-heading' : 'vacimg-recent-activity-heading';
+		echo '<div class="vacimg-table-wrap" role="region" tabindex="0" aria-labelledby="' . esc_attr( $heading_id ) . '"><table class="wp-list-table widefat striped vacimg-report-table"><thead><tr>';
 		foreach ( $headings as $heading ) {
 			printf( '<th scope="col">%s</th>', esc_html( $heading ) );
 		}

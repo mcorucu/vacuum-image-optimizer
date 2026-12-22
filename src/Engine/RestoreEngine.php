@@ -103,7 +103,18 @@ class RestoreEngine {
 		$private_stat = stat( dirname( $backup_path ) );
 		$source_stat  = stat( $original_directory );
 		if ( ! is_array( $private_stat ) || ! is_array( $source_stat ) || ! isset( $private_stat['dev'], $source_stat['dev'] ) || $private_stat['dev'] !== $source_stat['dev'] ) {
-			return $this->result( false, __( 'Private backup storage and the original must be on the same filesystem for a safe restore. Ask your host to configure private storage on that filesystem.', 'vacuum-image-optimizer' ), $attachment_id );
+			return $this->result( false, __( 'Private backup storage and the original must be on the same filesystem mount for a safe restore. Ask your host to configure private storage on that mount.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+
+		// A bind mount can have the same device number while still rejecting
+		// atomic rename. PHP may then copy over a symlink target, so compare the
+		// mount IDs before allowing the staged restore to publish.
+		if ( 'Linux' === PHP_OS_FAMILY ) {
+			$private_mount_id = $this->get_mount_id_for_path( dirname( $backup_path ) );
+			$source_mount_id  = $this->get_mount_id_for_path( $original_directory );
+			if ( null === $private_mount_id || null === $source_mount_id || $private_mount_id !== $source_mount_id ) {
+				return $this->result( false, __( 'Private backup storage and the original must share a filesystem mount for a safe restore. Ask your host to configure private storage on the same mount.', 'vacuum-image-optimizer' ), $attachment_id );
+			}
 		}
 
 		$restore_temp = trailingslashit( dirname( $backup_path ) ) . '.restore-' . wp_generate_password( 32, false, false ) . '.tmp';
@@ -119,6 +130,21 @@ class RestoreEngine {
 			wp_delete_file( $restore_temp );
 			return $this->result( false, __( 'The staged backup failed verification. The original image was left unchanged.', 'vacuum-image-optimizer' ), $attachment_id );
 		}
+		clearstatcache( true, $original_directory );
+		$current_source_parent = realpath( $original_directory );
+		if ( ! is_string( $current_source_parent ) || wp_normalize_path( $current_source_parent ) !== wp_normalize_path( $source_parent ) || 0 !== strpos( trailingslashit( wp_normalize_path( $current_source_parent ) ), trailingslashit( wp_normalize_path( $uploads_root ) ) ) ) {
+			wp_delete_file( $restore_temp );
+			return $this->result( false, __( 'The original image directory changed during restore. The original image was left unchanged.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+		if ( 'Linux' === PHP_OS_FAMILY ) {
+			$current_private_mount_id = $this->get_mount_id_for_path( dirname( $backup_path ) );
+			$current_source_mount_id  = $this->get_mount_id_for_path( $original_directory );
+			if ( null === $current_private_mount_id || null === $current_source_mount_id || $current_private_mount_id !== $private_mount_id || $current_source_mount_id !== $source_mount_id || $current_private_mount_id !== $current_source_mount_id ) {
+				wp_delete_file( $restore_temp );
+				return $this->result( false, __( 'The filesystem mount changed during restore. The original image was left unchanged.', 'vacuum-image-optimizer' ), $attachment_id );
+			}
+		}
+
 		// The device check above ensures the native rename is atomic.
 		// phpcs:ignore WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors.Discouraged -- WP_Filesystem::move with overwrite deletes the destination before moving.
 		if ( ! @rename( $restore_temp, $original_path ) ) {
@@ -129,15 +155,21 @@ class RestoreEngine {
 
 		// A pending job must not re-optimize the image after this restore completes.
 		$queue_manager = new \VacuumImageOptimizer\Queue\QueueManager();
-		$queue_manager->remove_pending_attachment( $attachment_id );
+		if ( ! $queue_manager->remove_pending_attachment( $attachment_id ) ) {
+			return $this->result( false, __( 'The original image was restored, but pending optimization could not be cancelled. Keep the backup and retry after database access is restored.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
 		$queue_stats = $queue_manager->get_statistics();
 		if ( 0 === absint( $queue_stats['pending'] ) && 0 === absint( $queue_stats['processing'] ) ) {
 			$queue_manager->set_queue_state( 'idle' );
 		}
 
 		// Remove generated derivatives so the restored image behaves like a fresh upload.
-		$this->remove_derivatives( $attachment_id, $original_path );
-		$this->reset_optimization_metadata( $attachment_id );
+		if ( ! $this->remove_derivatives( $attachment_id, $original_path ) ) {
+			return $this->result( false, __( 'The original image was restored, but generated derivatives could not be removed safely. Keep the backup and retry after resolving the derivative file obstruction.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
+		if ( ! $this->reset_optimization_metadata( $attachment_id ) ) {
+			return $this->result( false, __( 'The original image was restored, but optimization metadata could not be reset safely. Keep the backup and retry the restore after database access is restored.', 'vacuum-image-optimizer' ), $attachment_id );
+		}
 
 		return $this->result( true, __( 'Original image restored successfully.', 'vacuum-image-optimizer' ), $attachment_id );
 	}
@@ -155,12 +187,33 @@ class RestoreEngine {
 		if ( in_array( (string) get_post_meta( $attachment_id, '_vacimg_generated_by', true ), [ 'webp', 'avif' ], true ) ) {
 			return;
 		}
-		$path          = get_attached_file( $attachment_id );
-		if ( 0 === $attachment_id || ! is_string( $path ) || '' === $path ) {
+		if ( 0 === $attachment_id || ! AttachmentOperationLock::acquire( $attachment_id ) ) {
 			return;
 		}
 
-		$this->remove_derivatives( $attachment_id, $path );
+		try {
+			// A deletion hook must wait for an active optimizer or restore before removing its queue row.
+			( new \VacuumImageOptimizer\Queue\QueueManager() )->remove_attachment( $attachment_id );
+
+			$path = get_attached_file( $attachment_id );
+			if ( is_string( $path ) && '' !== $path ) {
+				$this->remove_derivatives( $attachment_id, $path );
+			}
+
+			$backup_manager = new BackupManager();
+			$backup_path    = get_post_meta( $attachment_id, '_vacimg_backup_path', true );
+			$backup_path    = is_string( $backup_path ) ? wp_normalize_path( $backup_path ) : '';
+			if ( '' !== $backup_path && ( $backup_manager->is_attachment_backup_path( $backup_path, $attachment_id ) || $backup_manager->is_legacy_backup_path( $backup_path ) ) ) {
+				wp_delete_file( $backup_path );
+			}
+			$legacy_path = get_post_meta( $attachment_id, '_vacimg_backup_legacy_path', true );
+			$legacy_path = is_string( $legacy_path ) ? wp_normalize_path( $legacy_path ) : '';
+			if ( '' !== $legacy_path && $backup_manager->is_legacy_backup_path( $legacy_path ) ) {
+				wp_delete_file( $legacy_path );
+			}
+		} finally {
+			AttachmentOperationLock::release( $attachment_id );
+		}
 	}
 
 	/**
@@ -172,10 +225,11 @@ class RestoreEngine {
 	 *
 	 * @param int    $attachment_id Source attachment ID.
 	 * @param string $original_path Absolute path to the restored original.
-	 * @return void
+	 * @return bool Whether all owned derivative files and records were removed.
 	 */
-	private function remove_derivatives( int $attachment_id, string $original_path ): void {
+	private function remove_derivatives( int $attachment_id, string $original_path ): bool {
 		$original_path = wp_normalize_path( $original_path );
+		$cleanup_succeeded = true;
 
 		$metadata     = (array) wp_get_attachment_metadata( $attachment_id );
 		$owned_paths  = [ $this->sibling_derivative_path( $original_path, 'webp' ), $this->sibling_derivative_path( $original_path, 'avif' ) ];
@@ -200,8 +254,8 @@ class RestoreEngine {
 				}
 				foreach ( $formats as $format => $entry ) {
 					$path = is_array( $entry ) ? wp_normalize_path( (string) ( $entry['path'] ?? '' ) ) : '';
-					if ( isset( $owned_paths[ $path ] ) && $path !== $original_path ) {
-						$this->delete_derivative_file( $path, sanitize_key( (string) $format ) );
+					if ( isset( $owned_paths[ $path ] ) && $path !== $original_path && ! $this->delete_derivative_file( $path, sanitize_key( (string) $format ) ) ) {
+						$cleanup_succeeded = false;
 					}
 				}
 			}
@@ -212,23 +266,28 @@ class RestoreEngine {
 			$derivative_id = absint( get_post_meta( $attachment_id, '_vacimg_' . $format . '_attachment_id', true ) );
 			if ( $derivative_id > 0 && $this->is_owned_derivative( $derivative_id, $format, $owned_paths ) ) {
 				wp_delete_attachment( $derivative_id, true );
+				if ( get_post( $derivative_id ) ) {
+					$cleanup_succeeded = false;
+				}
 			}
 
 			// Delete the derivative file recorded in meta, if it is still present.
 			$meta_path = get_post_meta( $attachment_id, '_vacimg_' . $format . '_path', true );
 			$meta_path = is_string( $meta_path ) ? wp_normalize_path( $meta_path ) : '';
-			if ( isset( $owned_paths[ $meta_path ] ) && $meta_path !== $original_path ) {
-				$this->delete_derivative_file( $meta_path, $format );
+			if ( isset( $owned_paths[ $meta_path ] ) && $meta_path !== $original_path && ! $this->delete_derivative_file( $meta_path, $format ) ) {
+				$cleanup_succeeded = false;
 			}
 
 			// Also delete the sibling derivative next to the original (covers untracked files).
 			$sibling_path = $this->sibling_derivative_path( $original_path, $format );
-			if ( isset( $owned_paths[ $sibling_path ] ) && $sibling_path !== $original_path ) {
-				$this->delete_derivative_file( $sibling_path, $format );
+			if ( isset( $owned_paths[ $sibling_path ] ) && $sibling_path !== $original_path && ! $this->delete_derivative_file( $sibling_path, $format ) ) {
+				$cleanup_succeeded = false;
 			}
 
 			delete_post_meta( $attachment_id, '_vacimg_' . $format . '_attachment_id' );
 		}
+
+		return $cleanup_succeeded;
 	}
 
 	/**
@@ -247,6 +306,61 @@ class RestoreEngine {
 		$path = get_attached_file( $derivative_id );
 		$path = is_string( $path ) ? wp_normalize_path( $path ) : '';
 		return '' !== $path && isset( $owned_paths[ $path ] ) && $this->is_safe_upload_path( $path );
+	}
+
+	/**
+	 * Find the most specific Linux mount ID containing a directory path.
+	 *
+	 * @param string $path Absolute directory path.
+	 * @return int|null Mount ID, or null when mount information is unavailable.
+	 */
+	private function get_mount_id_for_path( string $path ): ?int {
+		$real_path = realpath( $path );
+		if ( ! is_string( $real_path ) || ! is_readable( '/proc/self/mountinfo' ) ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read local kernel mount metadata; this is not a remote URL.
+		$mount_info = file_get_contents( '/proc/self/mountinfo' );
+		if ( ! is_string( $mount_info ) ) {
+			return null;
+		}
+
+		$best_mount_id = null;
+		$best_length   = -1;
+		foreach ( explode( "\n", $mount_info ) as $line ) {
+			$separator = strpos( $line, ' - ' );
+			if ( false === $separator ) {
+				continue;
+			}
+
+			$fields = preg_split( '/\s+/', substr( $line, 0, $separator ) );
+			if ( ! is_array( $fields ) || ! isset( $fields[0], $fields[4] ) ) {
+				continue;
+			}
+
+			$mount_point = strtr(
+				$fields[4],
+				array(
+					'\\040' => ' ',
+					'\\011' => "\t",
+					'\\012' => "\n",
+					'\\134' => '\\',
+				)
+			);
+			$mount_point = wp_normalize_path( $mount_point );
+			$matches     = '/' === $mount_point || $real_path === $mount_point || 0 === strpos( $real_path, trailingslashit( $mount_point ) );
+			if ( ! $matches ) {
+				continue;
+			}
+
+			$mount_length = strlen( $mount_point );
+			if ( $mount_length > $best_length ) {
+				$best_mount_id = absint( $fields[0] );
+				$best_length   = $mount_length;
+			}
+		}
+		return null !== $best_mount_id && $best_mount_id > 0 ? $best_mount_id : null;
 	}
 
 	/**
@@ -272,22 +386,29 @@ class RestoreEngine {
 	 *
 	 * @param string $path Absolute file path.
 	 * @param string $format Expected derivative extension.
-	 * @return void
+	 * @return bool Whether the path is absent or was safely removed.
 	 */
-	private function delete_derivative_file( string $path, string $format ): void {
+	private function delete_derivative_file( string $path, string $format ): bool {
 		if ( '' === $path ) {
-			return;
+			return true;
 		}
 
 		// Never delete anything that is not the expected derivative extension.
 		if ( strtolower( (string) pathinfo( $path, PATHINFO_EXTENSION ) ) !== $format ) {
-			return;
+			return true;
 		}
 
 		$path = wp_normalize_path( $path );
-		if ( $this->is_safe_upload_file( $path ) ) {
-			wp_delete_file( $path );
+		if ( ! file_exists( $path ) && ! is_link( $path ) ) {
+			return true;
 		}
+		if ( ! $this->is_safe_upload_path( $path ) || ( ! is_file( $path ) && ! is_link( $path ) ) ) {
+			return false;
+		}
+
+		wp_delete_file( $path );
+		clearstatcache( true, $path );
+		return ! file_exists( $path ) && ! is_link( $path );
 	}
 
 	/** Verify a path's real parent is inside the uploads tree before file deletion. */
@@ -313,9 +434,9 @@ class RestoreEngine {
 	 * Reset optimization metadata after restore while keeping backup metadata intact.
 	 *
 	 * @param int $attachment_id Attachment ID.
-	 * @return void
+	 * @return bool Whether the critical restore metadata was reset.
 	 */
-	private function reset_optimization_metadata( int $attachment_id ): void {
+	private function reset_optimization_metadata( int $attachment_id ): bool {
 		update_post_meta( $attachment_id, '_vacimg_status', 'pending' );
 
 		// Clear WebP + optimization tracking so the image looks freshly uploaded.
@@ -341,6 +462,11 @@ class RestoreEngine {
 		delete_post_meta( $attachment_id, '_vacimg_derivatives' );
 		delete_post_meta( $attachment_id, '_vacimg_delivery_state' );
 		delete_post_meta( $attachment_id, '_vacimg_delivery_generated_at' );
+
+		return 'pending' === (string) get_post_meta( $attachment_id, '_vacimg_status', true )
+			&& empty( get_post_meta( $attachment_id, '_vacimg_derivatives', true ) )
+			&& '' === (string) get_post_meta( $attachment_id, '_vacimg_webp_path', true )
+			&& '' === (string) get_post_meta( $attachment_id, '_vacimg_avif_path', true );
 	}
 
 	/**

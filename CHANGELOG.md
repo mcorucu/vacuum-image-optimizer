@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.4
+
+- Hardens animated GIF and WebP handling so unsafe sources keep their original fallback.
+- Aligns responsive derivatives with editor MIME support and removes only safe, same-directory temporary fallbacks.
+- Makes REST upload metadata processing idempotent and waits for persisted metadata before optimization.
+- Handles multisite upload quotas and unavailable image editors without unsafe writes or false failures.
+- Removes deprecated image-resource cleanup calls for current PHP runtimes.
+- Recovers abandoned queue jobs after a stale timeout while respecting active attachment locks.
+- Rejects restore publication across distinct Linux mount points to avoid non-atomic rename fallback through source symlinks.
+- Avoids creating a backup when WebP recompression cannot run because no encoder is available.
+
 ## 1.2.3
 
 - Protect new original-image backups with private storage.

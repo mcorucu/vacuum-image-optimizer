@@ -1,7 +1,7 @@
 # Vacuum Image Optimizer
 
 [![WordPress plugin](https://img.shields.io/badge/WordPress.org-published-21759B)](https://wordpress.org/plugins/vacuum-image-optimizer/)
-[![Version](https://img.shields.io/badge/version-1.2.3-059669)](https://github.com/mcorucu/vacuum-image-optimizer/releases/tag/v1.2.3)
+[![Candidate](https://img.shields.io/badge/candidate-1.2.4-yellow)](#current-public-release-and-local-candidate)
 [![Requires PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPLv2%20or%20later-111827)](https://www.gnu.org/licenses/gpl-2.0.html)
 
@@ -22,16 +22,17 @@ Key docs:
 - [Backup & Restore](https://docs.mcorucu.com/vacuum-image-optimizer/backup-restore/)
 - [Troubleshooting](https://docs.mcorucu.com/vacuum-image-optimizer/troubleshooting/)
 
-## Current Release
+## Current Public Release and Local Candidate
 
-- Release: `1.2.3` — Security Update
-- Stable tag: `1.2.3`
-- Tested up to: WordPress `7.2`
-- Previous WordPress.org SVN revision: `3786101` (1.2.2)
-- Requires at least: WordPress `6.2`
-- Requires PHP: `8.1`
+- Public release: 1.2.3 (WordPress.org and GitHub).
+- Local candidate: 1.2.4 (qualification in progress; publication deferred).
+- Public stable tag: 1.2.3; candidate stable tag: 1.2.4.
+- Tested up to: WordPress 7.2.
+- Previous WordPress.org SVN revision: r3870296 (1.2.3).
+- Requires at least: WordPress 6.2.
+- Requires PHP: 8.1.
 
-The update protects new backups with private storage and supports verified migration of legacy backups. Sites that previously served legacy backups may require hosting-level URL denial and targeted cache invalidation. See [Backup & Restore](https://docs.mcorucu.com/vacuum-image-optimizer/backup-restore/).
+The 1.2.3 update protects new backups with private storage and supports verified migration of legacy backups. Sites that previously served legacy backups may require hosting-level URL denial and targeted cache invalidation. See [Backup & Restore](https://docs.mcorucu.com/vacuum-image-optimizer/backup-restore/).
 
 ## Features
 
@@ -90,7 +91,7 @@ For a release ZIP:
 1. Download the ZIP from WordPress.org or GitHub Releases.
 2. Go to **Plugins -> Add New -> Upload Plugin**.
 3. Upload and activate the ZIP.
-4. Confirm the plugin version is `1.2.3`.
+4. For the public package, confirm version 1.2.3. The local 1.2.4 candidate is not published.
 
 For local development, clone this repository into:
 
@@ -118,6 +119,14 @@ Useful docs:
 - [Developer Notes](https://docs.mcorucu.com/vacuum-image-optimizer/developer-notes/)
 
 ## Changelog
+
+### 1.2.4
+
+- Hardens animated GIF and WebP handling so unsafe sources keep their original fallback.
+- Aligns responsive derivatives with editor MIME support and removes only safe, same-directory temporary fallbacks.
+- Makes REST upload metadata processing idempotent and waits for persisted metadata before optimization.
+- Handles multisite upload quotas and unavailable image editors without unsafe writes or false failures.
+- Removes deprecated image-resource cleanup calls for current PHP runtimes.
 
 ### 1.2.3
 

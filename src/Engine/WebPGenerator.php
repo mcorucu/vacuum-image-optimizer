@@ -14,6 +14,7 @@ use VacuumImageOptimizer\Media\DerivativeLibrary;
 use VacuumImageOptimizer\Frontend\DerivativeResolver;
 use VacuumImageOptimizer\Settings\CompressionSettings;
 use VacuumImageOptimizer\Utils\ImageFormat;
+use VacuumImageOptimizer\Utils\UploadQuota;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -164,7 +165,42 @@ class WebPGenerator {
 
 		$result['webp_path'] = $webp_path;
 
-		// Skip backup creation entirely when backups are disabled; existing backups are left untouched.
+		// Do not start a new upload-side derivative when the current site lacks quota headroom.
+		if ( ! is_file( $webp_path ) || ! is_readable( $webp_path ) || 'image/webp' !== wp_get_image_mime( $webp_path ) ) {
+			if ( ! UploadQuota::can_write( UploadQuota::estimate_image_write_bytes( $source_path, (int) $source_size ) ) ) {
+				return $this->fail( $result, UploadQuota::get_blocked_message() );
+			}
+		}
+
+		$has_existing_webp  = is_file( $webp_path )
+			&& ! is_link( $webp_path )
+			&& is_readable( $webp_path )
+			&& 'image/webp' === wp_get_image_mime( $webp_path );
+		$existing_webp_size = $has_existing_webp ? filesize( $webp_path ) : false;
+		$has_existing_webp  = $has_existing_webp && false !== $existing_webp_size;
+
+		// Remove interrupted output before deciding whether a new encoder is available.
+		if ( ! $has_existing_webp && ( file_exists( $webp_path ) || is_link( $webp_path ) ) ) {
+			if ( is_dir( $webp_path ) && ! is_link( $webp_path ) ) {
+				return $this->fail( $result, __( 'The WebP output path is occupied by a directory.', 'vacuum-image-optimizer' ) );
+			}
+
+			wp_delete_file( $webp_path );
+			if ( file_exists( $webp_path ) || is_link( $webp_path ) ) {
+				return $this->fail( $result, __( 'The incomplete WebP output could not be removed safely.', 'vacuum-image-optimizer' ) );
+			}
+		}
+
+		// Do not create a backup when no engine can produce a new WebP derivative.
+		if (
+			! $has_existing_webp
+			&& ! $this->supports_imagick_webp()
+			&& ! $this->supports_gd_webp( $mime_type )
+		) {
+			return $this->fail( $result, __( 'No available image engine can generate WebP on this server.', 'vacuum-image-optimizer' ) );
+		}
+
+		// Preserve originals before generating or accepting an existing derivative.
 		if ( CompressionSettings::is_backups_enabled() ) {
 			$backup_path = $this->ensure_backup_copy( $attachment_id, $source_path );
 			if ( '' === $backup_path ) {
@@ -174,14 +210,11 @@ class WebPGenerator {
 			update_post_meta( $attachment_id, '_vacimg_backup_path', $backup_path );
 		}
 
-		if ( file_exists( $webp_path ) && is_readable( $webp_path ) ) {
-			$webp_size = filesize( $webp_path );
-			if ( false !== $webp_size ) {
-				$result = $this->complete_result( $result, (int) $webp_size, 'existing', __( 'Existing WebP file found. Metadata was refreshed.', 'vacuum-image-optimizer' ) );
-				$this->save_success_metadata( $result );
+		if ( $has_existing_webp ) {
+			$result = $this->complete_result( $result, (int) $existing_webp_size, 'existing', __( 'Existing WebP file found. Metadata was refreshed.', 'vacuum-image-optimizer' ) );
+			$this->save_success_metadata( $result );
 
-				return $result;
-			}
+			return $result;
 		}
 
 		$engine_errors = [];
@@ -354,6 +387,10 @@ class WebPGenerator {
 	 * @return array<string, bool|float|int|string>
 	 */
 	private function optimize_webp_source( int $attachment_id, string $source_path, int $source_size, array $result ): array {
+		if ( ! $this->supports_imagick_webp() && ! $this->supports_gd_webp( 'image/webp' ) ) {
+			return $this->fail( $result, __( 'No available image engine can optimize WebP source files on this server.', 'vacuum-image-optimizer' ) );
+		}
+
 		$backup_path = $this->ensure_backup_copy( $attachment_id, $source_path );
 		if ( '' === $backup_path ) {
 			return $this->fail( $result, $this->backup_manager->get_storage_diagnostic() );
@@ -615,6 +652,13 @@ class WebPGenerator {
 	private function supports_gd_webp( string $mime_type ): bool {
 		if ( ! function_exists( 'imagewebp' ) ) {
 			return false;
+		}
+
+		if ( function_exists( 'gd_info' ) ) {
+			$gd_info = gd_info();
+			if ( empty( $gd_info['WebP Support'] ) ) {
+				return false;
+			}
 		}
 
 		if ( 'image/jpeg' === $mime_type ) {
